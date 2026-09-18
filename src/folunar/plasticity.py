@@ -231,6 +231,58 @@ class FastLinearState:
         return state
 
 
+class FastDecayedLinearState(FastLinearState):
+    """Same two-float state with a frozen recency-weighted update law."""
+
+    name = "U1"
+
+    def __init__(self, decay: float = 0.5) -> None:
+        super().__init__()
+        if not 0.0 <= decay < 1.0:
+            raise ValueError("decay must be in [0, 1)")
+        self.decay = decay
+
+    def update(self, experience: LabeledExperience) -> float:
+        before = tuple(self.weights)
+        sign = 1.0 if experience.correct_index == 1 else -1.0
+        self.weights[0] = (
+            self.decay * self.weights[0]
+            + sign * experience.observation.features[0]
+        )
+        self.weights[1] = (
+            self.decay * self.weights[1]
+            + sign * experience.observation.features[1]
+        )
+        self.update_count += 1
+        return math.hypot(
+            self.weights[0] - before[0],
+            self.weights[1] - before[1],
+        )
+
+    def serialize(self) -> bytes:
+        payload = {
+            "weights": self.weights,
+            "update_count": self.update_count,
+            "version": 1,
+            "decay": self.decay,
+            "kind": "decayed",
+        }
+        return json.dumps(payload, sort_keys=True, separators=(",", ":")).encode("utf-8")
+
+    @classmethod
+    def restore(cls, payload: bytes) -> "FastDecayedLinearState":
+        data = json.loads(payload.decode("utf-8"))
+        if data.get("version") != 1 or data.get("kind") != "decayed":
+            raise ValueError("unsupported FastDecayedLinearState checkpoint")
+        weights = data.get("weights")
+        if not isinstance(weights, list) or len(weights) != 2:
+            raise ValueError("invalid FastDecayedLinearState weights")
+        state = cls(decay=float(data.get("decay", 0.5)))
+        state.weights = [float(weights[0]), float(weights[1])]
+        state.update_count = int(data.get("update_count", 0))
+        return state
+
+
 def control_action(value: float, options: tuple[str, str]) -> str:
     """Stable old capability deliberately independent from fast state."""
 
