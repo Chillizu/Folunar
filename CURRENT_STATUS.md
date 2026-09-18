@@ -10,11 +10,13 @@ Updated: 2026-09-18
 
 ## Scientific phase
 
-**P0/P1 mechanism track: Memory substrate established; Plasticity has two
-frozen positive results plus a decisive shared-state interference No-Go.**
+**P0/P1 mechanism track: Memory substrate established; PG-005 now passes a
+frozen shared-state revision/retention gate, with Plasticity closure audit still
+open.**
 
-The active line remains inside **Plasticity**. Do not advance to Metamemory,
-personality, autonomy, or tool emergence yet.
+The active line remains inside **Plasticity** until the remaining FOUNDATION
+§30 transfer/environment-swap and final-candidate restore evidence is closed.
+Do not advance to Metamemory, personality, autonomy, or tool emergence yet.
 
 ## MG-001 — explicit lifetime memory baseline
 
@@ -107,7 +109,7 @@ than a new cognitive module.
 - Wilson intervals and deterministic paired bootstrap;
 - ignored raw runs plus committed concise verdicts.
 
-Current deterministic suite: **28 tests passing**.
+Current deterministic suite: **32 tests passing**.
 
 ## PG-003 — shared-state interference No-Go
 
@@ -161,21 +163,58 @@ and joint-success absolute thresholds miss their frozen criteria. But the
 mechanism direction is supported: projected decay preserves B substantially
 better without sacrificing primary A' revision.
 
+## PG-005 — error-gated projected plasticity PASS
+
+Evidence chain:
+
+- preregistration freeze: `fbcea58`;
+- implementation: `f36258c`;
+- raw run: `runs/pg005-confirmatory-v1/`;
+- result: `docs/experiments/PG-005-result-v1.md`.
+
+PG-005 keeps the same four-float matrix, inherited `d = 0.5`, and projected
+decay direction, but applies projected decay only when the current pre-update
+prediction is wrong.
+
+Frozen 128-world result:
+
+- S3 initial A/B: 84.4% / 85.9%;
+- S3 revised A': 89.8%;
+- S3 retained B: 78.9%;
+- B regression: 7.0pp;
+- joint A' + B success: 71.9%;
+- joint improvement over S2: +12.5pp;
+- paired 95% CI: [+6.25,+19.53]pp;
+- error gate fired on 34.6% of all updates;
+- explicit episodic retrieval: 0;
+- serialized state: fixed 40 bytes.
+
+**PG-005 v1 passes every frozen automated primary check and the capability
+boundary review.**
+
+The learning curve shows a useful trade-off rather than simple acceleration:
+S3 revises A more slowly over the first few contradictory examples, then
+catches up by five examples while preserving substantially more of B.
+
 ## Remaining blocker before Metamemory
 
-Plasticity is now localized in space, but it is still made labile on every
-labeled experience. The smallest next hypothesis is **error-gated projected
-decay**: only apply the projected decay term when current experience contradicts
-the existing disposition; otherwise use the ordinary rank-1 update without
-fading established state.
+The shared-state interference blocker is cleared, but the broader
+`FOUNDATION.md` §30 Plasticity Gate is not yet fully closed.
 
-Keep the same four-float Φ, same context cues, same `d = 0.5`, same world and
-experience budget. Do not tune the decay coefficient from PG-004 and do not add
-replay yet.
+Closure audit:
 
-If error-gating still cannot satisfy the revision/retention trade-off, then
-bounded/normalized state or richer fixed update laws can be tested before replay,
-selective consolidation, or learned `Uθ`.
+- `docs/experiments/PLASTICITY-CLOSURE-AUDIT-v1.md`
+
+Still-open evidence:
+
+1. direct serialize → fresh-session → restore validation for the final S3
+   candidate, rather than only the earlier P2 state;
+2. explicit cross-task / held-out-context transfer;
+3. an environment-family swap stronger than fresh opaque surface tokens.
+
+The smallest next slice is **PG-006 Plasticity Closure Gate** using the
+unchanged S3 mechanism. It should test restore plus held-out task/environment
+transfer, not tune `d`, enlarge Φ, or add replay.
 
 Memory ambiguity/hardening remains an open parallel benchmark concern, but it
 should not be confused with the current Plasticity claim.
