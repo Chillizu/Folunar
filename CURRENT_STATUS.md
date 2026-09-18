@@ -10,8 +10,8 @@ Updated: 2026-09-18
 
 ## Scientific phase
 
-**P0/P1 mechanism track: Memory substrate established; Plasticity now has two
-frozen positive results, with interference still unresolved.**
+**P0/P1 mechanism track: Memory substrate established; Plasticity has two
+frozen positive results plus a decisive shared-state interference No-Go.**
 
 The active line remains inside **Plasticity**. Do not advance to Metamemory,
 personality, autonomy, or tool emergence yet.
@@ -107,27 +107,49 @@ than a new cognitive module.
 - Wilson intervals and deterministic paired bootstrap;
 - ignored raw runs plus committed concise verdicts.
 
-Current deterministic suite: **21 tests passing**.
+Current deterministic suite: **25 tests passing**.
+
+## PG-003 — shared-state interference No-Go
+
+Evidence chain:
+
+- preregistration freeze: `198df38`;
+- implementation: `5c6517a`;
+- raw run: `runs/pg003-confirmatory-v1/`;
+- result: `docs/experiments/PG-003-result-v1.md`.
+
+PG-003 puts A and B into one four-float 2×2 plastic matrix with non-orthogonal
+context cues, flips only A, and provides no B replay.
+
+Frozen 128-world result:
+
+- S1 initial A: 67.2%;
+- S1 initial B: 82.0%;
+- S1 revised A after five contradictions: 82.0%;
+- S1 still-valid B after A revision: 53.9%;
+- B regression: **28.1pp**;
+- S1 vs S0 on revised A: +26.6pp;
+- S1 vs S0 on retained B: **-39.8pp**.
+
+**PG-003 is a primary No-Go.** Global decay learns the changed disposition fast
+but catastrophically interferes with another still-valid disposition sharing
+state.
 
 ## Remaining blocker before Metamemory
 
-The current control task is structurally isolated from `φ`, so zero regression
-does not demonstrate resistance to catastrophic forgetting in a shared plastic
-substrate.
+Plasticity must become selective about **which part of shared state becomes
+labile**.
 
-The next slice should therefore stay inside Plasticity and test:
+The smallest next candidate is context-projected decay in the same four-float
+matrix:
 
-> **Can one bounded plastic state revise a contradicted disposition while
-> retaining other still-valid dispositions that share the same state?**
+`Φ ← Φ - (1-d)(c cᵀ)Φ + y c xᵀ`, with inherited `d = 0.5`.
 
-Preferred order:
-
-1. multi-rule / shared-state interference world;
-2. additive versus decayed update under selective contradiction;
-3. only if needed, normalized/bounded state;
-4. then error-gated update;
-5. replay / selective consolidation only if simpler laws fail;
-6. learned `Uθ` only after fixed-rule baselines are exhausted.
+This changes the update law rather than adding replay, per-context memory slots,
+or a larger cognitive architecture. If projected decay still cannot satisfy the
+revision/retention trade-off, then normalized/bounded state or error-gating can
+be tested next; replay/selective consolidation and learned `Uθ` remain later
+options.
 
 Memory ambiguity/hardening remains an open parallel benchmark concern, but it
 should not be confused with the current Plasticity claim.
