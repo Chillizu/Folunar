@@ -13,7 +13,8 @@ import json
 from pathlib import Path
 from typing import Any, Iterable
 
-TRACE_SCHEMA_VERSION = 1
+TRACE_SCHEMA_VERSION = 2
+SUPPORTED_TRACE_SCHEMA_VERSIONS = frozenset({1, 2})
 
 
 def utc_now_iso() -> str:
@@ -36,6 +37,7 @@ class TraceEvent:
     policy_version: str | None = None
     permission_decision: str | None = None
     external_artifact_changes: list[dict[str, Any]] = field(default_factory=list)
+    verifier_result: dict[str, Any] = field(default_factory=dict)
     timestamp: str = field(default_factory=utc_now_iso)
     schema_version: int = TRACE_SCHEMA_VERSION
 
@@ -48,10 +50,13 @@ class TraceEvent:
             raise ValueError("step must be >= 0")
         if not self.observation_hash:
             raise ValueError("observation_hash must not be empty")
-        if self.schema_version != TRACE_SCHEMA_VERSION:
+        if self.schema_version not in SUPPORTED_TRACE_SCHEMA_VERSIONS:
+            supported = ", ".join(
+                str(version) for version in sorted(SUPPORTED_TRACE_SCHEMA_VERSIONS)
+            )
             raise ValueError(
                 f"unsupported trace schema version: {self.schema_version}; "
-                f"expected {TRACE_SCHEMA_VERSION}"
+                f"supported versions: {supported}"
             )
 
     def to_dict(self) -> dict[str, Any]:

@@ -22,6 +22,7 @@ class TraceLogTests(unittest.TestCase):
             policy_version="policy-test",
             permission_decision="allow",
             external_artifact_changes=[],
+            verifier_result={"correct": True},
             timestamp="2026-09-18T12:00:00+00:00",
         )
 
@@ -37,6 +38,7 @@ class TraceLogTests(unittest.TestCase):
             self.assertEqual(events[0].run_id, "run-seed-42")
             self.assertEqual(events[0].step, 7)
             self.assertEqual(events[0].retrieved_memory_ids, ["mem-3"])
+            self.assertEqual(events[0].verifier_result, {"correct": True})
 
     def test_append_is_order_preserving(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
@@ -50,6 +52,16 @@ class TraceLogTests(unittest.TestCase):
     def test_negative_step_is_rejected(self) -> None:
         with self.assertRaises(ValueError):
             self.make_event(step=-1).validate()
+
+    def test_schema_v1_remains_readable_after_v2_adds_verifier_result(self) -> None:
+        payload = self.make_event().to_dict()
+        payload.pop("verifier_result")
+        payload["schema_version"] = 1
+
+        event = TraceEvent.from_dict(payload)
+
+        self.assertEqual(event.schema_version, 1)
+        self.assertEqual(event.verifier_result, {})
 
 
 if __name__ == "__main__":
