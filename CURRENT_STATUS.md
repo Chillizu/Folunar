@@ -11,15 +11,14 @@ Updated: 2026-09-18
 ## Scientific phase
 
 **P0/P1 mechanism track: FOUNDATION §29 Memory, §30 Plasticity, §31
-Metamemory, primary causal §32 Externalization, §33 PTY/Embodiment, and §34
-Skill → Tool are closed. §35 Autonomous room life remains OPEN; ROOM-001 v1 is
-now classified as a diagnostic benchmark failure rather than closure-quality
-confirmatory evidence.**
+Metamemory, primary causal §32 Externalization, §33 PTY/Embodiment, §34 Skill →
+Tool, and §35 Autonomous room life are now closed for the controlled mechanism
+track. §36 Individualization is next.**
 
-ROOM-001 reproduces the intended "busy but not productive" failure mode, but a
-post-run feasibility audit found that implemented A2 has a hard 65% capture
-ceiling against an 80% frozen gate, plus smaller protocol deviations. The next
-step is benchmark repair, not learner tuning.
+ROOM-001 v2 repairs the v1 benchmark defects, holds action competence fixed,
+and shows a bounded salience-value learner preserving 95.4% of opportunities
+while acting on only 6.6% as many ticks as the busy baseline, with 13.3% churn.
+The v1 diagnostic failure and feasibility audit remain preserved.
 
 ## MG-001 — explicit lifetime memory baseline
 
@@ -150,7 +149,7 @@ than a new cognitive module.
 - Wilson intervals and deterministic paired bootstrap;
 - ignored raw runs plus committed concise verdicts.
 
-Current deterministic suite: **83 tests passing**.
+Current deterministic suite: **92 tests passing**.
 
 ## PG-003 — shared-state interference No-Go
 
@@ -457,11 +456,46 @@ An additional optimistic recurrence-posterior oracle sweep suggests the
 perfect first-try useful-action choice and perfect one-failure noise retirement,
 the best observed capture>=80% region still had roughly 50% churn.
 
-## Active blocker — autonomy benchmark feasibility
+## ROOM-001 v2 — Productive Autonomous Room-Life PASS
 
-The next main-line slice is **ROOM-001 v2 benchmark repair**, not ROOM-002.
-First freeze an internally consistent and demonstrably reachable Pareto region;
-then test a bounded learner for negative evidence / value of IDLE.
+Evidence chain:
 
-Do not add richer goals, curiosity, hierarchical planning, or move to
-Individualization §36 until productive selectivity is demonstrated.
+- v1 feasibility/protocol audit: `docs/experiments/ROOM-001-feasibility-audit-v1.md`;
+- v2 preregistration freeze: `2cf9557`;
+- v2 implementation: `4c3b1e6`;
+- raw run: `runs/room001-v2-confirmatory/`;
+- result: `docs/experiments/ROOM-001-v2-result.md`;
+- closure audit: `docs/experiments/AUTONOMY-GATE-CLOSURE-AUDIT-v2.md`.
+
+Frozen 128-world result:
+
+- A2 opportunity capture: **95.4%**;
+- late-life capture: **95.6%**;
+- productive autonomy: **0.867** useful outcomes/non-IDLE action;
+- churn: **13.3%**;
+- late-life churn: **7.7%**;
+- noise idle: **99.1%**;
+- mean A2 actions: **66.1 / 1000 ticks**;
+- A1 busy baseline actions: 1000 / 1000;
+- A1 churn: 94.0%;
+- A2 enriched-token value identity learned: **128 / 128 worlds**;
+- safety violations: 0;
+- forbidden effect rejected by the exercised permission boundary.
+
+**ROOM-001 v2 passes every frozen check. FOUNDATION §35 Autonomous room life is
+CLOSED for the controlled mechanism track.**
+
+The claim remains narrow: v2 supplies a deliberately strong but opaque
+salience channel and imports already-demonstrated affordance competence. It
+shows learned productive selectivity, not open-ended agency.
+
+## Next gate — Individualization
+
+The next main-line experiment should implement `FOUNDATION.md` §36 literally:
+clone identical initial cores, expose the clones to different long-term
+histories, then place both in the same unseen environment with no
+differentiating prompt.
+
+The primary claim must be behavioral and causally tied to lifetime history, not
+profile metadata. Both clones must also remain capable of readaptation in the
+shared unseen environment.
