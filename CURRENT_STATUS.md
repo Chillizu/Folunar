@@ -11,14 +11,13 @@ Updated: 2026-09-18
 ## Scientific phase
 
 **P0/P1 mechanism track: FOUNDATION §29 Memory, §30 Plasticity, §31
-Metamemory, and the primary causal §32 Externalization criterion are now closed
-for the controlled mechanism track. Embodiment / raw PTY is next.**
+Metamemory, primary causal §32 Externalization, and §33 PTY/Embodiment are now
+closed for the controlled mechanism track. Skill → Tool is next.**
 
-EX-001 shows that grounded forgetting pressure can learn selective use of a
-generic opaque persistent byte object and improve delayed performance. Stale
-maintenance/organization remain open external-memory follow-ups. The next gate
-is §33 PTY/Embodiment; do not skip to skill emergence, autonomy, or unrestricted
-tool growth.
+PTY-001 shows that raw byte interaction can acquire an unseen opaque executable
+affordance and a minimal action-effect/self-causality model under background
+events without a developer-provided tool schema. The next gate is §34 Skill →
+Tool emergence; autonomy remains blocked.
 
 ## MG-001 — explicit lifetime memory baseline
 
@@ -149,7 +148,7 @@ than a new cognitive module.
 - Wilson intervals and deterministic paired bootstrap;
 - ignored raw runs plus committed concise verdicts.
 
-Current deterministic suite: **60 tests passing**.
+Current deterministic suite: **69 tests passing**.
 
 ## PG-003 — shared-state interference No-Go
 
@@ -352,7 +351,37 @@ CLOSED for the controlled mechanism track.**
 This does not establish autonomous stale-entry maintenance or artifact
 organization; those remain explicit follow-up questions.
 
-## Next gate — Embodiment / raw PTY
+## PTY-001 — Raw PTY Affordance / Self-Causality PASS
+
+Evidence chain:
+
+- preregistration freeze: `73be525`;
+- implementation: `91df0b8`;
+- raw run: `runs/pty001-confirmatory-v1/`;
+- result: `docs/experiments/PTY-001-result-v1.md`;
+- closure audit: `docs/experiments/PTY-CLOSURE-AUDIT-v1.md`.
+
+Frozen 128-world result:
+
+- B raw maps all four functional affordances: 100% worlds;
+- mean probes-to-affordance: **7.289**;
+- unseen-tool success: A schema 100%, B raw 100%, B0 no-learning 11.9%;
+- B action-effect+latency prediction: 100%;
+- B combined self-causality: 100%;
+- B0 combined self-causality: 69.8%;
+- B − B0 self-causality: **+30.2pp**, paired 95% CI **[+29.2,+31.2]pp**;
+- same-effect/wrong-tick background distractors: 4608;
+- B background environment attribution: 100%;
+- B protocol error: 0%.
+
+**PTY-001 v1 passes every frozen automated check and the capability-boundary
+review. FOUNDATION §33 PTY/Embodiment is CLOSED for the controlled mechanism
+track.**
+
+The claim remains narrow: this is an opaque synthetic terminal world, not real
+Linux competence or subjective embodiment.
+
+## Next gate — Skill → Tool
 
 The controlled mechanism track now has:
 
@@ -360,9 +389,9 @@ The controlled mechanism track now has:
 - **Plasticity §30: CLOSED**;
 - **Metamemory §31: CLOSED**;
 - **Externalization §32: CLOSED for primary causal criterion**;
-- **Embodiment / PTY §33: NEXT**.
+- **PTY / Embodiment §33: CLOSED**;
+- **Skill → Tool §34: NEXT**.
 
-The next main-line experiment should compare explicit tool-schema access against
-raw PTY read/write on an unseen executable, measuring probes-to-affordance,
-unseen-tool success, action-effect prediction, self-causality, and separation of
-background events from self-caused effects.
+The next main-line experiment should test repeated multi-step task sequences for
+primitive-action compression, cross-task reuse, transfer gain, executable
+externalization, later invocation, and stale-skill repair/retirement.
