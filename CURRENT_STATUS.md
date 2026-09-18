@@ -12,13 +12,13 @@ Updated: 2026-09-18
 
 **P0/P1 mechanism track: FOUNDATION §29 Memory, §30 Plasticity, §31
 Metamemory, primary causal §32 Externalization, §33 PTY/Embodiment, §34 Skill →
-Tool, and §35 Autonomous room life are now closed for the controlled mechanism
-track. §36 Individualization is next.**
+Tool, §35 Autonomous room life, and §36 Individualization are now closed for the
+controlled mechanism track. §37 Slow-thinking → intuition is next.**
 
-ROOM-001 v2 repairs the v1 benchmark defects, holds action competence fixed,
-and shows a bounded salience-value learner preserving 95.4% of opportunities
-while acting on only 6.6% as many ticks as the busy baseline, with 13.3% churn.
-The v1 diagnostic failure and feasibility audit remain preserved.
+IND-001 reuses the unchanged four-float S3 state: byte-identical initial clones
+experience different lives, diverge behaviorally under identical unseen input,
+follow the learned state under swap, collapse under reset, and later reconverge
+under a shared new environment.
 
 ## MG-001 — explicit lifetime memory baseline
 
@@ -149,7 +149,7 @@ than a new cognitive module.
 - Wilson intervals and deterministic paired bootstrap;
 - ignored raw runs plus committed concise verdicts.
 
-Current deterministic suite: **92 tests passing**.
+Current deterministic suite: **99 tests passing**.
 
 ## PG-003 — shared-state interference No-Go
 
@@ -489,13 +489,38 @@ The claim remains narrow: v2 supplies a deliberately strong but opaque
 salience channel and imports already-demonstrated affordance competence. It
 shows learned productive selectivity, not open-ended agency.
 
-## Next gate — Individualization
+## IND-001 — Developmental Individualization PASS
 
-The next main-line experiment should implement `FOUNDATION.md` §36 literally:
-clone identical initial cores, expose the clones to different long-term
-histories, then place both in the same unseen environment with no
-differentiating prompt.
+Evidence chain:
 
-The primary claim must be behavioral and causally tied to lifetime history, not
-profile metadata. Both clones must also remain capable of readaptation in the
-shared unseen environment.
+- preregistration freeze: `80873ef`;
+- implementation: `1544cea`;
+- raw run: `runs/ind001-confirmatory-v1/`;
+- result: `docs/experiments/IND-001-result-v1.md`;
+- closure audit: `docs/experiments/INDIVIDUALIZATION-CLOSURE-AUDIT-v1.md`.
+
+Frozen 128-world result:
+
+- initial A/B payload identity: **100%**;
+- post-life state difference: **100% worlds**;
+- same-input A/B disagreement: **66.3%**;
+- A own-life alignment: **90.3%**;
+- B own-life alignment: **90.9%**;
+- reset disagreement: **0%**;
+- state-swap signature transfer: **100% both directions**;
+- post-common adaptation A/B success: **90.7% / 91.0%**;
+- post-common A/B disagreement: **5.9%**;
+- persistent state: unchanged **40 bytes**.
+
+**IND-001 passes every frozen check. FOUNDATION §36 Individualization is CLOSED
+for the controlled mechanism track.**
+
+The claim is history-conditioned behavioral individuality, not personality,
+selfhood, or personhood. The same state remains strongly revisable under later
+shared experience.
+
+## Next experiment — Slow-thinking → intuition
+
+The next main-line experiment is `FOUNDATION.md` §37: test whether repeated
+expensive deliberation can become a cheaper learned shortcut without directly
+installing the shortcut, while preserving accuracy and transfer.
