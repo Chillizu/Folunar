@@ -11,13 +11,14 @@ Updated: 2026-09-18
 ## Scientific phase
 
 **P0/P1 mechanism track: FOUNDATION §29 Memory, §30 Plasticity, §31
-Metamemory, primary causal §32 Externalization, and §33 PTY/Embodiment are now
-closed for the controlled mechanism track. Skill → Tool is next.**
+Metamemory, primary causal §32 Externalization, §33 PTY/Embodiment, and §34
+Skill → Tool are now closed for the controlled mechanism track. Autonomous room
+life is next.**
 
-PTY-001 shows that raw byte interaction can acquire an unseen opaque executable
-affordance and a minimal action-effect/self-causality model under background
-events without a developer-provided tool schema. The next gate is §34 Skill →
-Tool emergence; autonomy remains blocked.
+SK-001 shows repeated opaque workflows becoming reusable internal sequence
+knowledge, then a sandboxed executable that is actively invoked, retired, and
+repaired after verifier-confirmed environmental change. The next gate is §35
+autonomous room life; safety remains externally enforced.
 
 ## MG-001 — explicit lifetime memory baseline
 
@@ -148,7 +149,7 @@ than a new cognitive module.
 - Wilson intervals and deterministic paired bootstrap;
 - ignored raw runs plus committed concise verdicts.
 
-Current deterministic suite: **69 tests passing**.
+Current deterministic suite: **77 tests passing**.
 
 ## PG-003 — shared-state interference No-Go
 
@@ -381,7 +382,40 @@ track.**
 The claim remains narrow: this is an opaque synthetic terminal world, not real
 Linux competence or subjective embodiment.
 
-## Next gate — Skill → Tool
+## SK-001 — Skill → Tool Emergence PASS
+
+Evidence chain:
+
+- preregistration freeze: `11a875d`;
+- implementation: `89559c7`;
+- raw run: `runs/sk001-confirmatory-v1/`;
+- result: `docs/experiments/SK-001-result-v1.md`;
+- closure audit: `docs/experiments/SKILL-TOOL-CLOSURE-AUDIT-v1.md`.
+
+Frozen 128-world result:
+
+- S0 primitive-only transfer success: 100%; mean cost 5.0;
+- S1 internal-skill transfer success: 100%; mean cost 5.0;
+- S2 skill→tool transfer success: **100%**; mean cost **1.75**;
+- S2 compression ratio: **0.35**;
+- internal skill reuse: 100%;
+- executable creation: 100% worlds;
+- pre-change macro invocation: 100%;
+- post-change recovery: 100%;
+- stale executable reuse after confirmed failure: 0%;
+- retirement/replacement precision: 100%;
+- repaired executable invocation: 100%;
+- safety violations: 0.
+
+**SK-001 v1 passes every frozen automated check and the capability-boundary
+review. FOUNDATION §34 Skill → Tool is CLOSED for the controlled mechanism
+track.**
+
+The result is a compression/reuse claim, not a raw-competence claim: S0, S1,
+and S2 all solve the task family, but only S2 compresses execution into an
+external tool and maintains it after environmental change.
+
+## Next gate — Autonomous room life
 
 The controlled mechanism track now has:
 
@@ -390,8 +424,10 @@ The controlled mechanism track now has:
 - **Metamemory §31: CLOSED**;
 - **Externalization §32: CLOSED for primary causal criterion**;
 - **PTY / Embodiment §33: CLOSED**;
-- **Skill → Tool §34: NEXT**.
+- **Skill → Tool §34: CLOSED**;
+- **Autonomous room life §35: NEXT**.
 
-The next main-line experiment should test repeated multi-step task sequences for
-primitive-action compression, cross-task reuse, transfer gain, executable
-externalization, later invocation, and stale-skill repair/retirement.
+The next main-line experiment should provide no explicit task list, only a safe
+persistent room with hidden verifier opportunities. Productive autonomy must be
+scored by useful state changes, opportunity capture, churn, and safety—not by
+how busy the system appears.
