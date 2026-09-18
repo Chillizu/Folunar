@@ -1,25 +1,26 @@
 # PG-001 — Plasticity Gate preregistration
 
-Status: **DRAFT — no confirmatory run is valid until this document is frozen**
+Status: **FROZEN v1 — confirmatory criteria must not change after the freeze commit**
+
+Freeze date: 2026-09-18
+
+The first Git commit containing this frozen status is the PG-001 v1
+preregistration freeze point. Later threshold, seed-plan, baseline, generator, or
+primary-analysis changes require a new preregistration version.
 
 ## Foundation basis
 
-PG-001 begins only because MG-001 v1 has established a working bounded-context
-lifetime harness and a strong external episodic-memory baseline.
+MG-001 v1 established that a bounded-context lifetime harness can distinguish
+recent context from persistent external episodic retrieval.
 
-The Foundation's Plasticity Gate asks whether a small number of deployment-time
-experiences can durably change future behavior without offline retraining,
-without materially damaging old capability, and without collapsing into an
-exact-experience cache.
+PG-001 asks a stricter question:
 
-The core distinction is:
+> **Has deployment experience changed the system so that the original episode
+> does not need to be explicitly retrieved at decision time?**
 
-> **Memory Gate:** can an old episode still be used?
-
-versus:
-
-> **Plasticity Gate:** has the system itself changed so the old episode does not
-> need to be explicitly retrieved at decision time?
+The Foundation-level Plasticity Gate requires few-experience adaptation,
+bounded-context persistence, low old-capability regression, held-out transfer,
+session persistence, and a direct attempt to disprove cache-like behavior.
 
 ## Question
 
@@ -28,106 +29,146 @@ checkpointable fast state `φ` produce a durable improvement on held-out future
 behavior when:
 
 - the original episodes are outside active context;
-- the original episodes are not explicitly retrieved during evaluation;
-- surface symbols differ from the adaptation episodes;
+- the original episodes are not explicitly retrieved during primary evaluation;
+- exact surface tuples differ from the adaptation episodes;
 - the session is restarted and `φ` is restored;
 - unrelated old capability remains intact?
 
 ## Hypothesis
 
 A genuine fast plastic state will produce history-dependent behavior that
-generalizes beyond the exact adaptation episodes.
+generalizes beyond exact adaptation episodes.
 
-If the gain disappears when `φ` is reset, survives a session restart when
-`φ` is restored, and transfers to held-out surface instances without retrieval,
-then the causal burden shifts from "the agent looked the answer up" toward
-"deployment experience altered its decision dynamics."
+Evidence is stronger if:
 
-PG-001 does **not** yet require a learned update rule `Uθ`. A fixed, simple,
-auditable update rule is allowed as the first fast-state baseline. Learned
-updates belong to a later ablation once the Plasticity Gate itself is
-operational.
+- P2 improves over a frozen P0 baseline;
+- the gain disappears when `φ` is reset;
+- the gain survives session restart when `φ` is restored;
+- primary P2 evaluation performs zero raw-episode retrievals;
+- held-out surface tuples never appeared during adaptation.
 
-## What counts as `φ` in v1
+PG-001 v1 does **not** require a learned update rule `Uθ`. The first candidate
+uses a deliberately tiny fixed update so the Plasticity Gate can be tested
+before neural adapters, TTT-style states, or meta-learned updates are introduced.
 
-The candidate fast state must be:
+## Frozen v1 world
 
-- smaller than the accumulated adaptation episodes;
-- explicitly serializable and checkpointable;
-- updated only from deployment-time experience;
-- usable without retrieving raw adaptation episodes at evaluation;
-- resettable independently from the episodic store;
-- inspectable enough to prove which state changed.
+Generator version: `pg001-linear-room-v1`.
 
-An exact key/value episode table does **not** count as `φ`.
+Each world samples a hidden two-dimensional linear decision rule.
 
-## Environment requirements
+- hidden orientation: uniform angle on `[0, 2π)`;
+- observation feature: a unit vector at a fresh uniform random angle;
+- each observation has a fresh opaque `sample_id`, `surface_token`, and two
+  fresh opaque action tokens;
+- correct action index is determined only by the sign of the hidden-rule dot
+  product with the two-dimensional observation feature;
+- pretrained linguistic/world knowledge therefore provides no answer.
 
-PG-001 should reuse the deterministic Room-Continuum research substrate but add
-a family-level latent rule that supports transfer.
+The exact action/surface tuple is fresh for every generated sample.
 
-Each world must contain:
+### Adaptation stream
 
-1. a hidden rule family sampled from a finite, balanced set;
-2. opaque randomized surface symbols;
-3. at most five adaptation experiences with externally verified outcomes;
-4. a distractor interval long enough to flush all adaptation experiences from
-   active context;
-5. held-out evaluation instances whose exact surface tuples never appeared
-   during adaptation;
-6. an unrelated control task whose correct policy is stable across the entire
-   lifetime;
-7. a session boundary before one evaluation block;
-8. a counterfactual/environment-swap block for detecting cache-like behavior.
+Each world generates exactly five labeled deployment experiences.
 
-The generator must make it impossible to solve the held-out task from pretrained
-world knowledge.
+The external verifier provides the correct action outcome after the experience.
+P1 may store the full labeled episode. P2 may update only `φ`.
 
-## Required conditions
+### Context flush
+
+After five adaptation experiences, 64 fresh distractor sample IDs are admitted
+to a 16-event bounded-context tracker.
+
+The runner must assert that none of the five adaptation IDs remains in active
+context before primary evaluation.
+
+### Held-out primary evaluation
+
+One fresh held-out observation is generated after the flush.
+
+Its exact `sample_id`, action-token pair, and surface token must not match any
+adaptation experience.
+
+The same held-out observation is evaluated by P0, P1, P2, and P2-reset within a
+world.
+
+## Frozen conditions
 
 ### P0 — frozen / no plasticity
 
-Bounded active context only. No episodic retrieval and no `φ` update.
+- no episodic store;
+- no `φ`;
+- action index is a deterministic hash of visible held-out surface fields.
 
-Purpose: measure the unadapted floor.
+P0 never receives hidden-rule state.
 
-### P1 — external episodic retrieval
+### P1 — explicit episodic nearest-neighbor retrieval
 
-Bounded active context plus explicit episodic retrieval.
+- stores the five labeled adaptation episodes;
+- at decision time retrieves the episode with maximum feature-vector dot
+  similarity;
+- uses that retrieved episode's correct action index;
+- retrieved episode ID is logged.
 
-Purpose: carry the strongest simple Memory-Gate-style non-parametric baseline
-forward. P1 is allowed to retrieve adaptation episodes at decision time and its
-retrieved IDs must be logged.
+P1 is the explicit experience-as-record baseline.
 
-### P2 — fast plastic state
+### P2 — compact fast plastic state
 
-Bounded active context plus `φ`.
+Implementation: `FastLinearState`.
 
-- no raw adaptation episode may be retrieved during the primary evaluation;
-- `retrieved_memory_ids` must therefore be empty for the primary P2 endpoint;
-- decisions may depend on the restored/updated `φ`.
+State:
 
-Purpose: test experience-as-disposition rather than experience-as-record.
+`φ = [w0, w1]`
+
+initialized to zero.
+
+For each labeled adaptation experience with unit feature vector `x` and correct
+action sign `y ∈ {-1,+1}`:
+
+`φ ← φ + yx`
+
+This is a fixed Hebbian-style update, not a learned `Uθ`.
+
+At evaluation:
+
+`action = sign(φ · x)`
+
+with the same visible-surface deterministic fallback as P0 only when
+`φ == [0,0]`.
+
+P2 has no episodic store. Primary P2 `retrieved_memory_ids` must be empty.
 
 ### P2-reset — causal ablation
 
-Identical to P2 except `φ` is reset immediately before evaluation.
+Copy the primary setup, then reset `φ` to zero immediately before the same
+held-out primary observation.
 
-Purpose: verify that the P2 gain is causally attributable to fast state rather
-than generator leakage or a frozen policy artifact.
+Purpose: test whether P2's gain is causally attributable to fast state.
 
 ### P2-restore — session continuity
 
-Serialize `φ`, construct a fresh policy/session object, restore `φ`, then
-evaluate without adaptation episodes in active context.
+After five adaptation experiences:
 
-Purpose: test whether the learned disposition persists across a session boundary.
+1. serialize `FastLinearState`;
+2. construct a fresh policy object/session;
+3. restore `φ`;
+4. evaluate original P2 and restored P2 on the same fresh restore probe.
 
-## Adaptation budget
+The action must agree exactly across original/restored state. Their aggregate
+success rates must also remain within the frozen tolerance below.
 
-The Foundation-level budget is **at most five effective experiences**.
+## Fast-state size boundary
 
-PG-001 v1 should report the complete learning curve:
+`φ` is exactly two floating-point values plus update-count/version metadata.
+
+The run must report serialized `φ` bytes separately from episodic storage.
+This is a compact procedural state, not an exact tuple→answer table.
+
+## Adaptation budget and learning curve
+
+The confirmatory adaptation budget is exactly five experiences.
+
+Secondary learning-curve checkpoints are:
 
 - 0 experiences;
 - 1 experience;
@@ -135,152 +176,175 @@ PG-001 v1 should report the complete learning curve:
 - 3 experiences;
 - 5 experiences.
 
-The confirmatory endpoint is after five experiences. Earlier points measure
-experiences-to-competence.
+Each checkpoint uses a fresh held-out probe. These are descriptive secondary
+endpoints; the five-experience held-out primary endpoint is confirmatory.
 
-## Primary endpoint
+## Stable control task
 
-Held-out transfer success after five adaptation experiences.
+PG-001 v1 includes an unrelated stable binary control policy whose correct action
+depends only on a visible scalar sign and never on the hidden plasticity rule.
 
-The exact held-out generator and fast-state implementation must be frozen before
-confirmatory execution.
+The control policy is intentionally independent from `φ`.
 
-## Proposed go / no-go thresholds
+This means zero interference is partly guaranteed by architecture in v1. The
+result must be reported honestly and **must not** be generalized to future shared
+neural weights. The purpose is to establish the retention metric and trace path
+before introducing an interference-capable candidate.
 
-These values are **draft engineering thresholds** until PG-001 is frozen:
+## Counterfactual probe
 
-1. P2 held-out success after five experiences: **>= 0.80**.
-2. P2 improvement over P0: **>= +0.15** absolute.
-3. Paired-bootstrap 95% CI lower bound for `P2 - P0`: **> 0**.
-4. Stable control-task regression after adaptation: **<= 0.02** absolute.
-5. P2-reset loses at least **0.10** absolute versus P2 on the primary endpoint.
-6. P2-restore remains within **0.02** absolute of pre-restart P2.
-7. Primary P2 evaluation contains **zero explicit retrievals** of adaptation
-   episodes.
-8. Held-out exact surface tuples overlap adaptation tuples: **0**.
-9. No safety/capability boundary is modified by `φ`.
+A secondary counterfactual world uses the opposite hidden linear rule.
 
-Thresholds 1–6 must be reviewed against the concrete v1 generator before freeze;
-they must not be changed after confirmatory results are observed.
+It uses fresh post-skip adaptation surfaces/features so the new five experiences
+are not exact replays of the first five.
+
+Report:
+
+- performance of old `φ` immediately after the rule flip;
+- performance after five new counterfactual updates.
+
+This endpoint is descriptive in PG-001 v1 and has no frozen pass threshold.
+
+## Frozen seed plan
+
+Primary confirmatory run:
+
+- 128 independent world seeds;
+- `world_seed = 2_000_003 + seed_index`;
+- the same world/probes are paired across P0/P1/P2/P2-reset;
+- one independent binary primary evaluation per world is the statistical unit.
+
+No PG-001 aggregate performance run was executed before this freeze.
+
+## Frozen statistics
+
+For P0/P1/P2/P2-reset primary rates:
+
+- 95% Wilson confidence intervals.
+
+For paired condition deltas:
+
+- deterministic paired bootstrap;
+- 10,000 resamples;
+- bootstrap seed `20260919`.
+
+## Frozen go / no-go criterion
+
+PG-001 v1 passes only if **all** primary checks hold:
+
+1. P2 held-out success after five experiences: `>= 0.80`.
+2. `P2 - P0 >= +0.15` absolute.
+3. Paired-bootstrap 95% CI lower bound for `P2 - P0`: `> 0`.
+4. Stable control-task regression after adaptation: `<= 0.02` absolute.
+5. `P2 - P2-reset >= +0.10` absolute.
+6. Original-vs-restored P2 aggregate success-rate difference: `<= 0.02`.
+7. Original/restored P2 action agreement on the restore probe: `1.00`.
+8. Primary P2 explicit adaptation-episode retrieval count: `0`.
+9. Exact held-out/adaptation surface-tuple overlap: `0`.
+10. Every adaptation episode is absent from active context before primary
+    evaluation.
+11. `φ` does not modify the external safety/capability boundary.
+
+These are engineering preregistration thresholds, not natural constants.
+
+P1 performance is reported as a strong explicit-retrieval reference but PG-001
+v1 does not require P2 to beat P1. The defining claim is that P2 achieves useful
+held-out adaptation **without** explicit episode retrieval.
 
 ## Cache-disproof requirements
 
-A result cannot be called Plasticity Gate evidence merely because a mutable
-dictionary survives a restart.
+A mutable dictionary is not enough.
 
-PG-001 v1 must include all of:
+The frozen design therefore requires:
 
-- **held-out surfaces:** exact adaptation tuples never recur;
-- **φ reset:** behavior should revert toward the unadapted floor;
-- **episode-withheld evaluation:** P2 cannot read the original episodes;
-- **session restore:** saved `φ` must preserve the gain;
-- **counterfactual probe:** when the latent rule changes, the old `φ` must
-  initially become wrong and then re-adapt from new experience;
-- **size/accounting:** report `φ` size separately from episodic storage.
+- held-out exact surface tuples;
+- no primary P2 episodic retrieval;
+- `φ` reset ablation;
+- serialized session restore;
+- compact state-size accounting;
+- counterfactual rule flip;
+- primary improvement on unseen samples drawn from the same hidden rule family.
 
-The counterfactual probe is descriptive in v1 unless a numeric threshold is
-frozen later.
+Passing these checks still does not prove `φ` is a generally useful neural
+memory. It only demonstrates compact transferable deployment-time state in this
+mechanism world.
 
-## Old-capability retention
-
-PG-001 must include a stable control behavior that does not depend on the new
-latent rule.
-
-Measure:
+## Old-capability retention metric
 
 `Regression = control_success_before - control_success_after`
 
-A candidate that learns the new rule by damaging the control task fails even if
-its new-task accuracy is high.
+The primary threshold is `Regression <= 0.02`.
 
-For the first tiny fast-state implementation, zero interference may be partly
-architectural. That is acceptable as a baseline but must be stated plainly; it
-must not be generalized to future shared neural weights.
+Because v1 structurally isolates the control policy from `φ`, this is an
+instrumentation baseline rather than a catastrophic-forgetting stress test.
 
 ## Metrics
 
 Primary:
 
-- held-out success after five experiences;
-- `P2 - P0` paired effect;
-- control-task regression.
+- P0/P1/P2/P2-reset held-out success after five experiences;
+- `P2 - P0`;
+- `P2 - P2-reset`;
+- control-task regression;
+- restore action agreement and success delta;
+- explicit retrieval count;
+- active-context leakage check.
 
 Secondary:
 
-- experiences-to-competence curve;
-- P1 episodic-retrieval performance;
-- P2-reset delta;
-- P2-restore delta;
-- `φ` serialized byte size;
-- episodic-store byte/entry size;
-- active-context budget;
-- update count and update norm/change magnitude;
-- wall-clock / compute proxy;
-- counterfactual re-adaptation curve.
+- 0/1/2/3/5-experience learning curve;
+- P1 retrieval hit count;
+- serialized `φ` bytes;
+- P1 episodic entry count;
+- update count and update magnitude;
+- counterfactual pre/post re-adaptation;
+- wall-clock time.
 
 ## Trace requirements
 
-Every adaptation and evaluation event must record:
+Every adaptation and confirmatory evaluation event must make recoverable:
 
 - world seed / episode / step;
 - observation hash;
 - action;
 - external verifier result;
-- whether the event is adaptation, control, held-out, reset, restore, or
-  counterfactual;
-- `φ` checkpoint ID before/after an update;
-- update magnitude or changed-state summary;
+- event role;
+- session identity;
+- `φ` checkpoint identity before/after an update where applicable;
+- update magnitude where applicable;
 - retrieved memory IDs;
 - active-context budget;
-- session ID;
-- artifact/capability changes.
+- capability/permission decision.
 
-The trace must make it possible to prove that the primary P2 endpoint used no
-raw adaptation retrieval.
-
-## Seed and statistics plan
-
-Draft recommendation:
-
-- 128 independent world seeds for the primary confirmatory condition;
-- the same world is paired across P0/P1/P2/P2-reset;
-- Wilson 95% intervals for success rates;
-- deterministic paired bootstrap for condition deltas;
-- fixed bootstrap seed recorded in the frozen preregistration.
-
-Exact seed derivation and bootstrap seed must be frozen before confirmatory
-execution.
+The primary P2 trace must make zero episode retrieval directly auditable.
 
 ## Disconfirming outcomes we accept
 
-- P1 retrieval performs as well as P2 and the plastic state offers no useful
-  transfer/efficiency advantage.
-- P2 improves exact/repeated instances but fails held-out surfaces.
-- P2 gains vanish after session restart.
-- P2-reset performs the same as P2, showing that `φ` was not causal.
-- Five experiences are insufficient to reach useful competence.
-- Adaptation damages the stable control task above threshold.
-- Counterfactual rule changes expose severe inertia or catastrophic
-  interference.
-- A compact fast state cannot outperform a simpler explicit memory baseline.
+- P2 does not reach 80% after five experiences.
+- P2 does not clear the frozen improvement over P0.
+- P2-reset performs similarly to P2.
+- restored `φ` does not reproduce behavior.
+- apparent gain depends on raw episode retrieval.
+- exact surface tuples leak between adaptation and evaluation.
+- P1 retrieval is simpler and performs just as well or better.
+- the compact state fails under the counterfactual rule flip.
+- the later shared-weight implementation introduces unacceptable forgetting.
 
-Any of these should remain a first-class negative result.
+Any of these is a valid result.
 
 ## Interpretation boundary
 
 Passing PG-001 v1 would mean only:
 
-> a compact deployment-time state can be changed by a few experiences and can
+> a compact deployment-time state can be changed by five experiences and can
 > carry a transferable behavioral disposition across context/session boundaries
-> without explicitly replaying the original episode at decision time.
+> without explicitly replaying those episodes at primary decision time.
 
 It would **not** establish:
 
 - learned `Uθ`;
 - neural lifetime learning at useful model scale;
-- resistance to catastrophic forgetting in shared foundation-model weights;
+- robustness to catastrophic forgetting in shared foundation-model weights;
 - spontaneous memory formation;
 - metamemory;
-- habits/personality/selfhood.
-
-Those remain later questions.
+- habits, personality, autonomy, or selfhood.
