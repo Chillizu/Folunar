@@ -6,86 +6,120 @@ Updated: 2026-09-18
 
 - New research generation: `Chillizu/Folunar`, branch `main`.
 - Historical generation: `Chillizu/Folunar-Echo`, archived and preserved.
-- The old PEDA/CaSolis-era evidence is lineage, not baggage; negative results
-  must remain available for comparison.
+- PEDA/CaSolis-era negative results remain part of the active research lineage.
 
 ## Scientific phase
 
-**P0: reproducible research substrate → first gate completed.**
+**P0/P1 research substrate: Memory baseline passed; first Plasticity mechanism
+passed its frozen primary gate but exposed weak counterfactual re-adaptation.**
 
-No custom Folunar cognitive architecture has been implemented in this generation
-yet. That remains intentional.
-
-The research sequence is:
-
-1. Memory — **MG-001 v1 passed for the frozen external episodic baseline**.
-2. Plasticity — next scientific target.
-3. Metamemory — only after Plasticity has a clean result.
-
-Embodiment, externalization, skills/tools, and longitudinal autonomy remain
-out of scope until those earlier gates earn them.
+The main research line remains inside **Plasticity** rather than advancing to
+Metamemory immediately.
 
 ## MG-001 Memory Gate v1
 
-Preregistration was frozen before implementation/results:
+Frozen evidence chain:
 
-- freeze commit: `6b6fb35`;
-- implementation commit: `eef5a9d`;
-- 128 independent worlds per delay;
-- delays: 100 / 1,000 / 10,000 / 100,000;
-- B0: recent context 16;
-- B1: recent context 64;
-- B2: recent context 16 + deterministic episodic top-1 retrieval.
+- preregistration: `6b6fb35`;
+- implementation: `eef5a9d`;
+- result: `f0f0558`.
 
-Primary 100k-step result:
+At 100k steps:
 
-- B0: `69/128 = 53.9%`;
-- B1: `69/128 = 53.9%`;
-- B2: `128/128 = 100%`;
-- B2 delta: `+46.1pp`;
+- B0/B1: `69/128 = 53.9%`;
+- B2 external episodic top-1: `128/128 = 100%`;
+- delta: `+46.1pp`;
 - paired-bootstrap 95% CI: `[+37.5pp, +54.7pp]`;
-- B2 false intrusion: `0`;
-- target exposure absent from active context in every evaluated trial.
+- false intrusion: 0;
+- target exposure absent from active context in every trial.
 
-Frozen numeric/leakage checks pass. See
-`docs/experiments/MG-001-result-v1.md`.
+Interpretation: the lifetime harness cleanly distinguishes bounded recent context
+from persistent explicit episodic retrieval. This is a baseline result, not
+neural lifetime learning.
 
-Interpretation is deliberately narrow: the result validates the mechanism
-benchmark and establishes simple persistent external episodic retrieval as a
-strong baseline. It is **not** evidence of neural lifetime plasticity or
-human-like memory.
+See `docs/experiments/MG-001-result-v1.md`.
 
-## Research infrastructure now present
+## PG-001 Plasticity Gate v1
 
-- append-only schema-versioned JSONL trace;
-- trace schema v2 includes external verifier results and still reads v1;
-- deterministic randomized Room-Continuum v0 generator;
-- external behavioral verifier;
-- frozen B0/B1/B2 baseline policies;
-- Wilson interval + deterministic paired-bootstrap analysis;
-- smoke and confirmatory experiment CLI;
-- raw runs isolated under ignored `runs/`.
+Frozen evidence chain:
+
+- draft: `b9b3dbe`;
+- mechanism scaffold: `ce6f23e`;
+- preregistration freeze: `916c347`;
+- runner: `e5ac99a`;
+- raw run: ignored local `runs/pg001-confirmatory-v1/`.
+
+Primary 128-world result after five deployment experiences:
+
+- P0 frozen: `67/128 = 52.3%`;
+- P1 explicit episodic nearest-neighbor: `113/128 = 88.3%`;
+- P2 two-float fast state, **no retrieval**: `115/128 = 89.8%`;
+- P2-reset: `67/128 = 52.3%`;
+- `P2 - P0 = +37.5pp`, bootstrap 95% CI
+  `[+28.9pp, +46.1pp]`;
+- restore action agreement: 100%;
+- control regression: 0;
+- primary P2 retrieval count: 0;
+- held-out/adaptation exact surface overlap: 0;
+- mean serialized `φ`: 80.3 bytes.
+
+All frozen PG-001 primary checks pass.
+
+However the counterfactual rule-flip probe is a material negative result:
+
+- old `φ` after rule flip: `11.7%`;
+- after five contradictory new experiences: only `58.6%`.
+
+The fixed additive update learns a strong disposition but revises it poorly.
+
+See `docs/experiments/PG-001-result-v1.md`.
+
+## Current research interpretation
+
+We now have two different, experimentally separated forms of "past affects
+present":
+
+1. **experience-as-record** — MG-001 B2 explicitly retrieves an old episode;
+2. **experience-as-disposition** — PG-001 P2 compresses five experiences into a
+   tiny state and changes held-out behavior without retrieval.
+
+That distinction is real in the current mechanism track.
+
+What is **not** solved is continual revision. A disposition that cannot change
+when the world changes is not yet the kind of lifetime plasticity Folunar needs.
+
+## Research infrastructure
+
+- schema-versioned append-only JSONL trace;
+- external verifier results in trace schema v2;
+- deterministic randomized Room-Continuum MG world;
+- deterministic PG linear-rule world;
+- bounded-context leakage assertions;
+- explicit episodic and compact fast-state baselines;
+- reset and session-restore ablations;
+- Wilson intervals + deterministic paired bootstrap;
+- ignored raw run artifacts plus committed concise verdicts.
+
+Current deterministic suite before result-doc-only changes: **19 tests passing**.
 
 ## Next recommended slice
 
-Start **PG-001 / Plasticity Gate preregistration** before implementing any fast
-state.
+Stay inside Plasticity and create **PG-002: revision/interference gate**.
 
-The key question should be stricter than MG-001:
+Question:
 
-> after a small number of deployment-time experiences, can behavior remain
-> improved after the original episodes leave active context **without explicitly
-> retrieving those episodes at decision time**, while old capabilities remain
-> intact?
+> Can `φ` revise a contradicted disposition within <=5 new experiences without
+> erasing unrelated retained behavior?
 
-The first Plasticity implementation should still avoid custom backbones. Compare
-a frozen/no-plastic baseline, external episodic retrieval, and the smallest
-checkpointable fast-state candidate before considering learned update rules.
+Start with the smallest fixed update-law ablation:
 
-## Validation
+1. current additive accumulation;
+2. decayed / recency-weighted accumulation;
+3. normalized or bounded fast state;
+4. error-gated update.
 
-Current deterministic suite: 13 unit tests passing.
+Do not add replay, meta-learning, a custom backbone, or Metamemory until simpler
+update dynamics have been tested against the counterfactual failure.
 
-Optional `ruff` validation was attempted through `uv`, but the dev dependency
-is not installed in the environment; no lint result is claimed from that
-attempt.
+The immediate success target is not "more accuracy on the original world." It is
+**rapid revision under contradiction without broad forgetting**.
