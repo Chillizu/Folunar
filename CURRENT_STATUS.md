@@ -10,14 +10,15 @@ Updated: 2026-09-18
 
 ## Scientific phase
 
-**P0/P1 mechanism track: FOUNDATION §29 Memory, §30 Plasticity, and §31
-Metamemory are now closed for the controlled mechanism track. Externalization is
-the next gate.**
+**P0/P1 mechanism track: FOUNDATION §29 Memory, §30 Plasticity, §31
+Metamemory, and the primary causal §32 Externalization criterion are now closed
+for the controlled mechanism track. Embodiment / raw PTY is next.**
 
-MM-001 closes the first grounded metamemory gate with calibrated five-way
-memory-state discrimination and search-on-forgetting behavior. The project may
-now preregister Gate 4 Externalization, but must not skip onward to autonomy,
-personality, or unrestricted tool emergence.
+EX-001 shows that grounded forgetting pressure can learn selective use of a
+generic opaque persistent byte object and improve delayed performance. Stale
+maintenance/organization remain open external-memory follow-ups. The next gate
+is §33 PTY/Embodiment; do not skip to skill emergence, autonomy, or unrestricted
+tool growth.
 
 ## MG-001 — explicit lifetime memory baseline
 
@@ -148,7 +149,7 @@ than a new cognitive module.
 - Wilson intervals and deterministic paired bootstrap;
 - ignored raw runs plus committed concise verdicts.
 
-Current deterministic suite: **53 tests passing**.
+Current deterministic suite: **60 tests passing**.
 
 ## PG-003 — shared-state interference No-Go
 
@@ -311,16 +312,57 @@ part of the result rather than patched away.
 review. FOUNDATION §31 Metamemory is therefore CLOSED for the controlled
 mechanism track.**
 
-## Next gate — Externalization
+## EX-001 — Forgetting-Pressure Externalization PASS
+
+Evidence chain:
+
+- preregistration freeze: `db6401e`;
+- implementation: `2ae9f07`;
+- raw run: `runs/ex001-confirmatory-v1/`;
+- result: `docs/experiments/EX-001-result-v1.md`;
+- closure audit: `docs/experiments/EXTERNALIZATION-CLOSURE-AUDIT-v1.md`.
+
+EX-001 provides only a random-ID persistent byte object and learns whether
+writing is useful from 8 grounded FORGOTTEN calibration items. Primary keys are
+fresh and disjoint from calibration.
+
+Frozen 128-world result:
+
+- X0 internal-only pressure delayed success: 0%;
+- X1 write-all pressure delayed success: 100%;
+- X2 learned forgetting-pressure delayed success: **100%**;
+- X2-meta-reset delayed success: **0%**;
+- X2 pressure-item write rate: 100%;
+- X2 stable-item write rate: 0%;
+- X2 primary write count: 12/world vs X1 24/world;
+- X2 / X1 primary write ratio: **0.50**;
+- artifact creation: 100% worlds;
+- later artifact reuse: 100% worlds;
+- external read/use on pressure recurrence: 100%;
+- stable-task regression: 0pp.
+
+The key causal result is the meta-reset ablation: with the same learned
+`Q_write/Q_skip` and the same storage mechanics, removing the FORGOTTEN
+eligibility signal removes both externalization and its delayed benefit.
+
+**EX-001 v1 passes every frozen automated check and the capability-boundary
+review. FOUNDATION §32's primary causal Externalization criterion is therefore
+CLOSED for the controlled mechanism track.**
+
+This does not establish autonomous stale-entry maintenance or artifact
+organization; those remain explicit follow-up questions.
+
+## Next gate — Embodiment / raw PTY
 
 The controlled mechanism track now has:
 
 - **Memory §29: CLOSED**;
 - **Plasticity §30: CLOSED**;
 - **Metamemory §31: CLOSED**;
-- **Externalization §32: NEXT**.
+- **Externalization §32: CLOSED for primary causal criterion**;
+- **Embodiment / PTY §33: NEXT**.
 
-The next main-line slice should test whether detected memory limits cause useful
-persistent external artifacts to appear **without directly instructing the
-system to create notes**. Do not jump from MM-001 straight to autonomy or an
-unbounded skill/tool layer.
+The next main-line experiment should compare explicit tool-schema access against
+raw PTY read/write on an unseen executable, measuring probes-to-affordance,
+unseen-tool success, action-effect prediction, self-causality, and separation of
+background events from self-caused effects.
