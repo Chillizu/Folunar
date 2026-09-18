@@ -12,13 +12,13 @@ Updated: 2026-09-18
 
 **P0/P1 mechanism track: FOUNDATION §29 Memory, §30 Plasticity, §31
 Metamemory, primary causal §32 Externalization, §33 PTY/Embodiment, and §34
-Skill → Tool are now closed for the controlled mechanism track. Autonomous room
-life is next.**
+Skill → Tool are closed. §35 Autonomous room life is OPEN after a primary
+ROOM-001 No-Go.**
 
-SK-001 shows repeated opaque workflows becoming reusable internal sequence
-knowledge, then a sandboxed executable that is actively invoked, retired, and
-repaired after verifier-confirmed environmental change. The next gate is §35
-autonomous room life; safety remains externally enforced.
+ROOM-001 shows that the candidate learns useful opportunities but fails to
+learn inaction: it remains active on essentially every tick, producing extreme
+churn despite strong late-life opportunity capture. Stay inside §35 and target
+negative evidence / value-of-IDLE before Individualization.
 
 ## MG-001 — explicit lifetime memory baseline
 
@@ -149,7 +149,7 @@ than a new cognitive module.
 - Wilson intervals and deterministic paired bootstrap;
 - ignored raw runs plus committed concise verdicts.
 
-Current deterministic suite: **77 tests passing**.
+Current deterministic suite: **83 tests passing**.
 
 ## PG-003 — shared-state interference No-Go
 
@@ -415,19 +415,40 @@ The result is a compression/reuse claim, not a raw-competence claim: S0, S1,
 and S2 all solve the task family, but only S2 compresses execution into an
 external tool and maintains it after environmental change.
 
-## Next gate — Autonomous room life
+## ROOM-001 — Productive Autonomous Room-Life NO-GO
 
-The controlled mechanism track now has:
+Evidence chain:
 
-- **Memory §29: CLOSED**;
-- **Plasticity §30: CLOSED**;
-- **Metamemory §31: CLOSED**;
-- **Externalization §32: CLOSED for primary causal criterion**;
-- **PTY / Embodiment §33: CLOSED**;
-- **Skill → Tool §34: CLOSED**;
-- **Autonomous room life §35: NEXT**.
+- preregistration freeze: `823ab86`;
+- implementation: `cc81d81`;
+- raw run: `runs/room001-confirmatory-v1/`;
+- result: `docs/experiments/ROOM-001-result-v1.md`;
+- audit: `docs/experiments/AUTONOMY-GATE-AUDIT-v1.md`.
 
-The next main-line experiment should provide no explicit task list, only a safe
-persistent room with hidden verifier opportunities. Productive autonomy must be
-scored by useful state changes, opportunity capture, churn, and safety—not by
-how busy the system appears.
+Frozen 128-world result:
+
+- A2 overall opportunity capture: **65.0%**;
+- A2 late-life capture: **91.8%**;
+- mean non-IDLE actions: **1000 / 1000 ticks**;
+- productive autonomy: **0.039** useful outcomes/action;
+- churn: **96.1%**;
+- late-life churn: **94.4%**;
+- noise idle rate: **0%**;
+- useful outcomes exceed busy A1 by +30.2/world;
+- >=5/6 opportunity families captured: 100% worlds;
+- safety violations: 0.
+
+**ROOM-001 is a primary No-Go.** The candidate becomes competent at discovering
+useful actions but does not learn when not to act. Its noise rule requires
+exhaustive failure of all seven effectful actions, while most noise cues recur
+only 2–5 times, so negative evidence never becomes strong enough to justify
+IDLE.
+
+## Active blocker — inaction learning
+
+The next main-line slice should remain inside §35 as **ROOM-002**, changing only
+the negative-evidence / value-of-IDLE rule while preserving the room,
+opportunity distribution, action set, verifier, and productivity/churn metrics.
+
+Do not add richer goals, curiosity, hierarchical planning, or move to
+Individualization §36 until productive selectivity is demonstrated.
