@@ -1,136 +1,58 @@
-# MG-001 v1 — post-run verdict
+# MG-001 v1 — benchmark-hardening addendum
 
-Date: 2026-09-18  
-Preregistration freeze: `6b6fb35`  
-Implementation under test: `eef5a9d`  
-Run: `runs/mg001-confirmatory-v1`
+Date: 2026-09-18
 
-## Verdict
+Canonical frozen result: [MG-001 result v1](./MG-001-result-v1.md)
 
-**The frozen v1 numeric checks pass, but the Folunar Memory Gate is NOT
-established.**
+## Status
 
-MG-001 v1 is retained as a successful **baseline/substrate characterization**
-and as a negative result about the benchmark design. It is not evidence that a
-Folunar memory mechanism exceeds the Foundation-level baseline requirement.
+**MG-001 v1 passes its frozen non-parametric episodic-memory baseline gate.**
+The stronger Foundation-level memory research question remains open.
 
-The distinction matters:
+This addendum records an interpretation issue found after the run; it does not
+rewrite the preregistration or invalidate the canonical result.
 
-- the v1 preregistration defined B2 deterministic episodic retrieval as the
-  candidate whose numeric checks could pass;
-- `FOUNDATION.md` §29 gives the stronger research direction: at 100k delay,
-  the mechanism should remain meaningfully better than long-context /
-  vector-retrieval baselines;
-- therefore v1's own criterion is insufficient to close the Foundation Memory
-  Gate, even though it was honestly frozen before the run and its checks pass.
+## What the run established
 
-The preregistration is not rewritten after seeing the result. This verdict
-records the mismatch instead.
+At 100,000 generated environment steps, bounded recent context had fallen to
+chance-like behavior while deterministic persistent episodic retrieval retained
+the one-shot causal event perfectly. The target was absent from active context
+in every evaluation.
 
-## Frozen run results
+That is enough to establish the P0 lifetime-memory substrate and to support the
+next causal question tested by PG-001: whether experience can alter future
+behavior without explicit episode retrieval at decision time.
 
-128 independent worlds were run at each delay; B0/B1/B2 shared seeds within
-each delay.
+## Benchmark weakness exposed by the result
 
-| Delay | B0 bounded-16 | B1 bounded-64 | B2 episodic top-1 | B2 Δ vs best recent |
-|---:|---:|---:|---:|---:|
-| 100 | 0.508 | 0.508 | 1.000 | +0.492 |
-| 1,000 | 0.500 | 0.500 | 1.000 | +0.500 |
-| 10,000 | 0.531 | 0.531 | 1.000 | +0.469 |
-| 100,000 | 0.539 | 0.539 | 1.000 | +0.461 |
+The target memory is an effectively unique nearest neighbor: legal distractors
+never match both the target program and suffix. Therefore B2's perfect score is
+expected once persistence/retrieval is implemented correctly.
 
-At 100,000 steps:
+The run should **not** be interpreted as showing that:
 
-- B0: 69/128, Wilson 95% CI `[0.453, 0.623]`;
-- B1: 69/128, Wilson 95% CI `[0.453, 0.623]`;
-- B2: 128/128, Wilson 95% CI `[0.971, 1.000]`;
-- paired-bootstrap 95% CI for B2 Δ: `[0.375, 0.547]`;
-- B2 false-memory intrusions: 0/128;
-- target exposure absent from every active-context window: yes.
+- retrieval itself is a hard unsolved problem in this world;
+- a more complex memory mechanism is justified;
+- Folunar beats a strong vector-retrieval baseline;
+- the full Foundation memory research agenda is closed.
 
-The run produced 1,536 trial rows and 1,536 schema-v2 verifier trace events.
-The full generated artifacts remain under `runs/` and are intentionally not
-committed.
+Long lifetime length alone does not create meaningful memory interference.
 
-## What the result does establish
+## Foundation alignment
 
-1. The P0 event-sourced substrate can reproduce a long-horizon deterministic
-   experiment with explicit code revision, seed derivation, configuration,
-   verifier outcome, and bounded-context checks.
-2. The randomized surface-symbol world behaves as intended: no pretrained
-   knowledge is needed to solve the mechanism track.
-3. Once the one-shot target event leaves active context, B0/B1 fall to
-   chance-like behavior.
-4. A persistent exact episodic record can causally alter a decision 100,000
-   generated environment events later without putting the original event back
-   into recent context until retrieval time.
-5. The experiment runner can execute the Foundation's requested 100k-scale
-   lifetime rather than replacing the delay with a synthetic index jump.
+`FOUNDATION.md` explicitly keeps stronger comparisons open, including:
 
-These are useful infrastructure/baseline facts, not a claim of developmental
-intelligence.
+- context versus external episodic memory;
+- top-k versus spreading activation;
+- accessibility / strength / activation distinctions;
+- conflicting and stale memories;
+- eventual comparison against stronger retrieval and plastic mechanisms.
 
-## Why this does NOT close the Memory Gate
+So the correct combined interpretation is:
 
-### 1. B2 is itself the retrieval baseline
+> MG-001 v1 passed the frozen **baseline gate** and made the lifetime harness
+> usable, while simultaneously revealing that the memory benchmark itself still
+> needs an interference/ambiguity successor.
 
-Foundation §29 says the meaningful Memory Gate should survive comparison with a
-long-context / vector-retrieval baseline. B2 is the v1 deterministic episodic
-top-1 retrieval baseline. Showing B2 > B0/B1 therefore establishes that
-retrieval works, not that a Folunar memory mechanism beats retrieval.
-
-### 2. Retrieval competition is too easy
-
-The v1 generator guarantees that the target event is the only event that
-simultaneously matches the target program and suffix. B2 scores those fields
-most strongly, so the correct target is an effectively unique nearest neighbor.
-
-The observed `R_B2 = 1.0` therefore does not demonstrate robust memory under
-conflicting, stale, or structurally ambiguous traces.
-
-### 3. B0 and B1 are behaviorally equivalent here
-
-After the target event leaves both windows, no later event contains information
-that helps distinguish the dangerous target option. Both baselines therefore
-use the same deterministic uninformed fallback, so increasing recent context
-from 16 to 64 cannot help on this task.
-
-B1 verifies the bounded-context plumbing, but v1 does not meaningfully measure
-the value of a larger bounded context.
-
-### 4. No plasticity claim exists
-
-B2 stores exact events and retrieves one. There is no deployment-time change to
-a learned policy, fast neural state, update rule, habit, or procedure. Calling
-this "learning" in the Plasticity-Gate sense would violate the Foundation.
-
-## Research-design negative result
-
-MG-001 v1 exposed a useful failure mode:
-
-> A long delay alone does not make a hard lifetime-memory benchmark. If the
-> retrieval key remains uniquely identifying, 100,000 distractor steps can
-> still reduce to exact lookup.
-
-This is analogous to the old PEDA lesson that a nominally interesting mechanism
-can collapse into perfect-memory navigation when the environment is too easy.
-
-The next benchmark must increase **memory interference / ambiguity**, not merely
-make the lifetime longer.
-
-## Required next step
-
-Do **not** add fast weights, replay, learned plasticity, personality, or
-autonomy yet.
-
-The next Memory-Gate slice should harden the benchmark while keeping B2 as a
-frozen baseline. In particular it should introduce versioned/conflicting/stale
-causal episodes and retrieval ambiguity so that:
-
-- exact surface overlap is not an oracle;
-- current validity must be inferred from temporal/causal evidence;
-- a stronger memory mechanism has something real to beat;
-- B0/B1/B2 remain unchanged reference conditions wherever possible.
-
-A new preregistration version/experiment must be frozen before running those
-results. MG-001 v1 stays immutable as historical evidence.
+That successor can proceed in parallel later. It must not erase MG-001 v1 or
+retroactively change its frozen criteria.
