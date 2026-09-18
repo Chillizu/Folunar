@@ -1,6 +1,6 @@
 # Plasticity Gate closure audit v1
 
-Status: **OPEN — PG-005 clears the shared-state blocker, but FOUNDATION §30 is not yet fully closed**
+Status: **CLOSED for the controlled mechanism track after PG-006**
 
 Audit date: 2026-09-18
 
@@ -8,108 +8,107 @@ Normative source: `FOUNDATION.md` §30, "Gate 2 — Plasticity：是否真的学
 
 ## Why this audit exists
 
-PG-005 passed its frozen shared-state revision/retention gate. That is a strong
-mechanism result, but the project should not silently redefine the broader
-Foundation Plasticity Gate around whichever experiments already succeeded.
+PG-005 passed a frozen shared-state revision/retention gate, but the broader
+Foundation Plasticity Gate contained requirements that PG-005 alone did not
+cover.
 
-FOUNDATION §30 requires:
+This audit was opened before PG-006 and identified three explicit gaps:
 
-1. significant behavioral improvement after few effective experiences
-   (example: <=5);
-2. no offline full retraining;
-3. small old-task performance loss;
-4. some transfer after changing surface symbols or task structure;
-5. recovery of relevant `φ` after a session restart;
-6. explicit disproof that `φ` is merely an in-distribution cache, including
-   cross-task transfer, environment swap, and a counterfactual probe.
+1. final-candidate session restore;
+2. cross-task / held-out-context transfer;
+3. an environment swap stronger than fresh surface tokens.
 
-This audit maps existing evidence to those requirements.
+PG-006 was then frozen specifically to test those gaps without modifying the
+PG-005 S3 mechanism.
 
-## Requirement map
+## Requirement map after PG-006
 
-| FOUNDATION §30 requirement | Existing evidence | Audit |
+| FOUNDATION §30 requirement | Evidence | Audit |
 |---|---|---|
-| <=5 effective experiences improve behavior | PG-001: P2 89.8% after five experiences vs P0 52.3%; PG-002/005 use five contradictory experiences | **Covered** |
-| no offline full retraining | PG-001–005 use fixed deployment-time update laws only | **Covered** |
-| old-task loss is small | PG-005 shared state: B regression 7.0pp after revising A, under frozen <=10pp criterion | **Covered in current two-context mechanism world** |
-| transfer across changed surface symbols | PG-001 and PG-003–005 use fresh opaque sample/action/surface tokens with zero exact adaptation/evaluation overlap | **Covered at surface level** |
-| transfer across changed task structure | no confirmatory final-candidate test changes the task/context structure while asking S3 to transfer | **Open** |
-| session restart / restore of relevant φ | PG-001 P2 restore: 100% action agreement and 0pp success delta | **Covered for P2, not directly for final S3** |
-| counterfactual probe | PG-001 exposes failure; PG-002 and PG-005 show five-example re-adaptation after rule flip | **Covered** |
-| cross-task transfer | no clean final-candidate held-out task/context transfer test | **Open** |
-| environment swap | fresh surface symbols are weaker than an explicit environment-family swap | **Open** |
-| cache explanation | zero episodic retrieval, bounded-context flush, reset causality in PG-001, counterfactual behavior, fixed compact φ | **Strongly weakened, not fully closed under §30 wording** |
+| <=5 effective experiences improve behavior | PG-001: P2 89.8% after five experiences vs P0 52.3%; PG-002/005 show five-example revision | **Covered** |
+| no offline full retraining | PG-001–006 use fixed deployment-time update laws only | **Covered** |
+| old-task loss is small | PG-005 shared state: B regression 7.0pp after revising A | **Covered in current mechanism world** |
+| transfer across changed surface symbols | PG-001/003–005 fresh opaque surfaces; PG-006 independently regenerates E1 context/action/surface identities | **Covered** |
+| transfer across changed task structure | PG-006: unseen context C, zero labeled C adaptation, 87.2% E1 accuracy | **Covered in structured bilinear family** |
+| session restart / restore of relevant φ | PG-006 final S3: 6144/6144 action agreement, byte-identical 40-byte restore | **Covered** |
+| counterfactual probe | PG-001 failure; PG-002 and PG-005 successful five-example re-adaptation | **Covered** |
+| cross-task transfer | PG-006 held-out C: S3 87.2% vs exact-context K0 50.0% | **Covered** |
+| environment swap | PG-006 disjoint E0/E1 feature grids plus regenerated opaque identities | **Covered** |
+| cache explanation | zero retrieval, bounded-context flush, reset causality, counterfactual revision, shared-state interference, K0 comparison, held-out C | **Strongly disconfirmed for this mechanism benchmark** |
 
-## What PG-005 legitimately closes
+## PG-006 closure evidence
 
-PG-005 closes the blocker created by PG-003:
+PG-006 uses the unchanged PG-005 S3 mechanism.
 
-> Can one bounded shared plastic state revise a contradicted disposition without
-> catastrophically erasing another still-valid disposition?
+Frozen 128-world result:
 
-In the current controlled two-context world, the answer is yes under the frozen
-PG-005 criteria.
+- S3 E1 A: 88.4%;
+- S3 E1 B: 87.7%;
+- S3 held-out E1 C: 87.2%;
+- Z0 C: 50.0%;
+- K0 exact-context cache C: 50.0%;
+- S3 − K0 C: +37.26pp;
+- paired world-bootstrap 95% CI: [+34.28,+40.14]pp;
+- C adaptation examples: 0;
+- E0/E1 exact feature overlap: 0;
+- E0/E1 exact surface overlap: 0;
+- restored S3 action agreement: 6144/6144;
+- restored payload byte identity: all worlds;
+- explicit episodic retrieval: 0;
+- S3 serialized state: fixed 40 bytes.
 
-It also strengthens the cache disproof because the final state is not merely
-replaying an episode: it uses zero explicit retrieval, survives active-context
-flushes behaviorally, and must reverse an existing disposition after the hidden
-rule changes.
+See `docs/experiments/PG-006-result-v1.md`.
 
-## What remains genuinely missing
+## What "closed" means
 
-### 1. Final-candidate session restore
+The current evidence supports closing **FOUNDATION §30 for the controlled
+mechanism track**.
 
-PG-001 proves restore for the earlier two-float P2 state, but S3 itself has not
-yet been serialized into a fresh session object and subjected to exact
-pre/post-restore action agreement.
+It means the project has a falsifiable, bounded demonstration that deployment
+experience can alter a compact persistent state, survive session restore,
+revise under contradiction, resist a real shared-state interference test, and
+transfer to a structurally related unseen context under an explicit environment
+swap without raw episode retrieval.
 
-S3 already has a fixed 40-byte serialization inherited from the shared matrix,
-so this should be a small direct ablation rather than a new architecture.
+It does **not** mean:
 
-### 2. Cross-task / environment-swap transfer
+- foundation-model-scale continual learning is solved;
+- arbitrary task transfer is solved;
+- the S3 update law is optimal;
+- learned `Uθ` is unnecessary forever;
+- ecological/workstation validation is complete;
+- the Memory Gate is closed;
+- Metamemory has been earned yet.
 
-All current PG worlds randomize opaque surface symbols, but the confirmatory
-candidate is still evaluated inside the same generator family and task
-structure.
+## Important transfer limitation
 
-A stronger closure test should change more than tokens. It should ask the final
-S3 state to retain useful structure under a held-out context/task or
-environment-family transformation while preventing exact episode reuse.
+PG-006 C is structurally related to A/B through one hidden bilinear relation and
+is a geometric interpolation of the A/B context basis.
 
-This is the main unresolved Foundation §30 item.
+Therefore PG-006 establishes **structured relational transfer**, not arbitrary
+out-of-distribution generalization.
 
-## Smallest next slice
+That is sufficient for the frozen §30 closure test, but it must remain explicit
+in future claims.
 
-Do not add replay, larger state, a memory manager, or learned `Uθ`.
+## Gate-order consequence
 
-The next experiment should be a **PG-006 Plasticity Closure Gate** whose purpose
-is not to improve PG-005's score, but to test missing §30 evidence for the
-unchanged S3 mechanism.
+Plasticity is no longer the blocker.
 
-Minimum contents:
+However `FOUNDATION.md` §29 still recommends a stronger Memory Gate than
+MG-001 v1 established. MG-001's persistent B2 condition is itself a
+deterministic episodic/vector-like retrieval baseline with an effectively unique
+nearest-neighbor target.
 
-1. exact S3 serialize → fresh object/session → restore → action-agreement test;
-2. an explicit environment swap with all opaque surface identity regenerated;
-3. a held-out context/task transfer probe that cannot be solved by exact episode
-   reuse;
-4. the existing zero-retrieval, bounded-context, surface-overlap, and capability
-   boundary checks;
-5. no tuning of `d = 0.5` or the error gate.
+So the research sequence should not jump directly to Metamemory.
 
-A useful design candidate is a held-out third context whose latent rule is
-generated from the same underlying context-to-rule relation as the trained A/B
-contexts. Train only on A/B, then evaluate C after an environment/surface swap.
-That tests whether the shared 2×2 state carries a transferable relation rather
-than only two memorized surface cases.
+Next main-line task:
 
-This candidate design still needs a frozen preregistration before any aggregate
-performance run.
+> freeze an MG-002 interference/ambiguity hardening gate that can meaningfully
+> challenge a strong vector/top-k retrieval baseline over long delay.
 
 ## Decision
 
-**Do not enter Metamemory yet.**
+**Plasticity Gate §30: CLOSED for mechanism track.**
 
-PG-005 is a real positive result and clears the current interference blocker,
-but FOUNDATION §30 still names cross-task transfer and environment swap
-explicitly. The project should close those gaps with the unchanged S3 mechanism
-before declaring the Plasticity Gate complete.
+**Metamemory remains blocked by the still-open Foundation-level Memory Gate.**

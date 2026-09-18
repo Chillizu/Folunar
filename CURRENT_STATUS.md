@@ -10,13 +10,14 @@ Updated: 2026-09-18
 
 ## Scientific phase
 
-**P0/P1 mechanism track: Memory substrate established; PG-005 now passes a
-frozen shared-state revision/retention gate, with Plasticity closure audit still
+**P0/P1 mechanism track: FOUNDATION §30 Plasticity is now closed for the
+controlled mechanism track; the stronger Foundation-level Memory Gate remains
 open.**
 
-The active line remains inside **Plasticity** until the remaining FOUNDATION
-§30 transfer/environment-swap and final-candidate restore evidence is closed.
-Do not advance to Metamemory, personality, autonomy, or tool emergence yet.
+PG-006 closes the previously identified Plasticity transfer/restore gaps without
+changing S3. The next blocker before Metamemory is Memory Gate hardening under
+retrieval interference/ambiguity. Do not advance to Metamemory, personality,
+autonomy, or tool emergence yet.
 
 ## MG-001 — explicit lifetime memory baseline
 
@@ -109,7 +110,7 @@ than a new cognitive module.
 - Wilson intervals and deterministic paired bootstrap;
 - ignored raw runs plus committed concise verdicts.
 
-Current deterministic suite: **32 tests passing**.
+Current deterministic suite: **38 tests passing**.
 
 ## PG-003 — shared-state interference No-Go
 
@@ -196,25 +197,57 @@ The learning curve shows a useful trade-off rather than simple acceleration:
 S3 revises A more slowly over the first few contradictory examples, then
 catches up by five examples while preserving substantially more of B.
 
+## PG-006 — Plasticity Closure Gate PASS
+
+Evidence chain:
+
+- preregistration freeze: `7117388`;
+- implementation: `419c4eb`;
+- raw run: `runs/pg006-confirmatory-v1/`;
+- result: `docs/experiments/PG-006-result-v1.md`;
+- closure audit: `docs/experiments/PLASTICITY-CLOSURE-AUDIT-v1.md`.
+
+PG-006 keeps the PG-005 S3 update law unchanged and tests it under a stronger
+transfer/restore protocol.
+
+Frozen 128-world result:
+
+- swapped-environment S3 A/B: 88.4% / 87.7%;
+- zero-shot held-out C: **87.2%**;
+- Z0 C: 50.0%;
+- exact-context cache K0 C: 50.0%;
+- S3 − K0 C: **+37.3pp**;
+- paired world-bootstrap 95% CI: **[+34.3,+40.1]pp**;
+- C adaptation examples: 0;
+- E0/E1 exact feature overlap: 0;
+- E0/E1 exact surface overlap: 0;
+- final-S3 restore agreement: **6144 / 6144 actions**;
+- restored payload identity: all worlds;
+- explicit episodic retrieval: 0;
+- state remains fixed at 40 bytes.
+
+**PG-006 v1 passes every frozen automated check and the capability-boundary
+review. FOUNDATION §30 Plasticity is therefore CLOSED for the controlled
+mechanism track.**
+
+The transfer claim remains deliberately narrow: C is structurally related to
+A/B through one hidden bilinear relation, so this demonstrates structured
+relational transfer, not arbitrary OOD generalization.
+
 ## Remaining blocker before Metamemory
 
-The shared-state interference blocker is cleared, but the broader
-`FOUNDATION.md` §30 Plasticity Gate is not yet fully closed.
+Plasticity is no longer the blocker.
 
-Closure audit:
+`FOUNDATION.md` §29 recommends a stronger Memory Gate: useful 100k-step memory
+should survive serious competition and be meaningfully compared against
+long-context / vector-retrieval baselines.
 
-- `docs/experiments/PLASTICITY-CLOSURE-AUDIT-v1.md`
+MG-001 established the lifetime harness, but its perfect B2 condition is itself
+a deterministic episodic/vector-like retrieval baseline with an effectively
+unique nearest-neighbor target. The committed MG-001 hardening addendum already
+marks that stronger question open.
 
-Still-open evidence:
-
-1. direct serialize → fresh-session → restore validation for the final S3
-   candidate, rather than only the earlier P2 state;
-2. explicit cross-task / held-out-context transfer;
-3. an environment-family swap stronger than fresh opaque surface tokens.
-
-The smallest next slice is **PG-006 Plasticity Closure Gate** using the
-unchanged S3 mechanism. It should test restore plus held-out task/environment
-transfer, not tune `d`, enlarge Φ, or add replay.
-
-Memory ambiguity/hardening remains an open parallel benchmark concern, but it
-should not be confused with the current Plasticity claim.
+The smallest next main-line slice is therefore **MG-002 memory
+interference/ambiguity hardening**, not Metamemory yet. It should introduce
+near-neighbor distractors, conflicting/stale versions, delayed relevance, and a
+strong top-k/vector baseline under the existing fixed active-context boundary.
