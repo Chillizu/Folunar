@@ -10,14 +10,13 @@ Updated: 2026-09-18
 
 ## Scientific phase
 
-**P0/P1 mechanism track: FOUNDATION §30 Plasticity is now closed for the
-controlled mechanism track; the stronger Foundation-level Memory Gate remains
-open.**
+**P0/P1 mechanism track: FOUNDATION §29 Memory and §30 Plasticity are now
+closed for the controlled mechanism track. Metamemory is the next gate.**
 
-PG-006 closes the previously identified Plasticity transfer/restore gaps without
-changing S3. The next blocker before Metamemory is Memory Gate hardening under
-retrieval interference/ambiguity. Do not advance to Metamemory, personality,
-autonomy, or tool emergence yet.
+MG-002 closes the retrieval-interference hardening gap left by MG-001, while
+PG-006 closes the final Plasticity transfer/restore gaps. The project may now
+preregister Gate 3 Metamemory, but must not skip onward to externalization,
+personality, autonomy, or tool emergence.
 
 ## MG-001 — explicit lifetime memory baseline
 
@@ -38,14 +37,52 @@ At 100k steps:
 
 Interpretation must remain narrow. MG-001 proves that the harness can separate
 bounded recent context from persistent explicit episodic retrieval over a real
-100k generated lifetime. It does **not** show that retrieval is insufficient,
-and its target is an effectively unique nearest neighbor. The stronger
-Foundation-level question of memory under serious retrieval competition remains
-open.
+100k generated lifetime. Its target is an effectively unique nearest neighbor,
+so MG-001 alone does not show that direct retrieval is insufficient.
 
-That limitation does not invalidate PG work: PG-001 asks a different causal
-question—whether experience can alter future behavior **without retrieving the
-original episode at decision time**.
+That hardening gap is now addressed by MG-002 below. PG-001 remains a separate
+causal question—whether experience can alter future behavior **without
+retrieving the original episode at decision time**.
+
+## MG-002 — associative retrieval hardening PASS
+
+Evidence chain:
+
+- preregistration freeze: `740bd80`;
+- implementation: `235c533`;
+- raw run: `runs/mg002-confirmatory-v1/`;
+- result: `docs/experiments/MG-002-result-v1.md`;
+- closure audit: `docs/experiments/MEMORY-CLOSURE-AUDIT-v1.md`.
+
+MG-002 keeps the 100k-step lifetime but makes retrieval competitive:
+
+- the step-100 target rule is linked to the final query only by a late alias bridge;
+- 96 newer near-neighbor rules tie the target on direct vector similarity;
+- target direct rank is exactly 98;
+- B2 vector top-8 and M1 spreading both have an eight-event retrieval budget;
+- B2 and M1 use the same behavioral resolver.
+
+Frozen 128-world result:
+
+- B0 recent-16: 49.2%;
+- B1 recent-4096: 49.2%;
+- B2 vector top-8: 49.2%;
+- M1 spreading 4+4: **100%**;
+- M1 − B2: **+50.8pp**, paired 95% CI **[+42.2,+59.4]pp**;
+- B2 bridge retrieval: 100%;
+- B2 target retrieval: 0%;
+- M1 target retrieval: 100%;
+- stale-rule control: 100%;
+- unknown-query memory intrusion: 0%;
+- retrieval budgets: B2 <=8, M1 <=8.
+
+**MG-002 v1 passes every frozen automated check and the capability-boundary
+review. Combined with MG-001, FOUNDATION §29 Memory is now CLOSED for the
+controlled mechanism track.**
+
+The result supports a narrow claim about one-hop associative accessibility in
+this frozen sparse-vector benchmark. It does not establish general superiority
+over production vector databases or human-like memory.
 
 ## PG-001 — compact fast-state plasticity
 
@@ -110,7 +147,7 @@ than a new cognitive module.
 - Wilson intervals and deterministic paired bootstrap;
 - ignored raw runs plus committed concise verdicts.
 
-Current deterministic suite: **38 tests passing**.
+Current deterministic suite: **45 tests passing**.
 
 ## PG-003 — shared-state interference No-Go
 
@@ -234,20 +271,23 @@ The transfer claim remains deliberately narrow: C is structurally related to
 A/B through one hidden bilinear relation, so this demonstrates structured
 relational transfer, not arbitrary OOD generalization.
 
-## Remaining blocker before Metamemory
+## Next gate — Metamemory
 
-Plasticity is no longer the blocker.
+The controlled mechanism track now has:
 
-`FOUNDATION.md` §29 recommends a stronger Memory Gate: useful 100k-step memory
-should survive serious competition and be meaningfully compared against
-long-context / vector-retrieval baselines.
+- **Memory Gate §29: CLOSED** via MG-001 + MG-002;
+- **Plasticity Gate §30: CLOSED** via PG-001 through PG-006;
+- **Metamemory Gate §31: NEXT**.
 
-MG-001 established the lifetime harness, but its perfect B2 condition is itself
-a deterministic episodic/vector-like retrieval baseline with an effectively
-unique nearest-neighbor target. The committed MG-001 hardening addendum already
-marks that stronger question open.
+The next main-line slice should be **MM-001 Metamemory Gate**, preserving the
+Foundation's externally grounded distinctions:
 
-The smallest next main-line slice is therefore **MG-002 memory
-interference/ambiguity hardening**, not Metamemory yet. It should introduce
-near-neighbor distractors, conflicting/stale versions, delayed relevance, and a
-strong top-k/vector baseline under the existing fixed active-context boundary.
+- UNKNOWN;
+- FORGOTTEN;
+- KNOWN;
+- CONFLICTED;
+- UNCERTAIN.
+
+It should score calibration and action selection from verifier ground truth,
+not model narration. Do not move to autonomous externalization until that gate
+is frozen and passed.
