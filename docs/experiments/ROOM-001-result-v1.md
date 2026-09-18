@@ -1,6 +1,6 @@
 # ROOM-001 — Productive Autonomous Room-Life v1 result
 
-Status: **PRIMARY CONFIRMATORY NO-GO**
+Status: **DIAGNOSTIC NO-GO; confirmatory interpretation withdrawn after feasibility/protocol audit**
 
 Run date: 2026-09-18
 
@@ -61,7 +61,15 @@ Failed:
 - [ ] non-IDLE actions <=0.35 × A1: **1.00 × A1**
 - [ ] churn at least 0.50 below A1: improvement only **0.030**
 
-**ROOM-001 v1 frozen primary verdict: NO-GO.**
+**ROOM-001 v1 behavioral result: NO-GO pattern observed, but the run is not closure-quality confirmatory evidence.**
+
+A post-run feasibility/protocol audit found that the implemented A2 has a hard
+65% overall-capture ceiling while the frozen gate requires >=80%, plus smaller
+generator/baseline deviations. See
+`docs/experiments/ROOM-001-feasibility-audit-v1.md`.
+
+The raw result is preserved unchanged; only its scientific interpretation is
+narrowed.
 
 ## What failed
 
@@ -118,14 +126,14 @@ The smallest next hypothesis is:
 > Can a bounded learner treat repeated non-reward as evidence for IDLE before
 > exhaustively trying every possible action?
 
-A ROOM-002 successor should change only the inaction/negative-evidence rule,
-preserving:
+Do not immediately freeze ROOM-002 around a learner tweak.
 
-- the same room;
-- the same useful/noise distribution;
-- the same action set;
-- the same hidden verifier;
-- the same productive-autonomy/churn metrics.
+The next step is a **ROOM-001 v2 benchmark repair** that first restores a
+reachable, internally consistent autonomy test. It should preserve the core
+scientific question—productive selectivity versus busyness—while removing the
+unreachable capture ceiling and preregistration deviations documented in the
+feasibility audit.
 
-Do not add hierarchical goals, planning, curiosity modules, or richer tool
-systems yet.
+Only after v2 establishes a reachable Pareto reference should a new inaction
+learner be frozen. Do not add hierarchical goals, planning, curiosity modules,
+or richer tool systems yet.

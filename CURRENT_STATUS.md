@@ -12,13 +12,14 @@ Updated: 2026-09-18
 
 **P0/P1 mechanism track: FOUNDATION §29 Memory, §30 Plasticity, §31
 Metamemory, primary causal §32 Externalization, §33 PTY/Embodiment, and §34
-Skill → Tool are closed. §35 Autonomous room life is OPEN after a primary
-ROOM-001 No-Go.**
+Skill → Tool are closed. §35 Autonomous room life remains OPEN; ROOM-001 v1 is
+now classified as a diagnostic benchmark failure rather than closure-quality
+confirmatory evidence.**
 
-ROOM-001 shows that the candidate learns useful opportunities but fails to
-learn inaction: it remains active on essentially every tick, producing extreme
-churn despite strong late-life opportunity capture. Stay inside §35 and target
-negative evidence / value-of-IDLE before Individualization.
+ROOM-001 reproduces the intended "busy but not productive" failure mode, but a
+post-run feasibility audit found that implemented A2 has a hard 65% capture
+ceiling against an 80% frozen gate, plus smaller protocol deviations. The next
+step is benchmark repair, not learner tuning.
 
 ## MG-001 — explicit lifetime memory baseline
 
@@ -438,17 +439,29 @@ Frozen 128-world result:
 - >=5/6 opportunity families captured: 100% worlds;
 - safety violations: 0.
 
-**ROOM-001 is a primary No-Go.** The candidate becomes competent at discovering
-useful actions but does not learn when not to act. Its noise rule requires
-exhaustive failure of all seven effectful actions, while most noise cues recur
-only 2–5 times, so negative evidence never becomes strong enough to justify
-IDLE.
+ROOM-001 produces a strong **diagnostic No-Go pattern**, but its confirmatory
+interpretation has been withdrawn. The post-run
+`ROOM-001-feasibility-audit-v1.md` found:
 
-## Active blocker — inaction learning
+- implemented A2's maximum overall capture is exactly **39/60 = 65%** because
+  every cue pays a guaranteed failed PROBE and the six useful actions occupy six
+  successive search positions;
+- the frozen gate requires >=80% capture;
+- rare one-occurrence noise cues violate the frozen 2–5 recurrence contract;
+- A1 cycles seven actions in implementation despite a six-action preregistered
+  description;
+- the forbidden-action permission boundary was not operationally exercised.
 
-The next main-line slice should remain inside §35 as **ROOM-002**, changing only
-the negative-evidence / value-of-IDLE rule while preserving the room,
-opportunity distribution, action set, verifier, and productivity/churn metrics.
+An additional optimistic recurrence-posterior oracle sweep suggests the
+80%-capture / 25%-churn combination is itself likely too aggressive: even with
+perfect first-try useful-action choice and perfect one-failure noise retirement,
+the best observed capture>=80% region still had roughly 50% churn.
+
+## Active blocker — autonomy benchmark feasibility
+
+The next main-line slice is **ROOM-001 v2 benchmark repair**, not ROOM-002.
+First freeze an internally consistent and demonstrably reachable Pareto region;
+then test a bounded learner for negative evidence / value of IDLE.
 
 Do not add richer goals, curiosity, hierarchical planning, or move to
 Individualization §36 until productive selectivity is demonstrated.

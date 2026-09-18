@@ -1,6 +1,6 @@
 # Autonomous Room-Life Gate audit v1
 
-Status: **OPEN — ROOM-001 is a decisive No-Go**
+Status: **OPEN — ROOM-001 shows the target failure mode, but v1 is not a valid closure-quality confirmatory gate**
 
 Audit date: 2026-09-18
 
@@ -52,9 +52,21 @@ before adding richer cognition.
 - Skill → Tool §34: CLOSED
 - **Autonomous room life §35: OPEN / NO-GO**
 
+## Feasibility correction
+
+A post-run audit found that implemented A2 cannot exceed 65% overall capture,
+while the frozen gate requires 80%. The audit also found rare one-occurrence
+noise cues, a seven-action rather than six-action A1 cycle, and an unexercised
+permission boundary.
+
+See `docs/experiments/ROOM-001-feasibility-audit-v1.md`.
+
+ROOM-001 therefore remains valuable as a diagnostic of the "busy but not
+productive" failure mode, but it is not a fair confirmatory falsification of a
+reachable autonomy hypothesis.
+
 ## Decision
 
 Do not move to Individualization §36.
 
-Freeze ROOM-002 around inaction learning / negative evidence with the same room
-and evaluation metrics.
+Repair the benchmark as ROOM-001 v2 before freezing a new inaction learner.
