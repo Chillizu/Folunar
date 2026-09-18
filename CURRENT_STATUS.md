@@ -107,7 +107,7 @@ than a new cognitive module.
 - Wilson intervals and deterministic paired bootstrap;
 - ignored raw runs plus committed concise verdicts.
 
-Current deterministic suite: **25 tests passing**.
+Current deterministic suite: **28 tests passing**.
 
 ## PG-003 — shared-state interference No-Go
 
@@ -135,21 +135,47 @@ Frozen 128-world result:
 but catastrophically interferes with another still-valid disposition sharing
 state.
 
+## PG-004 — projected plasticity near-miss
+
+Evidence chain:
+
+- preregistration freeze: `e0651b1`;
+- implementation: `966d4c7`;
+- raw run: `runs/pg004-confirmatory-v1/`;
+- result: `docs/experiments/PG-004-result-v1.md`.
+
+PG-004 keeps the same four-float matrix and inherited `d = 0.5`, but replaces
+global decay with context-projected decay.
+
+Frozen 128-world result:
+
+- S2 initial A/B: 87.5% / 85.2%;
+- S2 revised A': 78.9%;
+- S2 retained B: 71.9%;
+- B regression: 13.3pp;
+- joint A' + B success: 57.8%;
+- joint improvement over S1: +14.8pp, paired 95% CI [+8.6,+21.1]pp.
+
+**PG-004 remains a No-Go** because B retention, regression, minimum endpoint,
+and joint-success absolute thresholds miss their frozen criteria. But the
+mechanism direction is supported: projected decay preserves B substantially
+better without sacrificing primary A' revision.
+
 ## Remaining blocker before Metamemory
 
-Plasticity must become selective about **which part of shared state becomes
-labile**.
+Plasticity is now localized in space, but it is still made labile on every
+labeled experience. The smallest next hypothesis is **error-gated projected
+decay**: only apply the projected decay term when current experience contradicts
+the existing disposition; otherwise use the ordinary rank-1 update without
+fading established state.
 
-The smallest next candidate is context-projected decay in the same four-float
-matrix:
+Keep the same four-float Φ, same context cues, same `d = 0.5`, same world and
+experience budget. Do not tune the decay coefficient from PG-004 and do not add
+replay yet.
 
-`Φ ← Φ - (1-d)(c cᵀ)Φ + y c xᵀ`, with inherited `d = 0.5`.
-
-This changes the update law rather than adding replay, per-context memory slots,
-or a larger cognitive architecture. If projected decay still cannot satisfy the
-revision/retention trade-off, then normalized/bounded state or error-gating can
-be tested next; replay/selective consolidation and learned `Uθ` remain later
-options.
+If error-gating still cannot satisfy the revision/retention trade-off, then
+bounded/normalized state or richer fixed update laws can be tested before replay,
+selective consolidation, or learned `Uθ`.
 
 Memory ambiguity/hardening remains an open parallel benchmark concern, but it
 should not be confused with the current Plasticity claim.
