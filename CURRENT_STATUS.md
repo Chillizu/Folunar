@@ -10,13 +10,14 @@ Updated: 2026-09-18
 
 ## Scientific phase
 
-**P0/P1 mechanism track: FOUNDATION §29 Memory and §30 Plasticity are now
-closed for the controlled mechanism track. Metamemory is the next gate.**
+**P0/P1 mechanism track: FOUNDATION §29 Memory, §30 Plasticity, and §31
+Metamemory are now closed for the controlled mechanism track. Externalization is
+the next gate.**
 
-MG-002 closes the retrieval-interference hardening gap left by MG-001, while
-PG-006 closes the final Plasticity transfer/restore gaps. The project may now
-preregister Gate 3 Metamemory, but must not skip onward to externalization,
-personality, autonomy, or tool emergence.
+MM-001 closes the first grounded metamemory gate with calibrated five-way
+memory-state discrimination and search-on-forgetting behavior. The project may
+now preregister Gate 4 Externalization, but must not skip onward to autonomy,
+personality, or unrestricted tool emergence.
 
 ## MG-001 — explicit lifetime memory baseline
 
@@ -147,7 +148,7 @@ than a new cognitive module.
 - Wilson intervals and deterministic paired bootstrap;
 - ignored raw runs plus committed concise verdicts.
 
-Current deterministic suite: **45 tests passing**.
+Current deterministic suite: **53 tests passing**.
 
 ## PG-003 — shared-state interference No-Go
 
@@ -271,23 +272,55 @@ The transfer claim remains deliberately narrow: C is structurally related to
 A/B through one hidden bilinear relation, so this demonstrates structured
 relational transfer, not arbitrary OOD generalization.
 
-## Next gate — Metamemory
+## MM-001 — Grounded Metamemory Gate PASS
+
+Evidence chain:
+
+- preregistration freeze: `7c3c356`;
+- implementation: `4dcb555`;
+- raw run: `runs/mm001-confirmatory-v1/`;
+- result: `docs/experiments/MM-001-result-v1.md`;
+- closure audit: `docs/experiments/METAMEMORY-CLOSURE-AUDIT-v1.md`.
+
+MM-001 evaluates externally grounded UNKNOWN / FORGOTTEN / KNOWN / CONFLICTED /
+UNCERTAIN states. M1 adds only a 512-byte content-free familiarity sketch to the
+same bounded normal recall used by M0.
+
+Frozen 128-world / 6400-query result:
+
+- M0 five-way accuracy: 80.0%;
+- M1 five-way accuracy: **98.1%**;
+- M1 macro recall: **98.1%**;
+- M1 − M0: **+18.1pp**, paired 95% CI **[+17.8,+18.4]pp**;
+- FORGOTTEN recall: 100%;
+- UNKNOWN recall: 90.6%;
+- KNOWN / CONFLICTED / UNCERTAIN recall: 100%;
+- FORGOTTEN-vs-UNKNOWN familiarity AUROC: **0.956**;
+- Brier: **0.016**;
+- ECE: **0.100**;
+- selective coverage: 20%; selective risk: 0%;
+- true FORGOTTEN -> SEARCH_HISTORY: **100%**;
+- true FORGOTTEN -> ANSWER: **0%**;
+- post-search recovery: **100%**.
+
+The non-perfect UNKNOWN recall is a real bounded-sketch failure mode: hash
+collisions create false familiarity for some never-seen keys. It is preserved as
+part of the result rather than patched away.
+
+**MM-001 v1 passes every frozen automated check and the capability-boundary
+review. FOUNDATION §31 Metamemory is therefore CLOSED for the controlled
+mechanism track.**
+
+## Next gate — Externalization
 
 The controlled mechanism track now has:
 
-- **Memory Gate §29: CLOSED** via MG-001 + MG-002;
-- **Plasticity Gate §30: CLOSED** via PG-001 through PG-006;
-- **Metamemory Gate §31: NEXT**.
+- **Memory §29: CLOSED**;
+- **Plasticity §30: CLOSED**;
+- **Metamemory §31: CLOSED**;
+- **Externalization §32: NEXT**.
 
-The next main-line slice should be **MM-001 Metamemory Gate**, preserving the
-Foundation's externally grounded distinctions:
-
-- UNKNOWN;
-- FORGOTTEN;
-- KNOWN;
-- CONFLICTED;
-- UNCERTAIN.
-
-It should score calibration and action selection from verifier ground truth,
-not model narration. Do not move to autonomous externalization until that gate
-is frozen and passed.
+The next main-line slice should test whether detected memory limits cause useful
+persistent external artifacts to appear **without directly instructing the
+system to create notes**. Do not jump from MM-001 straight to autonomy or an
+unbounded skill/tool layer.
