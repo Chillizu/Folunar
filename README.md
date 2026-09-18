@@ -20,4 +20,4 @@ Run the dependency-free test suite with:
 PYTHONPATH=src python3 -m unittest discover -s tests -v
 ```
 
-The first experiment preregistration draft is **[MG-001](./docs/experiments/MG-001-memory-gate.md)**.
+The first frozen experiment is **[MG-001](./docs/experiments/MG-001-memory-gate.md)**; its confirmatory baseline verdict is recorded in **[MG-001 result v1](./docs/experiments/MG-001-result-v1.md)**. The next scientific target is the draft **[PG-001 Plasticity Gate](./docs/experiments/PG-001-plasticity-gate.md)**.
