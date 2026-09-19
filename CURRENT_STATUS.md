@@ -557,7 +557,18 @@ learning, not a separate fast model or router.
 Do not treat §38 as the next routine engineering gate. FOUNDATION explicitly
 marks goals/interests as low-evidence and easy to self-deceive about.
 
-Before freezing any candidate mechanism, the next useful artifact should be a
-**falsifiability / anti-circularity audit** defining what repeated spontaneous
-re-activation would have to look like if there is no explicit curiosity reward,
-idle-explore prompt, goal generator, or persistent `interest_score`.
+The first methodology artifact is now
+`docs/experiments/EMERGENT-INTEREST-FALSIFIABILITY-AUDIT-v1.md`.
+
+It defines the minimum defensible target as **history-conditioned spontaneous
+reactivation preference**, not subjective curiosity. Required controls include
+matched recency/frequency/reward, prompt-leakage checks, unresolved-vs-resolved
+twins, clone histories, reset, state swap, active-context flush, persistence,
+and later preference revision.
+
+Automatic disqualifiers include explicit curiosity/novelty reward, idle-explore
+prompt, goal generator, reflection timer, target-level `interest_score`, or a
+result explained entirely by ordinary retrieval accessibility.
+
+Do not freeze EI-001 yet. The next legitimate step is benchmark design with
+strong null models before any candidate mechanism is introduced.
