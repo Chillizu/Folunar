@@ -71,19 +71,52 @@ class EIBench001Tests(unittest.TestCase):
     def test_positive_control_selects_open_but_nuisance_state_is_matched(self) -> None:
         result = run_world(seed_index=0)
         by_name = {row.name: row for row in result.baselines}
+        revision = {row.name: row for row in result.revision_baselines}
         self.assertEqual(set(by_name), set(BASELINES))
+        self.assertEqual(set(revision), set(BASELINES))
         self.assertEqual(
             by_name["B8-explicit-pending"].top1_open_rate,
+            1.0,
+        )
+        self.assertEqual(
+            revision["B8-explicit-pending"].top1_open_rate,
             1.0,
         )
         self.assertEqual(
             by_name["B8-explicit-pending"].pairwise_open_rate,
             1.0,
         )
+        self.assertEqual(
+            revision["B8-explicit-pending"].pairwise_open_rate,
+            1.0,
+        )
         self.assertTrue(result.nuisance_equal)
+        self.assertTrue(result.revision_nuisance_equal)
         self.assertTrue(result.retrieval_equal)
         self.assertTrue(result.active_context_clean)
+        self.assertTrue(result.revision_active_context_clean)
         self.assertTrue(result.clone_assignment_inverted)
+        self.assertTrue(result.revision_assignment_migrated)
+
+    def test_revision_closes_old_open_and_opens_old_closed(self) -> None:
+        world = EIBenchmarkWorld(1357)
+        formation = world.clone_history("A")
+        revised = world.revised_history("A")
+        self.assertEqual(
+            revised.open_handles,
+            frozenset(
+                record.object_handle
+                for record in world.objects
+                if record.object_handle not in formation.open_handles
+            ),
+        )
+        for handle in formation.open_handles:
+            self.assertEqual(revised.pending_count[handle], 0)
+        for handle in revised.open_handles:
+            self.assertEqual(revised.pending_count[handle], 1)
+        self.assertEqual(set(revised.exposure_count.values()), {12})
+        self.assertEqual(set(revised.last_logical_time.values()), {11})
+        self.assertEqual(set(revised.cumulative_reward.values()), {0.0})
 
 
 if __name__ == "__main__":

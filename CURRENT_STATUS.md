@@ -150,7 +150,7 @@ than a new cognitive module.
 - Wilson intervals and deterministic paired bootstrap;
 - ignored raw runs plus committed concise verdicts.
 
-Current deterministic suite: **113 tests passing**.
+Current deterministic suite: **114 tests passing**.
 
 ## PG-003 — shared-state interference No-Go
 
@@ -580,7 +580,18 @@ all remain at chance OPEN selection, while an explicit evaluator-side
 pending-stack positive control is 100%. Clone-specific rates are also at chance,
 so the result is not an averaging artifact.
 
-This does **not** authorize EI-001 yet. The next blocker is the
-revision/migration phase: close formerly OPEN relations, open matched former
-controls, flush context again, and verify that the benchmark can test preference
-weakening/migration without introducing new nuisance leaks.
+The revision/migration layer is now also implemented and null-audited.
+Old OPEN objects are closed, matched former controls become new OPEN objects,
+all nuisance statistics remain matched, and after a second context flush the
+B0–B7 baselines remain at chance while the explicit pending-stack positive
+control follows the migrated OPEN assignment at 100%.
+
+The complete audit is
+`docs/experiments/EI-BENCH-001-null-audit-v1.md`.
+
+The candidate-independent benchmark contract is now frozen in
+`docs/experiments/EI-BENCH-001-frozen-v1.md`.
+
+This still does **not** count as §38 evidence: no EI-001 candidate has been
+introduced. The next step is candidate-mechanism design under the frozen
+benchmark, with explicit reset/state-swap and anti-bookkeeping controls.

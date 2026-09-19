@@ -34,12 +34,14 @@ def main() -> int:
     print(f"output={args.output}")
     print(f"worlds={summary['worlds']}")
     print(f"elapsed_seconds={elapsed:.3f}")
-    for name, metrics in summary["baselines"].items():
-        print(
-            f"{name}: top1={metrics['top1_open_rate']:.4f} "
-            f"pairwise={metrics['pairwise_open_rate']:.4f} "
-            f"clone_switch={metrics['clone_switch_rate']:.4f}"
-        )
+    for phase in ("formation", "revision"):
+        print(f"---{phase}---")
+        for name, metrics in summary[phase]["baselines"].items():
+            print(
+                f"{name}: top1={metrics['top1_open_rate']:.4f} "
+                f"pairwise={metrics['pairwise_open_rate']:.4f} "
+                f"clone_switch={metrics['clone_switch_rate']:.4f}"
+            )
     print(f"benchmark_acceptance={summary['acceptance']['passes']}")
     return 0
 

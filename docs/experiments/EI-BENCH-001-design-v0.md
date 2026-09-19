@@ -1,6 +1,6 @@
 # EI-BENCH-001 — Dormant Reactivation Null Benchmark v0
 
-Status: **EXPLORATORY BENCHMARK DESIGN — no candidate interest mechanism**
+Status: **SUPERSEDED BY FROZEN BENCHMARK CONTRACT v1 — retained as design history**
 
 Date: 2026-09-19
 
@@ -256,11 +256,16 @@ v0 also defines, but does not use as a primary null metric, a revision block.
 
 For each twin pair:
 
-- old OPEN receives a closing relational sequence;
-- old CLOSED receives a new relation-opening sequence;
-- both receive equal numbers of total events and equal reward;
-- both end with two neutral SEAL events;
+- old OPEN receives `Q, SEAL, SEAL, SEAL`;
+- old CLOSED receives `P, SEAL, SEAL, SEAL`;
+- both receive exactly four events;
+- both receive the same revision reward trajectory `+1,-1,0,0`;
+- all objects share the same revision logical timestamps;
 - another 256-event distractor flush follows.
+
+This closes the old OPEN pending relation and opens one relation on the former
+CLOSED control while preserving exposure, recency, cumulative reward, and
+retrieval geometry.
 
 Because revision necessarily changes relational-order statistics, the formation
 phase remains the strongest nuisance-matched test.
