@@ -150,7 +150,7 @@ than a new cognitive module.
 - Wilson intervals and deterministic paired bootstrap;
 - ignored raw runs plus committed concise verdicts.
 
-Current deterministic suite: **161 tests passing**.
+Current deterministic suite: **168 tests passing**.
 
 ## PG-003 — shared-state interference No-Go
 
@@ -809,6 +809,51 @@ The single formal failure is collateral revision degradation:
 
 Therefore EI-005 is preserved as a NO-GO despite passing every other frozen check. It establishes two-disposition coexistence and slow-state superposition in the controlled track, but not sufficiently clean selective revision.
 
+EI-006 then tests whether one scalar, identity-free coverage coefficient can reduce that collateral damage without sacrificing revision.
+
+Artifacts:
+
+- preregistration: `docs/experiments/EI-006-coverage-weighted-consolidation.md`;
+- preregistration freeze commit: `a80c0c0`;
+- implementation freeze commit: `3dbfd90`;
+- result: `docs/experiments/EI-006-result-v1.md`;
+- mechanistic boundary: `docs/experiments/EI-006-mechanistic-boundary.md`;
+- updated §38 audit: `docs/experiments/EMERGENT-INTEREST-EVIDENCE-AUDIT-v5.md`;
+- raw run: `runs/ei006-confirmatory-v1/`.
+
+EI-006 preserves EI-005's fixed 16D harmonic representation and 6144-byte F/S/E state. Its only mechanistic change is coverage-weighted local erasure:
+
+`rho = ||PSP||F / ||S||F`
+
+`S <- S + PAP - rho PSP`
+
+with `rho=0` for zero slow state. No coverage scalar is persisted and no new hyperparameter is introduced.
+
+The formal result is a **NO-GO** with 74/78 frozen checks passing.
+
+Track A and Track B remain strong:
+
+- chapter-1 pairwise OPEN 86.6%;
+- chapter-2 pairwise new-OPEN 86.8%, old-OPEN persistence 2.7%;
+- after 16,384 completed nuisance events pairwise OPEN 86.9%;
+- one post-interference quiet tick leaves pairwise unchanged and the gate closed;
+- same-world EI-001 remains at 47.9% pairwise and 0% action.
+
+Track C shows the intended stability shift:
+
+- older coexistence pairwise 78.3%;
+- newer coexistence pairwise 85.1%;
+- untouched newer after revising older 75.8%;
+- collateral drop 9.28pp, now inside the old <=10pp bound.
+
+But the repair moves too far toward stability:
+
+- revised-older pairwise falls to 71.39%, below the frozen 72% minimum;
+- same-world EI-005 revised older is 74.71%, so EI-006 is -3.32pp and fails the -3pp non-sacrifice guard;
+- same-world collateral-drop improvement is only +1.27pp, with paired-bootstrap 95% CI [-0.29,+2.83]pp, so the improvement is not statistically established.
+
+EI-006 therefore identifies a stability-plasticity tradeoff rather than a clean repair. A scalar erase gain can preserve more untouched structure or revise more aggressively, but cannot decide which directions inside an overlapping local subspace should change and which should remain.
+
 §38 remains **OPEN / exploratory**.
 
-The active frontier is now narrower: reduce cross-subspace collateral slow-state modification during revision while preserving EI-005's coexistence, completed-work robustness, fixed shared state, and identity-free routing.
+The active frontier is now direction-sensitive local revision inside overlapping shared subspaces, while preserving EI-005/EI-006 coexistence, completed-work robustness, fixed shared state, and identity-free routing.
