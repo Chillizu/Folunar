@@ -150,7 +150,7 @@ than a new cognitive module.
 - Wilson intervals and deterministic paired bootstrap;
 - ignored raw runs plus committed concise verdicts.
 
-Current deterministic suite: **131 tests passing**.
+Current deterministic suite: **137 tests passing**.
 
 ## PG-003 — shared-state interference No-Go
 
@@ -647,6 +647,38 @@ to FOUNDATION §38. §38 remains **OPEN / exploratory** because repeated
 reactivation across multiple independent opportunities, heavy unrelated
 plastic interference, and broader history types remain untested.
 
-The smallest next slice is EI-002 using the **unchanged EI-001 law** to stress
-long-horizon interference, repeated no-demand opportunities, disengagement /
-return dynamics, and at least one additional history type.
+EI-002 now stress-tests the **unchanged EI-001 law** under completed unrelated
+plastic work and returns a preregistered **NO-GO**.
+
+Artifacts:
+
+- preregistration: `docs/experiments/EI-002-interference-persistence.md`;
+- preregistration freeze commit: `bdd6111`;
+- implementation freeze commit: `3bf29a2`;
+- result: `docs/experiments/EI-002-result-v1.md`;
+- mechanistic boundary note: `docs/experiments/EI-002-mechanistic-boundary.md`;
+- raw run: `runs/ei002-confirmatory-v1/`.
+
+The 128-world formal stress run uses 64 unrelated nuisance objects and only
+completed `(+1,-1)` microepisodes. Initial EI-001 preference replicates, but:
+
+- after 64 nuisance events, non-IDLE falls to 30.5% while pairwise OPEN remains
+  72.0%;
+- after 256 events, the candidate is 100% IDLE, though pairwise OPEN still
+  retains 63.8%;
+- after 4,096 events, pairwise OPEN is 57.6%;
+- after 16,384 events, pairwise OPEN is 50.7% and score variance is effectively
+  numerical zero;
+- the inert control remains byte- and action-identical at every checkpoint.
+
+The failure has an exact dynamical explanation. For one addressed direction a
+completed `(+1,-1)` episode has fixed point `p*=-1/(1+d)`. Under broad isotropic
+completed work the shared matrix converges to `M*≈p*I`. With frozen `d=0.825`,
+the predicted 4×4 Frobenius norm is `2/(1+d)=1.095890410958904`, exactly the
+formal 16,384-event mean. All unit object logits become equal, so mean-centered
+prominence tends to zero.
+
+Therefore EI-001 remains positive evidence for formation/revision, but **not**
+for a long-lived disposition under continued learning. The current frontier is
+now consolidation / interference protection at the dynamics level, not broader
+claims about goals, personality, or self.
