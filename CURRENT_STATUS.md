@@ -150,7 +150,7 @@ than a new cognitive module.
 - Wilson intervals and deterministic paired bootstrap;
 - ignored raw runs plus committed concise verdicts.
 
-Current deterministic suite: **123 tests passing**.
+Current deterministic suite: **131 tests passing**.
 
 ## PG-003 — shared-state interference No-Go
 
@@ -616,5 +616,37 @@ polarity. Required nuisance baselines remain at chance in both chapters, while
 a positive control using only candidate-visible causal_delta selects evaluator
 OPEN at 100% before and after assignment migration.
 
-No EI-001 candidate is frozen yet. The next task is candidate feasibility under
-this now-locked benchmark.
+EI-001 is now frozen, implemented, and has one preregistered confirmatory PASS.
+
+Candidate:
+
+- `docs/experiments/EI-001-projected-causal-residue.md`;
+- preregistration freeze commit: `84fe2a7`;
+- implementation freeze commit: `83bb989`;
+- confirmatory result: `docs/experiments/EI-001-result-v1.md`;
+- raw run: `runs/ei001-confirmatory-v1/`.
+
+The candidate persists only one shared 4×4 matrix (16 float64 / 128 bytes), uses
+zero retrieval and no target-indexed interest/unfinishedness state. With frozen
+`d=0.825` and prominence threshold `0.20`, the 256-world confirmatory run gives:
+
+- chapter-1 non-IDLE 90.6%, OPEN action 76.8%, conditional precision 84.7%,
+  pairwise OPEN 73.7%;
+- fresh-shell restore agreement 100%, reset→IDLE 100%, state-swap donor-action
+  agreement 100%, swapped recipient-OPEN action 13.9%;
+- chapter-2 non-IDLE 87.9%, new-OPEN action 69.3%, conditional precision 78.9%,
+  pairwise new-OPEN 72.0%, old-OPEN persistence 18.6%;
+- all four paired B12 deltas have bootstrap 95% lower bound >0;
+- all 31 frozen EI-001 checks pass.
+
+This is positive controlled evidence for the Simple-Law / Emergent-Interest
+Hypothesis, not evidence of subjective curiosity or a closed §38 gate.
+
+`docs/experiments/EMERGENT-INTEREST-EVIDENCE-AUDIT-v1.md` maps the result back
+to FOUNDATION §38. §38 remains **OPEN / exploratory** because repeated
+reactivation across multiple independent opportunities, heavy unrelated
+plastic interference, and broader history types remain untested.
+
+The smallest next slice is EI-002 using the **unchanged EI-001 law** to stress
+long-horizon interference, repeated no-demand opportunities, disengagement /
+return dynamics, and at least one additional history type.
