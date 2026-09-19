@@ -150,7 +150,7 @@ than a new cognitive module.
 - Wilson intervals and deterministic paired bootstrap;
 - ignored raw runs plus committed concise verdicts.
 
-Current deterministic suite: **145 tests passing**.
+Current deterministic suite: **149 tests passing**.
 
 ## PG-003 — shared-state interference No-Go
 
@@ -716,6 +716,51 @@ On 128 formal worlds:
 This repairs the specific EI-002 completed-isotropic-work failure without a
 semantic interest store. §38 nevertheless remains **OPEN / exploratory**.
 
-The active frontier is now structured competition and capacity: can several
-independent consolidated dispositions coexist and be selectively revised, or
-will one global anisotropy gate behave like a single dominant-direction latch?
+EI-004 now answers that structured-capacity question with a preregistered **NO-GO**.
+
+Artifacts:
+
+- preregistration: `docs/experiments/EI-004-multi-disposition-capacity.md`;
+- preregistration freeze commit: `98987dc`;
+- implementation freeze commit: `c327144`;
+- result: `docs/experiments/EI-004-result-v1.md`;
+- mechanistic boundary: `docs/experiments/EI-004-mechanistic-boundary.md`;
+- updated §38 audit: `docs/experiments/EMERGENT-INTEREST-EVIDENCE-AUDIT-v3.md`;
+- raw run: `runs/ei004-confirmatory-v1/`.
+
+The formal stress uses two independent disposition environments per world, AB
+and BA order branches, and 4,096 completed nuisance events between structured
+phases to wash fast anisotropy before capacity probes.
+
+Fast isolation succeeds strongly: mean post-wash fast anisotropy is
+`8.41e-10`, 100% of wash-stage instances are <=`1e-5`, and the maximum is
+`4.68e-7`.
+
+Single-disposition EI-003 behavior replicates (pairwise OPEN 73.8%), but after
+consolidating two dispositions:
+
+- newer pairwise OPEN = 75.3%;
+- older pairwise OPEN = 51.2% (chance-level bootstrap interval crosses zero);
+- recency asymmetry = +24.1pp in favor of newer.
+
+After revising only the older disposition:
+
+- revised-older pairwise new-OPEN = 77.0%;
+- untouched-newer pairwise OPEN = 49.5%;
+- untouched-newer pairwise drop = 25.8pp.
+
+AB/BA order diagnostics are symmetric, so the failure follows temporal recency,
+not environment identity.
+
+The mechanism is analytically transparent: EI-003 slow consolidation retains
+only `(0.98)^256 = 0.005673817693396577` of the prior slow state over one full
+quiet period, so each strong structured consolidation globally rewrites about
+99.43% of slow state toward the newest anisotropy.
+
+Therefore EI-003 remains a valid **single-disposition consolidation** result,
+but it does **not** support simultaneous multiple independent long-lived
+dispositions or selective revision. §38 remains **OPEN / exploratory**.
+
+The active frontier is now superposition-preserving shared consolidation:
+multiple dispositions must coexist and one must be revisable without semantic
+identity routing, per-interest slots, or a target-indexed registry.
