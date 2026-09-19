@@ -1,6 +1,6 @@
 # Current Status
 
-Updated: 2026-09-18
+Updated: 2026-09-19
 
 ## Generation
 
@@ -12,13 +12,14 @@ Updated: 2026-09-18
 
 **P0/P1 mechanism track: FOUNDATION §29 Memory, §30 Plasticity, §31
 Metamemory, primary causal §32 Externalization, §33 PTY/Embodiment, §34 Skill →
-Tool, §35 Autonomous room life, and §36 Individualization are now closed for the
-controlled mechanism track. §37 Slow-thinking → intuition is next.**
+Tool, §35 Autonomous room life, §36 Individualization, and §37 Slow-thinking →
+intuition are now closed for the controlled mechanism track. §38 emergent
+interest remains OPEN / exploratory.**
 
-IND-001 reuses the unchanged four-float S3 state: byte-identical initial clones
-experience different lives, diverge behaviorally under identical unseen input,
-follow the learned state under swap, collapse under reset, and later reconverge
-under a shared new environment.
+INT-001 uses one unchanged recurrent decision equation before and after life.
+After 80 verified experiences, unseen-task accuracy rises from 86.4% to 96.9%
+while mean recurrent compute falls from 10.30 to 6.82 steps; resetting the same
+40-byte plastic state restores the slow 10.40-step regime.
 
 ## MG-001 — explicit lifetime memory baseline
 
@@ -149,7 +150,7 @@ than a new cognitive module.
 - Wilson intervals and deterministic paired bootstrap;
 - ignored raw runs plus committed concise verdicts.
 
-Current deterministic suite: **99 tests passing**.
+Current deterministic suite: **105 tests passing**.
 
 ## PG-003 — shared-state interference No-Go
 
@@ -519,8 +520,44 @@ The claim is history-conditioned behavioral individuality, not personality,
 selfhood, or personhood. The same state remains strongly revisable under later
 shared experience.
 
-## Next experiment — Slow-thinking → intuition
+## INT-001 — Slow Thinking → Learned Intuition PASS
 
-The next main-line experiment is `FOUNDATION.md` §37: test whether repeated
-expensive deliberation can become a cheaper learned shortcut without directly
-installing the shortcut, while preserving accuracy and transfer.
+Evidence chain:
+
+- preregistration freeze: `3f330ab`;
+- implementation: `bc4d1e5`;
+- raw run: `runs/int001-confirmatory-v1/`;
+- result: `docs/experiments/INT-001-result-v1.md`;
+- closure audit: `docs/experiments/INTUITION-CLOSURE-AUDIT-v1.md`.
+
+Frozen 128-world result:
+
+- I1 early accuracy: **86.4%**;
+- I1 late accuracy: **96.9%**;
+- mean recurrent steps: **10.30 → 6.82**;
+- median recurrent steps: **8.0 → 5.5**;
+- p90 recurrent steps: **20 → 13**;
+- active micro-evidence tokens: **10.30 → 6.82**;
+- retrieval count: **0 throughout**;
+- frozen I0 mean-step drift: **0.099**;
+- reset mean steps: **10.40**;
+- reset / learned compute ratio: **1.526**;
+- direct S3 unseen diagnostic accuracy: **95.8%**;
+- lifetime/late feature overlap: 0;
+- persistent state: unchanged **40 bytes**.
+
+**INT-001 passes every frozen check. FOUNDATION §37 Slow-thinking → intuition
+is CLOSED for the controlled mechanism track.**
+
+The result supports faster convergence of the same recurrent dynamics after
+learning, not a separate fast model or router.
+
+## Open exploratory frontier — §38 emergent interest
+
+Do not treat §38 as the next routine engineering gate. FOUNDATION explicitly
+marks goals/interests as low-evidence and easy to self-deceive about.
+
+Before freezing any candidate mechanism, the next useful artifact should be a
+**falsifiability / anti-circularity audit** defining what repeated spontaneous
+re-activation would have to look like if there is no explicit curiosity reward,
+idle-explore prompt, goal generator, or persistent `interest_score`.
