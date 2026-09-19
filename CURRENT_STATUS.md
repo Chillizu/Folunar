@@ -150,7 +150,7 @@ than a new cognitive module.
 - Wilson intervals and deterministic paired bootstrap;
 - ignored raw runs plus committed concise verdicts.
 
-Current deterministic suite: **114 tests passing**.
+Current deterministic suite: **123 tests passing**.
 
 ## PG-003 — shared-state interference No-Go
 
@@ -600,6 +600,21 @@ Therefore v1 is preserved as research history but **withdrawn from candidate
 use**. Its null audit was clean, yet the positive target was observationally
 unidentifiable.
 
-The active task is EI-BENCH-001 v2 repair: expose an ordinary low-level causal
-polarity while matching OPEN/CLOSED on recency, frequency, reward, retrieval,
-role counts, short n-grams, and terminal suffix. No EI-001 candidate is frozen.
+EI-BENCH-001 v2 now passes a 4096-world null + identifiability audit and is
+frozen for candidate design.
+
+Evidence:
+
+- design: `docs/experiments/EI-BENCH-001-v2-design.md`;
+- audit: `docs/experiments/EI-BENCH-001-v2-audit.md`;
+- frozen contract: `docs/experiments/EI-BENCH-001-frozen-v2.md`;
+- raw exploratory run: `runs/ei-bench001-v2-null-final/`.
+
+v2 uses a 1190-pair sequence library matched on role counts, terminal suffix,
+bigram and trigram statistics while exposing only a generic low-level causal
+polarity. Required nuisance baselines remain at chance in both chapters, while
+a positive control using only candidate-visible causal_delta selects evaluator
+OPEN at 100% before and after assignment migration.
+
+No EI-001 candidate is frozen yet. The next task is candidate feasibility under
+this now-locked benchmark.
