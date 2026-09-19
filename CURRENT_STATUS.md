@@ -150,7 +150,7 @@ than a new cognitive module.
 - Wilson intervals and deterministic paired bootstrap;
 - ignored raw runs plus committed concise verdicts.
 
-Current deterministic suite: **149 tests passing**.
+Current deterministic suite: **161 tests passing**.
 
 ## PG-003 — shared-state interference No-Go
 
@@ -761,6 +761,54 @@ Therefore EI-003 remains a valid **single-disposition consolidation** result,
 but it does **not** support simultaneous multiple independent long-lived
 dispositions or selective revision. §38 remains **OPEN / exploratory**.
 
-The active frontier is now superposition-preserving shared consolidation:
-multiple dispositions must coexist and one must be revisable without semantic
-identity routing, per-interest slots, or a target-indexed registry.
+EI-005 now tests that frontier with a fixed 16D degree<=3 real spherical-harmonic representation and eligibility-localized consolidation.
+
+Artifacts:
+
+- preregistration: `docs/experiments/EI-005-harmonic-eligibility-consolidation.md`;
+- preregistration freeze commit: `f7b4df4`;
+- implementation freeze commit: `f3eb30c`;
+- result: `docs/experiments/EI-005-result-v1.md`;
+- mechanistic boundary: `docs/experiments/EI-005-mechanistic-boundary.md`;
+- updated §38 audit: `docs/experiments/EMERGENT-INTEREST-EVIDENCE-AUDIT-v4.md`;
+- raw run: `runs/ei005-confirmatory-v1/`.
+
+EI-005 persists three shared 16x16 float64 matrices (fast F, slow S, eligibility E), exactly 6144 bytes. It has no target-indexed table, semantic interest registry, retrieval index, learned encoder, or object handle in the representation.
+
+The formal three-track confirmatory run yields a narrow **NO-GO**: 76/77 frozen checks pass; only `61_c_untouched_drop` fails.
+
+Track A formation/revision passes strongly:
+
+- chapter-1 OPEN action 94.9%, pairwise 86.6%;
+- chapter-2 new-OPEN action 93.4%, pairwise 85.7%;
+- old-OPEN persistence 6.6%;
+- restore/reset/state-swap controls all pass.
+
+Track B completed-work robustness also passes:
+
+- after 16,384 nuisance events, non-IDLE 98.4%, OPEN action 92.2%, pairwise 87.7%;
+- one further quiet tick leaves pairwise at 87.5%;
+- post-quiet consolidation activates only 1.56%;
+- unchanged EI-001 comparator is 0% action / 48.0% pairwise;
+- EI-005 gains +92.2pp OPEN action and +39.6pp pairwise, with paired-bootstrap CIs strictly above zero.
+
+Track C repairs most of EI-004's global last-writer-wins failure:
+
+- older coexistence pairwise 73.3%;
+- newer coexistence pairwise 85.0%;
+- revised older pairwise 74.2%;
+- untouched newer pairwise 72.9%;
+- slow-only older/newer/revised/untouched pairwise are 73.9% / 84.3% / 74.3% / 73.5%.
+
+The single formal failure is collateral revision degradation:
+
+- untouched newer before revision: 84.96% pairwise;
+- after revising older: 72.95%;
+- drop: 12.01pp;
+- frozen maximum: 10pp.
+
+Therefore EI-005 is preserved as a NO-GO despite passing every other frozen check. It establishes two-disposition coexistence and slow-state superposition in the controlled track, but not sufficiently clean selective revision.
+
+§38 remains **OPEN / exploratory**.
+
+The active frontier is now narrower: reduce cross-subspace collateral slow-state modification during revision while preserving EI-005's coexistence, completed-work robustness, fixed shared state, and identity-free routing.
