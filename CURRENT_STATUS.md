@@ -589,9 +589,17 @@ control follows the migrated OPEN assignment at 100%.
 The complete audit is
 `docs/experiments/EI-BENCH-001-null-audit-v1.md`.
 
-The candidate-independent benchmark contract is now frozen in
-`docs/experiments/EI-BENCH-001-frozen-v1.md`.
+The first candidate-independent benchmark contract was frozen in
+`docs/experiments/EI-BENCH-001-frozen-v1.md`, but a subsequent identifiability
+audit found a fatal P↔Q label-swap symmetry: candidate-visible observations are
+invariant under a transformation that flips evaluator OPEN/CLOSED truth.
 
-This still does **not** count as §38 evidence: no EI-001 candidate has been
-introduced. The next step is candidate-mechanism design under the frozen
-benchmark, with explicit reset/state-swap and anti-bookkeeping controls.
+See `docs/experiments/EI-BENCH-001-identifiability-audit-v1.md`.
+
+Therefore v1 is preserved as research history but **withdrawn from candidate
+use**. Its null audit was clean, yet the positive target was observationally
+unidentifiable.
+
+The active task is EI-BENCH-001 v2 repair: expose an ordinary low-level causal
+polarity while matching OPEN/CLOSED on recency, frequency, reward, retrieval,
+role counts, short n-grams, and terminal suffix. No EI-001 candidate is frozen.
