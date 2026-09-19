@@ -150,7 +150,7 @@ than a new cognitive module.
 - Wilson intervals and deterministic paired bootstrap;
 - ignored raw runs plus committed concise verdicts.
 
-Current deterministic suite: **137 tests passing**.
+Current deterministic suite: **145 tests passing**.
 
 ## PG-003 — shared-state interference No-Go
 
@@ -679,6 +679,43 @@ formal 16,384-event mean. All unit object logits become equal, so mean-centered
 prominence tends to zero.
 
 Therefore EI-001 remains positive evidence for formation/revision, but **not**
-for a long-lived disposition under continued learning. The current frontier is
-now consolidation / interference protection at the dynamics level, not broader
-claims about goals, personality, or self.
+for a long-lived disposition under continued learning.
+
+EI-003 now provides a preregistered consolidation repair PASS.
+
+Artifacts:
+
+- preregistration: `docs/experiments/EI-003-anisotropy-gated-consolidation.md`;
+- preregistration freeze commit: `846d6f5`;
+- implementation freeze commit: `5afdf56`;
+- result: `docs/experiments/EI-003-result-v1.md`;
+- updated §38 audit: `docs/experiments/EMERGENT-INTEREST-EVIDENCE-AUDIT-v2.md`;
+- raw run: `runs/ei003-confirmatory-v1/`.
+
+EI-003 adds one target-agnostic slow 4×4 matrix to the unchanged EI-001 fast
+matrix. Quiet consolidation is allowed only when global fast-state anisotropy
+`||F-tr(F)I/4||F` exceeds the frozen threshold `0.30`; otherwise slow state is
+held. Total persistent state is 256 bytes and retrieval remains zero.
+
+On 128 formal worlds:
+
+- chapter-1 OPEN action 84.0%, pairwise OPEN 74.1%;
+- chapter-2 new-OPEN action 77.7%, pairwise new-OPEN 72.5%, old-OPEN persistence
+  22.3%;
+- restore/reset/state-swap controls all pass;
+- after 16,384 completed nuisance events, fast anisotropy collapses to
+  `3.32e-15` while slow anisotropy remains `0.8945`;
+- EI-003 still acts 89.5%, chooses OPEN 76.6%, and retains 73.9% pairwise OPEN;
+- an additional +256 quiet branch leaves the 16,384-event result exactly
+  unchanged because the global consolidation gate remains closed;
+- same-world EI-001 comparator is 0% action / 50.2% pairwise at 16,384;
+- EI-003 minus EI-001 is +76.6pp OPEN action and +23.7pp pairwise, both paired
+  bootstrap 95% CIs strictly above zero;
+- all 55 frozen EI-003 checks pass.
+
+This repairs the specific EI-002 completed-isotropic-work failure without a
+semantic interest store. §38 nevertheless remains **OPEN / exploratory**.
+
+The active frontier is now structured competition and capacity: can several
+independent consolidated dispositions coexist and be selectively revised, or
+will one global anisotropy gate behave like a single dominant-direction latch?
