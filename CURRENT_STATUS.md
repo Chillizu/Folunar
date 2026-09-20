@@ -1175,3 +1175,23 @@ EI-CAP-001 v1 is a formal **53/54 NO-GO**. Track A is strong: gate fraction `0.7
 Independent Track B then shows a moving recent-disposition window. Using only Track A's survival coefficient plus Track B's K=4 amplitude, first-four behavioral margin is predicted over K=6..32 with RMSE `0.01038` and R² `0.94817`; first-four margin falls from `0.21236` at K=4 to `0.02106` at K=16 and `0.00081` at K=20, while latest-four margin at K=32 remains `0.21186` with `72.56%` pairwise OPEN. However frozen check `40_fast_anisotropy` fails decisively: checkpoint fast anisotropy remains roughly `0.28–0.32`, far above the required `<=0.02`. Therefore the high behavioral prediction cannot be interpreted as slow-only evidence.
 
 Post-formal exploration confirms the failure is substantive. Four extra evaluator-side completed-work washes reduce checkpoint fast anisotropy to roughly `0.005–0.006` without changing slow state, but the same fixed survival coefficient predicts the cleaner behavioral curve at only about R² `0.80`. The next frontier is therefore a narrower confirmatory repair: predict the quantity the replacement law actually governs, fixed slow competence `<s,g>`, on independent holdout worlds; use fast-washed behavioral margin only as secondary validation. §38 remains **OPEN / exploratory**.
+
+EI-CAP-002 performs that confirmatory repair on unchanged EI-008. It keeps Track A and Track B fully disjoint, predicts fixed slow competence `<s,g>` as the primary variable, and uses behavior only on evaluator-side clones after four additional completed-work washes.
+
+Artifacts:
+
+- preregistration: `docs/experiments/EI-CAP-002-affine-slow-capacity.md`;
+- preregistration freeze commit: `944ef95`;
+- implementation freeze commit: `6ad32d5`;
+- result: `docs/experiments/EI-CAP-002-result-v1.md`;
+- mechanistic boundary: `docs/experiments/EI-CAP-002-mechanistic-boundary.md`;
+- updated §38 audit: `docs/experiments/EMERGENT-INTEREST-EVIDENCE-AUDIT-v17.md`;
+- raw run: `runs/ei-cap002-confirmatory-v1/`.
+
+EI-CAP-002 is a formal **62/62 PASS**. Independent Track A gives gate fraction `0.80696`, mean eligibility rank `8.671`, mean prior-gradient coverage `0.21954`, target slope `-0.000915`, erase slope `-0.22505`, and total slow-write slope `-0.22596` with intercept `+0.003460`. Without Track-B fitting this yields the affine law `M_(n+1)=0.81766*M_n+0.002792`, fixed point `0.01531`, and acquisition half-life `3.44` later dispositions.
+
+On 64 disjoint holdout lifetimes, using only Track B's K=4 starting amplitude, the frozen Track-A law predicts first-four slow competence over K=6..32 with RMSE `0.01599` and R² `0.92609`. First-four slow competence falls from `0.21411` at K=4 to `0.02463` at K=16 and approximately zero by K20–K32, while latest-four slow competence remains `0.19367` at K=32. The K16-minus-K4 paired delta is `-0.18947` with 95% bootstrap CI `[-0.22280,-0.15576]`.
+
+The CAP-001 measurement ambiguity is cleanly repaired. After exactly four evaluator-only clone washes, checkpoint-mean fast anisotropy never exceeds `0.00651`; maximum first-four behavior/slow mismatch is `6.82e-5`, maximum latest-four mismatch is `1.07e-4`, and K32 latest-four washed behavior remains `0.19369` margin with `69.63%` pairwise OPEN. Main candidate state is byte-identical before/after clone measurement, state remains 20,000 bytes, retrieval remains zero, and cached execution remains canonical-equivalent.
+
+The controlled capacity question is therefore much narrower now: EI-008 has a finite replacement-limited moving slow-capacity window, and the affine replacement law predicts that window on independent worlds. This does **not** establish semantic retention priority or emergent interest. Future §38 evidence must beat generic exposure/recency/spacing plus the CAP-002 capacity law as null explanations for repeated return or persistence. §38 remains **OPEN / exploratory**.
