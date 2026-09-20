@@ -150,7 +150,7 @@ than a new cognitive module.
 - Wilson intervals and deterministic paired bootstrap;
 - ignored raw runs plus committed concise verdicts.
 
-Current deterministic suite: **216 tests passing**.
+Current deterministic suite: **222 tests passing**.
 
 ## PG-003 — shared-state interference No-Go
 
@@ -1099,3 +1099,23 @@ The replacement geometry is predictive: old owner support correlates `-0.685` wi
 All four independent blocks reproduce positive owner balance, positive competence balance, negative old-owner-support correlation, positive predicted-to-final owner-gap correlation, and strong positive predicted-to-final competence correlation. The exact cached evaluator path is byte-identical to canonical EI-008 execution for completed-work wash, complete chapter replay, and full K=8 lifetime construction.
 
 The updated mechanism picture is that EI-008 does not need a dedicated competence/turnover variable: the same generic eligibility-space replacement has different population balances along different readout directions. The active frontier is now to explain how environmental histories shape the distribution of `P_Qs` and `P_Qd` themselves—recurrence, spacing, causal completion, and geometric overlap—without introducing semantic target identity.
+
+EI-GEOM-003 then keeps EI-008 unchanged and isolates fast-state causal-motif geometry under a fixed object schedule. Every balanced 8-step motif contains four `+1` and four `-1` causal events, is repeated twice on the same four truth-free selected objects, and is paired with its exact sign complement plus a zero-delta control. The formal run covers 64 lifetimes ×70 motif orientations = 4,480 motif/complement comparisons.
+
+Artifacts:
+
+- preregistration: `docs/experiments/EI-GEOM-003-affine-causal-motif.md`;
+- preregistration freeze commit: `d5ba158`;
+- implementation freeze commit: `9c08d82`;
+- result: `docs/experiments/EI-GEOM-003-result-v1.md`;
+- mechanistic boundary: `docs/experiments/EI-GEOM-003-mechanistic-boundary.md`;
+- updated §38 audit: `docs/experiments/EMERGENT-INTEREST-EVIDENCE-AUDIT-v13.md`;
+- raw run: `runs/ei-geom003-confirmatory-v1/`.
+
+EI-GEOM-003 is a **29/29 PASS**. For fixed object order, the fast-state endpoint is exactly affine: sign-complement midpoint equals the zero-delta transformed baseline with maximum error `9.99e-16`, positive/negative reconstruction errors are `1.11e-15`, and after trace removal the squared-anisotropy contrast satisfies `||F+||²-||F-||²=4<A,B>` with maximum error `2.66e-14`. Predicted cross term and observed squared-anisotropy difference correlate at `r=1.000000`, and analytic threshold-gate decisions match direct EI-008 anisotropy-threshold decisions for 100% of branches.
+
+Across all 4,480 motif orientations, baseline/drive cosine alignment predicts anisotropy-norm contrast at `r=+0.9437`; mean absolute alignment is `0.9270`; drive norm predicts absolute contrast at `r=+0.7440`. All four independent blocks reproduce alignment correlations in the narrow range `0.935–0.954`. Heuristic motif descriptors help but are incomplete: absolute exponentially weighted signed residual correlates `+0.712` with mean anisotropy and maximum absolute prefix excursion correlates `+0.577`.
+
+The updated interpretation is that apparent temporal/causal-motif effects do not require an explicit phase, completion, unfinishedness, interest, or boredom variable. For a fixed object schedule, the sequence implements `f_end=A f_start+b`; sign complement implements `A f_start-b`; anisotropy amplification or cancellation is determined by interference between transformed prior residual and additive motif drive. Exploratory zero-event controls further indicate that terminal zero events primarily act as terminal contraction rather than semantic closure.
+
+§38 remains **OPEN / exploratory**. The next frontier is to connect this exact fast affine geometry to the already-confirmed slow replacement-balance geometry over longer environment-driven lifetimes: which recurrence and causal-sequence statistics shape the joint distribution of fast drive `b`, transformed residual `Af`, eligibility subspace `Q`, old slow content `P_Qs`, and target content `P_Qd`?
