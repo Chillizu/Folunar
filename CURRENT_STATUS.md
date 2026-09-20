@@ -150,7 +150,7 @@ than a new cognitive module.
 - Wilson intervals and deterministic paired bootstrap;
 - ignored raw runs plus committed concise verdicts.
 
-Current deterministic suite: **228 tests passing**.
+Current deterministic suite: **234 tests passing**.
 
 ## PG-003 — shared-state interference No-Go
 
@@ -1137,3 +1137,23 @@ Artifacts:
 - raw v2 run: `runs/ei-geom004-v2-confirmatory-v1/`.
 
 The controlled bridge is now formally supported as `A f+b -> threshold history -> resettable Q -> P_Q(d-s)`. §38 remains **OPEN / exploratory**; the active frontier moves to long mixed lifetimes, asking whether this exact local mechanism composes into stable individualized allocation dynamics under diverse motifs, object sets, recurrence intervals, and completed-work interference without collapsing into threshold artifacts or capacity failure.
+
+EI-LIFE-003 then stress-tests that composition directly under a 20-return heterogeneous mixed lifetime with recurrence-count multiset `[5,4,3,3,2,1,1,1]`, 12 extra completed-work gap washes, one wash after every return, and four final washes. MIXED-FULL, MIXED-NOQUIET, CLUSTERED-FULL, and READONLY all start from byte-identical post-acquisition EI-008 state.
+
+Artifacts:
+
+- preregistration: `docs/experiments/EI-LIFE-003-mixed-ecology-capacity.md`;
+- preregistration freeze commit: `440d9ac`;
+- implementation freeze commit: `d74e6da`;
+- result: `docs/experiments/EI-LIFE-003-result-v1.md`;
+- mechanistic boundary: `docs/experiments/EI-LIFE-003-mechanistic-boundary.md`;
+- updated §38 audit: `docs/experiments/EMERGENT-INTEREST-EVIDENCE-AUDIT-v15.md`;
+- raw run: `runs/ei-life003-confirmatory-v1/`.
+
+EI-LIFE-003 is a formal **55/57 NO-GO**. Only `07_slow_margin_ci` and `38_net_gain_ci` fail. MIXED-FULL minus MIXED-NOQUIET continuous signed margin has mean `+0.01352`, satisfying the frozen point-estimate threshold, but paired-bootstrap 95% CI `[-0.00327,+0.03004]` crosses zero. The exact accumulated slow-write net gain is the same `+0.01352`, with CI `[-0.00371,+0.03025]`, so the preregistered positive long-run continuous competence claim is not statistically resolved and is not weakened post hoc.
+
+The remaining evidence is strong. MIXED-FULL ends with 100% action, 76.56% evaluator-OPEN precision, mean margin `0.17655`, pairwise OPEN `69.87%`, and `4.86/8` retained dispositions. Relative to NOQUIET, pairwise improves by `+2.88pp` with CI `[+0.68,+5.13]pp`, retained count by `+0.359` with CI `[+0.047,+0.656]`, unique selected dispositions by `+2.00`, entropy by `+1.070 bits`, and maximum owner share by `-0.324`; all corresponding frozen CI checks pass. NOQUIET and READONLY converge after the final washes in competence (`+0.000024` margin, `+0.00049` pairwise, zero retained-count delta), while NOQUIET final fast anisotropy is only `0.00331`.
+
+The local fast→eligibility→slow bridge composes exactly over the long lifetime: summing every formal `c_t=P_Q(d_t-s_t)` write into the 8×8 source-to-target matrix predicts final slow competence with maximum error `7.77e-16`. Shared-capacity terms are large and opposing: mean self gain `+0.22186` (CI `[+0.18965,+0.25471]`) and incoming collateral `-0.20834` (CI `[-0.24107,-0.17613]`). Mean within-lifetime self/incoming correlation is `-0.7816`, normalized by competence-gradient norm `-0.7723`; all four block pooled correlations remain below `-0.766`. A within-lifetime target-label permutation control gives true pooled `r=-0.81698` versus null mean `-0.15371`, separation `-0.66326`, one-tailed `p=0.00010`.
+
+The updated interpretation is that the local mechanism is not the active failure point. Long-life capacity is. Recurrence produces strong self-write reinforcement and strong cross-disposition collateral that nearly cancel in the frozen mixed ecology. Interleaving robustly increases allocation diversity over clustered recurrence (`+0.391` unique dispositions, `+0.185 bits` entropy), but no competence superiority is claimed. §38 remains **OPEN / exploratory**. The next frontier is an empirical capacity-breakdown map over the number of co-active dispositions, geometric overlap, recurrence density, and spacing, without adding target-specific slots or semantic review priorities.
