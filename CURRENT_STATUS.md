@@ -150,7 +150,7 @@ than a new cognitive module.
 - Wilson intervals and deterministic paired bootstrap;
 - ignored raw runs plus committed concise verdicts.
 
-Current deterministic suite: **210 tests passing**.
+Current deterministic suite: **216 tests passing**.
 
 ## PG-003 — shared-state interference No-Go
 
@@ -1079,3 +1079,23 @@ Among gate-active C75/C100 branches, local owner-gap projection is negative in *
 The updated interpretation is therefore that the quiet gate is only a dynamical write condition, not a semantic competence-quality filter. The same generic slow correction is read differently by different evaluators: competence is a fixed linear functional, while owner-gap is a piecewise-linear max-minus-max functional whose sign and magnitude depend on local state/competitor geometry.
 
 §38 remains **OPEN / exploratory**. The next frontier is to explain what shapes the distribution of slow-correction alignment itself under environment-driven histories, without introducing target identity or an explicit interest/turnover controller.
+
+EI-GEOM-002 then keeps EI-008 unchanged and directly decomposes the slow write as an eligibility-subspace replacement, `Δs=P_Qd-P_Qs`, asking whether old projected slow content and the current fast directional target have opposite population balances along owner-gap and competence readouts.
+
+Artifacts:
+
+- preregistration: `docs/experiments/EI-GEOM-002-replacement-balance.md`;
+- preregistration freeze commit: `3d8c9a6`;
+- implementation freeze commit: `ff05660`;
+- result: `docs/experiments/EI-GEOM-002-result-v1.md`;
+- mechanistic boundary: `docs/experiments/EI-GEOM-002-mechanistic-boundary.md`;
+- updated §38 audit: `docs/experiments/EMERGENT-INTEREST-EVIDENCE-AUDIT-v12.md`;
+- raw run: `runs/ei-geom002-confirmatory-v1/`.
+
+EI-GEOM-002 is a **39/39 PASS**. Along the owner-gap direction, old projected slow support is `+0.12988` while the current fast target contributes `+0.05560`, yielding old-minus-target balance `+0.07429`, paired-bootstrap 95% CI `[+0.04345,+0.10908]`, and predicted replacement effect `-0.07429`. Along the competence direction, current target support is `+0.26772` versus old slow support `+0.20455`, yielding target-minus-old `+0.06317`, CI `[+0.03818,+0.08991]`.
+
+The replacement geometry is predictive: old owner support correlates `-0.685` with predicted owner-gap replacement; current owner target support correlates `+0.640`; predicted owner-gap correlates `+0.680` with the final matched-life owner-gap effect. Predicted competence correlates `+0.960` with the final competence effect. Old-owner-support quartiles produce strictly decreasing predicted owner-gap replacement: `+0.0135`, `-0.0122`, `-0.0416`, `-0.2569`.
+
+All four independent blocks reproduce positive owner balance, positive competence balance, negative old-owner-support correlation, positive predicted-to-final owner-gap correlation, and strong positive predicted-to-final competence correlation. The exact cached evaluator path is byte-identical to canonical EI-008 execution for completed-work wash, complete chapter replay, and full K=8 lifetime construction.
+
+The updated mechanism picture is that EI-008 does not need a dedicated competence/turnover variable: the same generic eligibility-space replacement has different population balances along different readout directions. The active frontier is now to explain how environmental histories shape the distribution of `P_Qs` and `P_Qd` themselves—recurrence, spacing, causal completion, and geometric overlap—without introducing semantic target identity.
