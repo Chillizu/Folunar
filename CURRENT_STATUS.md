@@ -150,7 +150,7 @@ than a new cognitive module.
 - Wilson intervals and deterministic paired bootstrap;
 - ignored raw runs plus committed concise verdicts.
 
-Current deterministic suite: **182 tests passing**.
+Current deterministic suite: **191 tests passing**.
 
 ## PG-003 — shared-state interference No-Go
 
@@ -949,3 +949,52 @@ This does **not** retroactively change EI-007's preregistered NO-GO. It changes 
 Future selective-revision work should retain pairwise preference as a behavioral correctness guardrail while using mean signed pair margin as the primary high-resolution collateral diagnostic, always with same-world paired baselines and paired uncertainty.
 
 §38 remains **OPEN / exploratory**. The next mechanism study must be preregistered under this upgraded measurement protocol rather than inferred from cross-experiment raw pairwise aggregates.
+
+EI-008 then tests the same operator-write dynamics in the intrinsic accessible manifold of the frozen harmonic representation, while preregistering EI-MEAS-001 continuous margin as the primary small-collateral measure.
+
+Artifacts:
+
+- preregistration: `docs/experiments/EI-008-intrinsic-operator-manifold.md`;
+- preregistration freeze commit: `7070262`;
+- implementation freeze commit: `9e8ce7c`;
+- result: `docs/experiments/EI-008-result-v1.md`;
+- mechanistic boundary: `docs/experiments/EI-008-mechanistic-boundary.md`;
+- updated §38 audit: `docs/experiments/EMERGENT-INTEREST-EVIDENCE-AUDIT-v8.md`;
+- raw run: `runs/ei008-confirmatory-v1/`.
+
+EI-008 is a **76/76 PASS**.
+
+The nominal 136D symmetric operator space collapses to an exact 49D accessible manifold for the frozen degree<=3 harmonic feature map. EI-008 therefore stores dynamic fast/slow state and operator eligibility entirely in intrinsic coordinates:
+
+- `f`: 49 float64;
+- `s`: 49 float64;
+- `Q`: 49×49 float64;
+- `rank`: uint64;
+- total persistent state: **20,000 bytes**.
+
+This is only **13.15%** of EI-007's 152,072-byte state, while formal behavior remains numerically identical to EI-007: Track-C action agreement is 100%, maximum dormant-score difference is `7.1e-15`, and maximum pair-margin difference is `3.4e-15`.
+
+Track A remains strong: chapter-1 pairwise OPEN 85.6%, chapter-2 pairwise new-OPEN 85.1%, with restore/reset/state-swap controls all passing.
+
+Track B remains robust after 16,384 completed nuisance events: OPEN action 96.1%, pairwise OPEN 87.1%, post-quiet pairwise 86.7%, while same-world EI-001 is 0% action / 46.1% pairwise.
+
+Track C on four new independent 64-world blocks also passes all behavioral guards:
+
+- older coexistence pairwise 77.3%;
+- newer 84.6%;
+- revised older 76.0%;
+- untouched newer 76.6%;
+- slow-only older/newer/revised/untouched = 78.0% / 84.1% / 75.6% / 76.3%.
+
+Under the preregistered EI-MEAS-001 continuous signed-pair-margin protocol, EI-008 shows a repeatable same-world collateral-retention advantage over EI-005:
+
+- pooled effect `+0.02512`;
+- paired-bootstrap 95% CI `[+0.02124,+0.02908]`;
+- 4/4 independent block means positive and every block-specific CI above zero;
+- 4/4 leave-one-block-out pooled CIs above zero.
+
+The revised-older cost remains small: EI-008 minus EI-005 is `-0.68pp` pairwise and `-0.00462` continuous margin. The reporting-only discrete pairwise collateral effect is also positive in the pooled run at `+1.76pp`, CI `[+0.78,+2.73]pp`.
+
+EI-007's historical NO-GO remains unchanged; EI-008 is a new preregistered confirmation under the independently validated measurement protocol.
+
+§38 remains **OPEN / exploratory**. The active frontier moves beyond the original two-disposition selective-revision problem toward richer lifetime structure: three-plus independent dispositions, staggered repeated revisions, longer retention horizons, mixed completion states, and recurrence/spacing variation.
