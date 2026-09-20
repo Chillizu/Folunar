@@ -150,7 +150,7 @@ than a new cognitive module.
 - Wilson intervals and deterministic paired bootstrap;
 - ignored raw runs plus committed concise verdicts.
 
-Current deterministic suite: **177 tests passing**.
+Current deterministic suite: **182 tests passing**.
 
 ## PG-003 — shared-state interference No-Go
 
@@ -910,4 +910,42 @@ A major benchmark lesson also emerges: the unchanged EI-005 mechanism produced a
 
 §38 remains **OPEN / exploratory**.
 
-The active frontier is now diagnostic rather than immediately architectural: explain per-world selective-revision collateral using measurable geometry/dynamics already present in the frozen worlds (feature overlap, direct operator overlap, write-span/slow overlap, revision-residual alignment, untouched margin, fast residue) before freezing EI-008.
+The active frontier then moved through a dedicated measurement audit before any EI-008 mechanism freeze.
+
+EI-MEAS-001 tests whether the four-pair preference statistic is sufficiently resolved for the small selective-revision effects now under study, without changing any candidate or evaluator truth.
+
+Artifacts:
+
+- preregistration: `docs/experiments/EI-MEAS-001-measurement-resolution.md`;
+- preregistration freeze commit: `f734c28`;
+- implementation freeze commit: `883088e`;
+- result: `docs/experiments/EI-MEAS-001-result-v1.md`;
+- measurement boundary: `docs/experiments/EI-MEAS-001-measurement-boundary.md`;
+- updated §38 audit: `docs/experiments/EMERGENT-INTEREST-EVIDENCE-AUDIT-v7.md`;
+- raw run: `runs/ei-meas001-confirmatory-v1/`.
+
+EI-MEAS-001 is a **22/22 PASS** over four new independent 64-world blocks (256 worlds total), with frozen EI-005 and EI-007 run same-world and same-wash.
+
+The continuous signed OPEN-vs-CLOSED pair margin is markedly more repeatable across blocks than four-pair preference drop:
+
+- EI-005 block CV: margin `0.061` vs pairwise `0.202`;
+- EI-007 block CV: margin `0.123` vs pairwise `0.241`;
+- EI-005 normalized block range: margin `0.147` vs pairwise `0.459`;
+- EI-007 normalized block range: margin `0.251` vs pairwise `0.522`.
+
+Under the high-resolution metric, EI-007 shows a small but repeatable same-world retention effect relative to EI-005:
+
+- pooled continuous collateral improvement `+0.02319`;
+- paired-bootstrap 95% CI `[+0.01939,+0.02726]`;
+- all four independent block means are positive and every block-specific CI is above zero;
+- all four leave-one-block-out pooled CIs are above zero.
+
+The corresponding pooled discrete pairwise effect is `+1.22pp`, but block-level uncertainty is much less stable because each branch contains only four matched pairs.
+
+Revised-older non-sacrifice remains small: EI-007 minus EI-005 is `-0.88pp` pairwise and `-0.00653` continuous margin.
+
+This does **not** retroactively change EI-007's preregistered NO-GO. It changes only the recommended measurement protocol for future experiments.
+
+Future selective-revision work should retain pairwise preference as a behavioral correctness guardrail while using mean signed pair margin as the primary high-resolution collateral diagnostic, always with same-world paired baselines and paired uncertainty.
+
+§38 remains **OPEN / exploratory**. The next mechanism study must be preregistered under this upgraded measurement protocol rather than inferred from cross-experiment raw pairwise aggregates.
