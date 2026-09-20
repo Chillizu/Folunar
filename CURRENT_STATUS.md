@@ -150,7 +150,7 @@ than a new cognitive module.
 - Wilson intervals and deterministic paired bootstrap;
 - ignored raw runs plus committed concise verdicts.
 
-Current deterministic suite: **234 tests passing**.
+Current deterministic suite: **240 tests passing**.
 
 ## PG-003 — shared-state interference No-Go
 
@@ -1157,3 +1157,21 @@ The remaining evidence is strong. MIXED-FULL ends with 100% action, 76.56% evalu
 The local fast→eligibility→slow bridge composes exactly over the long lifetime: summing every formal `c_t=P_Q(d_t-s_t)` write into the 8×8 source-to-target matrix predicts final slow competence with maximum error `7.77e-16`. Shared-capacity terms are large and opposing: mean self gain `+0.22186` (CI `[+0.18965,+0.25471]`) and incoming collateral `-0.20834` (CI `[-0.24107,-0.17613]`). Mean within-lifetime self/incoming correlation is `-0.7816`, normalized by competence-gradient norm `-0.7723`; all four block pooled correlations remain below `-0.766`. A within-lifetime target-label permutation control gives true pooled `r=-0.81698` versus null mean `-0.15371`, separation `-0.66326`, one-tailed `p=0.00010`.
 
 The updated interpretation is that the local mechanism is not the active failure point. Long-life capacity is. Recurrence produces strong self-write reinforcement and strong cross-disposition collateral that nearly cancel in the frozen mixed ecology. Interleaving robustly increases allocation diversity over clustered recurrence (`+0.391` unique dispositions, `+0.185 bits` entropy), but no competence superiority is claimed. §38 remains **OPEN / exploratory**. The next frontier is an empirical capacity-breakdown map over the number of co-active dispositions, geometric overlap, recurrence density, and spacing, without adding target-specific slots or semantic review priorities.
+
+EI-CAP-001 then tests a replacement-limited capacity law on unchanged EI-008. Track A and Track B are formally disjoint: 64 calibration lifetimes estimate the old-competence replacement law, while 64 holdout lifetimes must follow the derived survival coefficient without refitting.
+
+Artifacts:
+
+- preregistration: `docs/experiments/EI-CAP-001-replacement-capacity-half-life.md`;
+- preregistration freeze commit: `7ae5c97`;
+- implementation freeze commit: `32b2690`;
+- result: `docs/experiments/EI-CAP-001-result-v1.md`;
+- mechanistic boundary: `docs/experiments/EI-CAP-001-mechanistic-boundary.md`;
+- updated §38 audit: `docs/experiments/EMERGENT-INTEREST-EVIDENCE-AUDIT-v16.md`;
+- raw run: `runs/ei-cap001-confirmatory-v1/`.
+
+EI-CAP-001 v1 is a formal **53/54 NO-GO**. Track A is strong: gate fraction `0.77369`, mean gate-active rank `8.521`, mean prior-gradient projector coverage `0.21550`; the current-target term has slope only `+0.00104` against old slow competence, while the erase term has slope `-0.22512` and the total slow-write effect `-0.22408`. Without fitting the holdout curve, this yields survival `r=0.82663` and acquisition half-life `3.64` later dispositions; all four calibration blocks reproduce the sign/magnitude constraints.
+
+Independent Track B then shows a moving recent-disposition window. Using only Track A's survival coefficient plus Track B's K=4 amplitude, first-four behavioral margin is predicted over K=6..32 with RMSE `0.01038` and R² `0.94817`; first-four margin falls from `0.21236` at K=4 to `0.02106` at K=16 and `0.00081` at K=20, while latest-four margin at K=32 remains `0.21186` with `72.56%` pairwise OPEN. However frozen check `40_fast_anisotropy` fails decisively: checkpoint fast anisotropy remains roughly `0.28–0.32`, far above the required `<=0.02`. Therefore the high behavioral prediction cannot be interpreted as slow-only evidence.
+
+Post-formal exploration confirms the failure is substantive. Four extra evaluator-side completed-work washes reduce checkpoint fast anisotropy to roughly `0.005–0.006` without changing slow state, but the same fixed survival coefficient predicts the cleaner behavioral curve at only about R² `0.80`. The next frontier is therefore a narrower confirmatory repair: predict the quantity the replacement law actually governs, fixed slow competence `<s,g>`, on independent holdout worlds; use fast-washed behavioral margin only as secondary validation. §38 remains **OPEN / exploratory**.
