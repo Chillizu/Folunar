@@ -1213,3 +1213,21 @@ EI-CHOICE-001 is a formal **15/26 NO-GO**. Viability is intact: action rate is 1
 The competing current-strength explanation is strengthened instead. Before any counterfactual replay, the selected disposition has **+0.09129** higher current slow competence than alternatives, CI **[+0.04738,+0.13281]**. Selected options activate the quiet gate somewhat more often (84.38% versus 79.10% across all options), but this does not produce superior self/global slow value. The exact counterfactual slow-write reconstruction error is only **1.11e-16**, so the NO-GO is not a measurement failure.
 
 The current controlled interpretation is therefore: `current retained score geometry -> endogenous selection -> reexperience -> generic consolidation -> turnover` is supported, while `endogenous selection -> prospective immediate consolidation utility` is not. Existing self-reactivation/return behavior should not be described as a one-step value-driven interest policy. §38 remains **OPEN / exploratory**; any future long-horizon value claim must be preregistered and beat current-score capture, recency, affine shared-capacity replacement, and this immediate counterfactual NO-GO.
+
+EI-CHOICE-002 then directly decomposes that current-score capture explanation on unchanged EI-008. The preregistration is frozen at `05c77b5`, implementation at `975f399`, and the fresh formal population uses 128 lifetimes from 220M–223M.
+
+Artifacts:
+
+- preregistration: `docs/experiments/EI-CHOICE-002-slow-score-capture.md`;
+- preregistration freeze commit: `05c77b5`;
+- implementation freeze commit: `975f399`;
+- result: `docs/experiments/EI-CHOICE-002-result-v1.md`;
+- mechanistic boundary: `docs/experiments/EI-CHOICE-002-mechanistic-boundary.md`;
+- updated §38 audit: `docs/experiments/EMERGENT-INTEREST-EVIDENCE-AUDIT-v19.md`;
+- raw run: `runs/ei-choice002-confirmatory-v1/`.
+
+EI-CHOICE-002 is a formal **37/37 PASS**. FULL neutral choice agrees with SLOW-ONLY on source owner in **87.50%** of lifetimes and exact handle in **85.94%**, while FAST-ONLY owner and handle agreement are both **0%**. The FULL-selected handle has mean centered slow contribution **+0.59626** (95% bootstrap CI **[+0.57669,+0.61585]**) and centered fast contribution only **+0.02472**; slow contribution is positive in 100% of lifetimes and accounts for **95.18%** of the selected prominence in absolute-component share.
+
+The selected handle ranks **1.28/64** under SLOW-ONLY scores and is the SLOW-ONLY top-1 object in **85.94%** of lifetimes, while its FAST-ONLY rank is **22.37/64**. FULL top prominence correlates **+0.95387** with SLOW-ONLY prominence but only **+0.23428** with FAST-ONLY prominence. Score and selected-prominence decomposition are exact to approximately `1e-15`, and all four blocks reproduce the slow-dominant pattern.
+
+The current controlled null is therefore substantially stronger: `retained slow geometry -> neutral selection -> reexperience -> generic consolidation -> turnover`. Residual fast state is not a strong generic explanation for the audited neutral return. Combined with EI-CHOICE-001, the current candidate both (a) selects what is already slow-strong and (b) does not select what has better immediate consolidation value. §38 remains **OPEN / exploratory**. The next high-information frontier is a preregistered long-horizon same-state counterfactual value test with the future utility metric frozen before fresh seeds.
