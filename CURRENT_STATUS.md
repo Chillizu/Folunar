@@ -150,7 +150,7 @@ than a new cognitive module.
 - Wilson intervals and deterministic paired bootstrap;
 - ignored raw runs plus committed concise verdicts.
 
-Current deterministic suite: **168 tests passing**.
+Current deterministic suite: **177 tests passing**.
 
 ## PG-003 — shared-state interference No-Go
 
@@ -856,4 +856,58 @@ EI-006 therefore identifies a stability-plasticity tradeoff rather than a clean 
 
 §38 remains **OPEN / exploratory**.
 
-The active frontier is now direction-sensitive local revision inside overlapping shared subspaces, while preserving EI-005/EI-006 coexistence, completed-work robustness, fixed shared state, and identity-free routing.
+EI-007 then tests a narrower geometric hypothesis: collateral may come from EI-005/006's feature-subspace sandwich allowing updates in quadratic cross-directions that were never directly written by plastic events.
+
+Artifacts:
+
+- preregistration: `docs/experiments/EI-007-operator-write-eligibility.md`;
+- preregistration freeze commit: `dfb031c`;
+- implementation freeze commit: `d3e4c6c`;
+- result: `docs/experiments/EI-007-result-v1.md`;
+- mechanistic boundary: `docs/experiments/EI-007-mechanistic-boundary.md`;
+- updated §38 audit: `docs/experiments/EMERGENT-INTEREST-EVIDENCE-AUDIT-v6.md`;
+- raw run: `runs/ei007-confirmatory-v1/`.
+
+EI-007 keeps the frozen 16D harmonic representation but replaces the 16×16 feature eligibility matrix with an exact fixed 136D symmetric-operator basis for directly written rank-1 operators `vv^T`. The formal persistent state is **152,072 bytes** (`F`, `S`, `Q[136×136]`, uint64 rank), about 24.75× EI-005/EI-006. Retrieval remains zero and no object/topic/disposition identity enters the state.
+
+The formal result is again a **NO-GO**, but narrowly: 82/84 frozen checks pass. All absolute behavior and integrity gates pass; only the paired EI-005 collateral-repair criteria fail.
+
+Track A:
+
+- chapter-1 OPEN action 96.1%, pairwise 87.1%;
+- chapter-2 new-OPEN action 97.3%, pairwise 85.4%;
+- old-OPEN persistence 2.7%;
+- restore/reset/state-swap controls all pass.
+
+Track B at 16,384 completed nuisance events:
+
+- non-IDLE 99.2%;
+- OPEN action 97.7%;
+- pairwise OPEN 88.1%;
+- post-quiet pairwise 87.1%;
+- post-quiet consolidation activation 3.13%;
+- same-world EI-001 remains 0% action / 51.0% pairwise.
+
+Track C absolute behavior also passes:
+
+- older coexistence pairwise 77.5%;
+- newer pairwise 84.1%;
+- revised older 72.6%;
+- untouched newer 77.0%;
+- collateral drop 7.13pp;
+- slow-only older/newer/revised/untouched = 78.4% / 84.4% / 72.1% / 76.9%.
+
+However unchanged EI-005 on the **same frozen worlds and exact wash streams** has an even smaller collateral drop:
+
+- EI-005 drop 6.64pp;
+- EI-007 drop 7.13pp;
+- paired improvement = -0.49pp;
+- bootstrap 95% CI [-1.95,+0.98]pp.
+
+Thus the hypothesis that narrower direct operator-write eligibility causally reduces collateral is not supported. EI-007 does improve older coexistence relative to same-world EI-005 by +3.22pp and preserves revised-older performance within -0.29pp, but that is not the preregistered primary repair claim.
+
+A major benchmark lesson also emerges: the unchanged EI-005 mechanism produced a 12.01pp collateral drop on its original formal seed population but only 6.64pp on EI-007's independently frozen worlds. Future repair claims must therefore use same-world paired comparators and paired uncertainty; cross-experiment raw aggregate comparisons are insufficient.
+
+§38 remains **OPEN / exploratory**.
+
+The active frontier is now diagnostic rather than immediately architectural: explain per-world selective-revision collateral using measurable geometry/dynamics already present in the frozen worlds (feature overlap, direct operator overlap, write-span/slow overlap, revision-residual alignment, untouched margin, fast residue) before freezing EI-008.
