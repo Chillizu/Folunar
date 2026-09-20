@@ -150,7 +150,7 @@ than a new cognitive module.
 - Wilson intervals and deterministic paired bootstrap;
 - ignored raw runs plus committed concise verdicts.
 
-Current deterministic suite: **191 tests passing**.
+Current deterministic suite: **197 tests passing**.
 
 ## PG-003 — shared-state interference No-Go
 
@@ -998,3 +998,42 @@ The revised-older cost remains small: EI-008 minus EI-005 is `-0.68pp` pairwise 
 EI-007's historical NO-GO remains unchanged; EI-008 is a new preregistered confirmation under the independently validated measurement protocol.
 
 §38 remains **OPEN / exploratory**. The active frontier moves beyond the original two-disposition selective-revision problem toward richer lifetime structure: three-plus independent dispositions, staggered repeated revisions, longer retention horizons, mixed completion states, and recurrence/spacing variation.
+
+EI-LIFE-001 then studies unchanged EI-008 under an eight-disposition endogenous lifetime rather than introducing another candidate law.
+
+Canonical artifacts:
+
+- preregistration: `docs/experiments/EI-LIFE-001-autonomous-reactivation-turnover.md`;
+- preregistration freeze commit: `7d4c5da`;
+- implementation freeze commit: `1649fc7`;
+- result: `docs/experiments/EI-LIFE-001-result-v1.md`;
+- mechanistic boundary: `docs/experiments/EI-LIFE-001-mechanistic-boundary.md`;
+- updated §38 audit: `docs/experiments/EMERGENT-INTEREST-EVIDENCE-AUDIT-v9.md`;
+- raw run: `runs/ei-life001-confirmatory-v1/`.
+
+A later duplicate EI-LIFE-001 preregistration was accidentally created and then explicitly withdrawn before any formal run under it. The canonical `7d4c5da` contract alone controls the formal result.
+
+EI-LIFE-001 is a **52/52 PASS**.
+
+Before any autonomous reactivation opportunity, the K=8 lifetime exhibits a strong age gradient: oldest pairwise OPEN is 53.5% with margin 0.0469, while newest is 81.6% with margin 0.3086. The initial pooled 64-object neutral choice is 100% non-IDLE and 85.9% evaluator-OPEN.
+
+Across eight neutral opportunities, FULL self-reactivation produces more turnover than READONLY:
+
+- unique source dispositions `+0.820`, paired-bootstrap 95% CI `[+0.641,+1.008]`;
+- entropy `+0.463 bits`, CI `[+0.358,+0.571]`;
+- max-share `-0.127`, CI `[-0.159,-0.096]`;
+- same-owner transition `-0.171`, CI `[-0.212,-0.133]`.
+
+All four independent blocks have the expected sign. Final FULL retention remains above guardrails at 66.1% mean pairwise and 0.1486 mean signed margin, with seven of eight position-wise pairwise means above 55%.
+
+The RANDOM matched-reexperience control produces still more turnover than FULL (2.66 vs 1.99 unique dispositions; 1.05 vs 0.58 bits entropy), so the result does not support an optimal-exploration or balancing interpretation.
+
+The one-step causal state decomposition localizes the turnover effect to slow consolidation. SLOW-ONLY versus READONLY gives:
+
+- same-owner `-32.0pp`, CI `[-40.6,-24.2]pp`;
+- owner gap `-0.0549`, CI `[-0.0771,-0.0344]`;
+- selected-world competence margin `+0.0786`, CI `[+0.0486,+0.1098]`.
+
+SLOW-ONLY also exceeds FAST-ONLY on all three preregistered causal contrasts, while FULL preserves the same qualitative separation. Thus the frozen shared law can simultaneously strengthen within-disposition structural discrimination and reduce short-horizon global dominance of the just-reexperienced disposition, without any explicit satiation, boredom, age, review, or interest variable.
+
+§38 remains **OPEN / exploratory**. The active frontier is now ecological lifetime structure: partial reexperience, long gaps before return, heterogeneous recurrence/spacing, mixed complete and incomplete episodes, repeated recovery/revision cycles, and whether the observed competence/attention separation remains useful rather than degenerating under richer statistics.
