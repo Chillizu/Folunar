@@ -150,7 +150,7 @@ than a new cognitive module.
 - Wilson intervals and deterministic paired bootstrap;
 - ignored raw runs plus committed concise verdicts.
 
-Current deterministic suite: **203 tests passing**.
+Current deterministic suite: **210 tests passing**.
 
 ## PG-003 — shared-state interference No-Go
 
@@ -1057,3 +1057,25 @@ The rest of Track A is strong. Coverage produces strictly increasing competence 
 Track B also passes all frozen recurrence claims. Mild skew has mean rho(count, margin) `+0.198` and highest-minus-zero competence `+0.173`, CI `[+0.126,+0.219]`; heavy skew has rho `+0.330` and competence `+0.199`, CI `[+0.159,+0.239]`. Corresponding high-minus-zero best/mean centered-salience intervals stay inside the preregistered `[-0.10,+0.10]` non-domination band. Recurrence therefore accumulates substantial within-disposition competence without requiring a comparably large positive global-salience hierarchy.
 
 §38 remains **OPEN / exploratory**. The next useful question is not to loosen EI-LIFE-002's failed owner-gap threshold, but to explain what controls owner-gap effect magnitude and how pair coverage, slow-state geometric overlap, mixed incomplete/complete returns, and environment-driven recurrence schedules interact.
+
+EI-GEOM-001 then keeps EI-008 unchanged and directly audits that geometry.
+
+Artifacts:
+
+- preregistration: `docs/experiments/EI-GEOM-001-piecewise-attention-geometry.md`;
+- preregistration freeze commit: `e98ea1e`;
+- implementation freeze commit: `7738058`;
+- result: `docs/experiments/EI-GEOM-001-result-v1.md`;
+- mechanistic boundary: `docs/experiments/EI-GEOM-001-mechanistic-boundary.md`;
+- updated §38 audit: `docs/experiments/EMERGENT-INTEREST-EVIDENCE-AUDIT-v11.md`;
+- raw run: `runs/ei-geom001-confirmatory-v1/`.
+
+EI-GEOM-001 is a **38/39 NO-GO**. The sole failed frozen criterion is `04_gate_active_competence_positive`: the preregistration expected at least 90% of gate-active high-coverage branches to have positive competence projection, but the formal rate is only **65.61%** (124/189). The threshold is preserved and not weakened.
+
+The core geometric claims nevertheless pass strongly. Competence is exactly linear in the slow correction: `ΔM=<Δs,g_M>` with maximum formal absolute error `1.1e-15`; predicted slow competence correlates with final replay-minus-READONLY competence at Pearson `r=0.968`. Owner-gap is locally linear only while the maximizing owner and competitor remain fixed: no-switch branches are 71.9% of formal branches and have maximum prediction error `1.1e-15`, while 28.1% cross an argmax boundary and switch-branch mean local-prediction error rises to `0.184`.
+
+Among gate-active C75/C100 branches, local owner-gap projection is negative in **60.8%** and positive in **39.2%**. Pooled predicted owner-gap effect is `-0.0366`; final replay-minus-READONLY owner-gap is `-0.0359`; predicted local geometry remains associated with final owner-gap after the matched completed-work wash at Pearson `+0.509` and Spearman `+0.507`. All four blocks have negative mean final owner-gap and positive predicted-to-final correlation.
+
+The updated interpretation is therefore that the quiet gate is only a dynamical write condition, not a semantic competence-quality filter. The same generic slow correction is read differently by different evaluators: competence is a fixed linear functional, while owner-gap is a piecewise-linear max-minus-max functional whose sign and magnitude depend on local state/competitor geometry.
+
+§38 remains **OPEN / exploratory**. The next frontier is to explain what shapes the distribution of slow-correction alignment itself under environment-driven histories, without introducing target identity or an explicit interest/turnover controller.
