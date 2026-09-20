@@ -1195,3 +1195,21 @@ On 64 disjoint holdout lifetimes, using only Track B's K=4 starting amplitude, t
 The CAP-001 measurement ambiguity is cleanly repaired. After exactly four evaluator-only clone washes, checkpoint-mean fast anisotropy never exceeds `0.00651`; maximum first-four behavior/slow mismatch is `6.82e-5`, maximum latest-four mismatch is `1.07e-4`, and K32 latest-four washed behavior remains `0.19369` margin with `69.63%` pairwise OPEN. Main candidate state is byte-identical before/after clone measurement, state remains 20,000 bytes, retrieval remains zero, and cached execution remains canonical-equivalent.
 
 The controlled capacity question is therefore much narrower now: EI-008 has a finite replacement-limited moving slow-capacity window, and the affine replacement law predicts that window on independent worlds. This does **not** establish semantic retention priority or emergent interest. Future §38 evidence must beat generic exposure/recency/spacing plus the CAP-002 capacity law as null explanations for repeated return or persistence. §38 remains **OPEN / exploratory**.
+
+EI-CHOICE-001 then performs a same-state eight-way counterfactual audit of the unchanged EI-008 neutral choice. The candidate chooses one disposition before any evaluator gradient or clone exists; the evaluator then replays each of the eight possible dispositions from byte-identical state and measures the exact slow correction `c=P_Q(d-s)`. The experiment is frozen at preregistration commit `d3b8a78`, implementation freeze `83b3ce4`, and uses 128 fresh 216M–219M lifetimes.
+
+Artifacts:
+
+- preregistration: `docs/experiments/EI-CHOICE-001-counterfactual-consolidation-value.md`;
+- preregistration freeze commit: `d3b8a78`;
+- implementation freeze commit: `83b3ce4`;
+- result: `docs/experiments/EI-CHOICE-001-result-v1.md`;
+- mechanistic boundary: `docs/experiments/EI-CHOICE-001-mechanistic-boundary.md`;
+- updated §38 audit: `docs/experiments/EMERGENT-INTEREST-EVIDENCE-AUDIT-v18.md`;
+- raw run: `runs/ei-choice001-confirmatory-v1/`.
+
+EI-CHOICE-001 is a formal **15/26 NO-GO**. Viability is intact: action rate is 100% and selected-handle OPEN precision is 84.38%. But the prospective-value claim fails strongly. Candidate-selected self consolidation value is **-0.05249** below the seven-alternative mean, with paired-bootstrap 95% CI **[-0.08548,-0.01785]**; all four block means are negative, selected self-value rank averages **4.99/8**, top-half rate is 41.41%, top-1 rate is 7.03%, and the positive-alignment permutation p-value is 0.99890. Global mean slow-value advantage is also negative in every block at **-0.00213**, CI **[-0.00763,+0.00317]**, with no positive permutation evidence.
+
+The competing current-strength explanation is strengthened instead. Before any counterfactual replay, the selected disposition has **+0.09129** higher current slow competence than alternatives, CI **[+0.04738,+0.13281]**. Selected options activate the quiet gate somewhat more often (84.38% versus 79.10% across all options), but this does not produce superior self/global slow value. The exact counterfactual slow-write reconstruction error is only **1.11e-16**, so the NO-GO is not a measurement failure.
+
+The current controlled interpretation is therefore: `current retained score geometry -> endogenous selection -> reexperience -> generic consolidation -> turnover` is supported, while `endogenous selection -> prospective immediate consolidation utility` is not. Existing self-reactivation/return behavior should not be described as a one-step value-driven interest policy. §38 remains **OPEN / exploratory**; any future long-horizon value claim must be preregistered and beat current-score capture, recency, affine shared-capacity replacement, and this immediate counterfactual NO-GO.
