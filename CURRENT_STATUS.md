@@ -150,7 +150,7 @@ than a new cognitive module.
 - Wilson intervals and deterministic paired bootstrap;
 - ignored raw runs plus committed concise verdicts.
 
-Current deterministic suite: **222 tests passing**.
+Current deterministic suite: **228 tests passing**.
 
 ## PG-003 — shared-state interference No-Go
 
@@ -1119,3 +1119,21 @@ Across all 4,480 motif orientations, baseline/drive cosine alignment predicts an
 The updated interpretation is that apparent temporal/causal-motif effects do not require an explicit phase, completion, unfinishedness, interest, or boredom variable. For a fixed object schedule, the sequence implements `f_end=A f_start+b`; sign complement implements `A f_start-b`; anisotropy amplification or cancellation is determined by interference between transformed prior residual and additive motif drive. Exploratory zero-event controls further indicate that terminal zero events primarily act as terminal contraction rather than semantic closure.
 
 §38 remains **OPEN / exploratory**. The next frontier is to connect this exact fast affine geometry to the already-confirmed slow replacement-balance geometry over longer environment-driven lifetimes: which recurrence and causal-sequence statistics shape the joint distribution of fast drive `b`, transformed residual `Af`, eligibility subspace `Q`, old slow content `P_Qs`, and target content `P_Qd`?
+
+EI-GEOM-004 then targets that bridge directly. Its first frozen v1 contract (`9ff2d77`) is **withdrawn before confirmatory execution**: implementation testing exposed a missing no-clear boundary case, where pre-existing eligibility `Q0` survives the perturbation, and the test also opened one reserved v1 formal seed before implementation freeze. The v1 156M–159M range is therefore permanently spent; the withdrawal and contamination are documented in `docs/experiments/EI-GEOM-004-feasibility-audit-v1.md`.
+
+The corrected **EI-GEOM-004 v2 Resettable Eligibility-Span Bridge** is frozen at `8febb4c`, implemented at `efa6d1f`, and uses fresh 166M–169M formal roots. It passes **35/35** checks over 64 lifetimes, 4,480 motif/complement pairs, and 8,960 eligibility branches. Actual final `Q` is reconstructed exactly as a resettable operator-span accumulator: when a threshold clear occurs, eligibility restarts from empty after the final clear; when no clear occurs, inherited `Q0` is continued through all perturbation writes. Rank match is 100%, maximum projector error is exactly `0.0`, and maximum slow-correction reconstruction error is `0.0`.
+
+Formal v2 branches reset at least once in 97.99% of cases and continue inherited eligibility in 2.01%. Among both-reset complement pairs, 43.13% recover the full selected-object span and 56.87% remain truncated; fully recovered pairs have identical final projectors in 100% of cases, while truncated pairs have different projectors in 100%. Complement slow-write difference is exactly decomposed as `c+−c− = D+E`, where `D` is the fast-target term and `E` the eligibility-projector term, with maximum error `4.44e-15`. Identical-projector pairs have `E≈0`; for different-projector pairs, mean `||E||=1.310` exceeds mean `||D||=0.849`, and projector distance predicts `||E||` at Pearson `r=+0.932` (all four blocks `+0.897` to `+0.967`).
+
+Artifacts:
+
+- v1 preregistration: `docs/experiments/EI-GEOM-004-threshold-suffix-bridge.md`;
+- v1 feasibility/contamination audit: `docs/experiments/EI-GEOM-004-feasibility-audit-v1.md`;
+- v2 preregistration: `docs/experiments/EI-GEOM-004-v2-resettable-span-bridge.md`;
+- v2 result: `docs/experiments/EI-GEOM-004-v2-result-v1.md`;
+- v2 mechanistic boundary: `docs/experiments/EI-GEOM-004-v2-mechanistic-boundary.md`;
+- updated §38 audit: `docs/experiments/EMERGENT-INTEREST-EVIDENCE-AUDIT-v14.md`;
+- raw v2 run: `runs/ei-geom004-v2-confirmatory-v1/`.
+
+The controlled bridge is now formally supported as `A f+b -> threshold history -> resettable Q -> P_Q(d-s)`. §38 remains **OPEN / exploratory**; the active frontier moves to long mixed lifetimes, asking whether this exact local mechanism composes into stable individualized allocation dynamics under diverse motifs, object sets, recurrence intervals, and completed-work interference without collapsing into threshold artifacts or capacity failure.
