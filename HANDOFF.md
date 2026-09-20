@@ -3,7 +3,7 @@
 Updated: 2026-09-20
 Working directory: `/home/data/Projects/Folunar`
 Branch: `main`
-Current HEAD: `fa56285 Record EI-CHOICE-001 prospective value no-go`
+Current HEAD: `e623348 Record EI-CHOICE-002 slow score capture pass`
 
 This is the short execution handoff for the next conversation.
 `CURRENT_STATUS.md` remains the long evidence history.
@@ -12,9 +12,7 @@ This is the short execution handoff for the next conversation.
 
 ## 0. Immediate continuation point
 
-The active frontier is now **post EI-CHOICE-001**.
-
-Do **not** resume from the old EI-CAP-002 implementation boundary; that work is complete.
+The active frontier is now **post EI-CHOICE-002**.
 
 Latest chain:
 
@@ -24,14 +22,17 @@ Latest chain:
 - `d3b8a78` — freeze EI-CHOICE-001 preregistration
 - `83b3ce4` — freeze EI-CHOICE-001 implementation
 - `fa56285` — record EI-CHOICE-001 **15/26 NO-GO**
+- `05c77b5` — freeze EI-CHOICE-002 preregistration
+- `975f399` — freeze EI-CHOICE-002 implementation
+- `e623348` — record EI-CHOICE-002 **37/37 PASS**
 
-Repository was clean at handoff creation except this HANDOFF update.
+Full deterministic regression after EI-CHOICE-002:
 
-Full deterministic regression after EI-CHOICE-001:
-
-**252 / 252 tests passing.**
+**257 / 257 tests passing.**
 
 FOUNDATION §38 remains **OPEN / exploratory**.
+
+The next recommended work is a **spent-root feasibility study for a long-horizon same-state counterfactual value test**. Do not open fresh formal seeds until that future utility definition is frozen in a preregistration and its implementation is separately frozen.
 
 ---
 
@@ -101,118 +102,89 @@ Do not modify `src/folunar/ei008.py` while auditing the current §38 mechanism.
 
 ---
 
-## 4. Mechanism chain supported before the newest result
-
-Current supported controlled chain:
+## 4. Current supported controlled mechanism chain
 
 `causal history`
-→ fast affine dynamics `A f+b`
+→ exact finite affine fast dynamics
 → threshold history
 → resettable eligibility `Q`
 → exact local slow write `P_Q(d-s)`
 → long-lifetime shared-capacity competition
 → affine replacement-limited moving slow-capacity window
-→ current retained score geometry
+→ retained slow score geometry
 → endogenous neutral selection
 → reexperience
-→ consolidation-driven turnover.
+→ generic consolidation-driven turnover.
 
-Important prior results:
+What is **not** supported:
+
+`selection -> prospective immediate consolidation utility`.
+
+Important recent results:
 
 ### EI-GEOM-004 v2 — PASS 35/35
 
 Exact bridge:
 
-`A f+b -> threshold history -> resettable Q -> P_Q(d-s)`
-
-Eligibility projector and local slow-write reconstruction are exact.
+`A f+b -> threshold history -> resettable Q -> P_Q(d-s)`.
 
 ### EI-LIFE-003 — NO-GO 55/57
 
-Local writes compose exactly over the mixed lifetime, but shared capacity nearly cancels:
+Local writes compose exactly, but shared lifetime capacity nearly cancels:
 
-- mean self gain: +0.22186
-- mean incoming collateral: -0.20834
-- net gain: +0.01352
+- self gain: +0.22186
+- incoming collateral: -0.20834
+- net: +0.01352
 - net-gain CI crosses zero
 - self/incoming correlation about -0.78
 
-Interpretation:
-local mechanism is not the active failure point; shared lifetime capacity/interference is.
-
 ### EI-CAP-001 — NO-GO 53/54
 
-Independent replacement calibration was strong, but behavioral checkpoint retained too much fast anisotropy.
+Replacement calibration was strong, but behavioral checkpoint was not slow-clean.
 Historical failure is preserved.
-
-### EI-CAP-002 — PASS 62/62
-
-Prereg:
-`docs/experiments/EI-CAP-002-affine-slow-capacity.md`
-
-Result:
-`docs/experiments/EI-CAP-002-result-v1.md`
-
-Mechanistic boundary:
-`docs/experiments/EI-CAP-002-mechanistic-boundary.md`
-
-§38 audit:
-`docs/experiments/EMERGENT-INTEREST-EVIDENCE-AUDIT-v17.md`
-
-Raw:
-`runs/ei-cap002-confirmatory-v1/`
-
-Formal result:
-
-- Track A gate fraction: 0.806956
-- mean eligibility rank: 8.671
-- mean prior-gradient coverage: 0.219537
-- target slope: -0.000915
-- erase slope: -0.225048
-- delta slope: -0.225963
-- delta intercept: +0.003460
-- `R=0.817658`
-- `C=0.0027923`
-- fixed point: 0.015314
-- half-life: 3.443 later dispositions
-
-Independent Track B:
-
-- RMSE 0.015995
-- R² 0.926088
-- first-four slow: 0.214109 at K4 → about zero by K20–K32
-- latest-four slow K32: 0.193666
-- K16-K4 delta: -0.189474
-- 95% CI [-0.222799,-0.155757]
-
-Washed behavioral validation:
-
-- max mean fast anisotropy: 0.006507
-- max first4 margin/slow mismatch: 6.82e-5
-- max latest4 mismatch: 1.07e-4
-- K32 latest4 washed margin: 0.193689
-- pairwise OPEN: 69.63%
-
-Interpretation:
-EI-008 has a finite replacement-limited moving slow-capacity window.
-This is a null explanation that future §38 claims must beat.
 
 ---
 
-## 5. EI-CHOICE-001 — newest formal result
+## 5. EI-CAP-002 — PASS 62/62
+
+Files:
+
+- `docs/experiments/EI-CAP-002-affine-slow-capacity.md`
+- `docs/experiments/EI-CAP-002-result-v1.md`
+- `docs/experiments/EI-CAP-002-mechanistic-boundary.md`
+- `docs/experiments/EMERGENT-INTEREST-EVIDENCE-AUDIT-v17.md`
+- raw: `runs/ei-cap002-confirmatory-v1/`
+
+Commits:
+
+- prereg: `944ef95`
+- implementation: `6ad32d5`
+- result: `6fa086d`
+
+Formal law:
+
+`M_(n+1)=0.817658*M_n+0.0027923`
+
+- fixed point: 0.015314
+- half-life: 3.443 later dispositions
+- Track-B RMSE: 0.015995
+- Track-B R²: 0.926088
+- first-four slow competence decays from 0.214109 at K4 to about zero by K20–K32
+- latest-four K32 remains 0.193666
+
+Washed behavior matches slow projection after fast residue is explicitly reduced.
+
+Interpretation:
+
+**finite replacement-limited moving slow capacity is a formal null that later §38 claims must beat.**
+
+---
+
+## 6. EI-CHOICE-001 — NO-GO 15/26
 
 Experiment:
 
-**EI-CHOICE-001 — Counterfactual Consolidation-Value Alignment**
-
-Prereg freeze:
-`d3b8a78`
-
-Implementation freeze:
-`83b3ce4`
-
-Result commit:
-`fa56285`
+**Counterfactual Consolidation-Value Alignment**
 
 Files:
 
@@ -222,194 +194,225 @@ Files:
 - `docs/experiments/EMERGENT-INTEREST-EVIDENCE-AUDIT-v18.md`
 - raw: `runs/ei-choice001-confirmatory-v1/`
 
+Commits:
+
+- prereg: `d3b8a78`
+- implementation: `83b3ce4`
+- result: `fa56285`
+
 Formal roots:
 
-- 216_001_739 + 1000*i
-- 217_001_743 + 1000*i
-- 218_001_751 + 1000*i
-- 219_001_759 + 1000*i
+216M–219M, 128 lifetimes.
 
-128 lifetimes total.
+Result:
 
-Verdict:
+- action rate: 100%
+- selected OPEN precision: 84.375%
+- selected self consolidation-value advantage:
+  **-0.052493**
+- 95% CI:
+  **[-0.085479,-0.017852]**
+- all four blocks negative
+- selected self-value rank: 4.992 / 8
+- top-1: 7.03%
+- positive-alignment permutation p: 0.99890
+- global value advantage: -0.002131, CI crosses zero
 
-**15 / 26 NO-GO**
+Competing current-strength diagnostic:
 
-Viability is intact:
-
-- action rate 100%
-- selected-handle OPEN precision 84.375%
-
-But prospective immediate consolidation-value alignment fails.
-
-Self consolidation value:
-
-`V_self(j)=<c_j,g_j>`
-
-Selected-minus-seven-alternative:
-
-**A_self = -0.052493**
-
-95% CI:
-
-**[-0.085479,-0.017852]**
-
-All four blocks are negative.
-
-Selected self-value:
-
-- mean rank 4.992 / 8
-- top-half 41.41%
-- top-1 7.03%
-- positive-alignment permutation p = 0.99890
-
-Global slow-value advantage:
-
-**A_global = -0.002131**
-
-95% CI:
-
-**[-0.007627,+0.003174]**
-
-All four block means are negative; no positive permutation evidence.
-
-In contrast, current slow competence capture is strongly positive:
-
-**A_current = +0.091290**
-
-95% CI:
-
-**[+0.047378,+0.132811]**
-
-Selected quiet-gate activation:
-
-- selected option: 84.375%
-- all options: 79.102%
-
-Exact slow-write reconstruction error:
-
-**1.11e-16**
+- selected current slow competence advantage:
+  **+0.091290**
+- CI:
+  **[+0.047378,+0.132811]**
 
 Interpretation:
 
-The candidate tends to select a disposition that is already currently strong, but that selected disposition is not the option whose immediate replay would produce better self/global slow-state value.
+The candidate selects what is already strong, not what has better immediate slow consolidation value.
 
-Supported boundary:
-
-`current retained score geometry -> selection -> reexperience -> generic consolidation -> turnover`
-
-Unsupported arrow:
-
-`selection -> prospective immediate consolidation utility`
-
-Therefore current self-reactivation must not be described as a one-step value-driven interest policy.
+Do not describe current return as a one-step prospective review / interest policy.
 
 ---
 
-## 6. Important spent exploratory work after CAP-002
+## 7. EI-CHOICE-002 — PASS 37/37
+
+Experiment:
+
+**Slow-Score Capture Decomposition**
+
+Files:
+
+- `docs/experiments/EI-CHOICE-002-slow-score-capture.md`
+- `docs/experiments/EI-CHOICE-002-result-v1.md`
+- `docs/experiments/EI-CHOICE-002-mechanistic-boundary.md`
+- `docs/experiments/EMERGENT-INTEREST-EVIDENCE-AUDIT-v19.md`
+- raw: `runs/ei-choice002-confirmatory-v1/`
+
+Commits:
+
+- prereg: `05c77b5`
+- implementation: `975f399`
+- result: `e623348`
+
+Formal roots:
+
+220M–223M, 128 lifetimes.
+
+Result:
+
+- action rate: 100%
+- OPEN precision: 85.94%
+- FULL/SLOW owner agreement: **87.50%**
+- FULL/SLOW handle agreement: **85.94%**
+- FULL/FAST owner agreement: **0%**
+- FULL/FAST handle agreement: **0%**
+- selected centered slow contribution: **+0.59626**
+- 95% CI: **[+0.57669,+0.61585]**
+- selected centered fast contribution: **+0.02472**
+- selected slow contribution positive: 100%
+- mean absolute slow prominence share: **95.18%**
+- selected handle slow rank: **1.28 / 64**
+- selected handle slow top-1: **85.94%**
+- selected handle fast rank: **22.37 / 64**
+- FULL vs SLOW prominence correlation: **+0.95387**
+- FULL vs FAST prominence correlation: **+0.23428**
+- exact score decomposition error: ~1.78e-15
+- exact prominence decomposition error: ~5.55e-16
+
+All four blocks reproduce the slow-dominant pattern.
+
+Interpretation:
+
+**post-K8 neutral endogenous selection is predominantly a readout of retained slow score geometry.**
+
+Residual fast state is not a strong generic explanation for the audited neutral return.
+
+Combined with CHOICE-001:
+
+`retained slow geometry -> current selection`
+
+is supported,
+
+while:
+
+`current selection -> better immediate replay utility`
+
+is not.
+
+---
+
+## 8. Important spent exploratory work
 
 These are diagnostics only and cannot count as formal evidence.
 
 ### Mixed-schedule affine null probe on spent LIFE-003 data
 
-A direct use of CAP-002 `R,C` in recurrent ecology failed badly.
+Directly applying CAP-002 `R,C` to recurrent mixed ecology fails badly.
 
-A simple self-return schedule mass using fixed CAP-002 law produced held-out R² below zero.
-
-A newly fit generic three-parameter recurrence schedule law:
-
-- survival
-- floor
-- uniform self-return impulse
-
-reached only about:
+A generic three-parameter recurrence schedule law reaches only about:
 
 **held-out R² ~0.18**
 
-Adding static fixed-gradient overlap features only improved held-out R² to roughly:
+Adding static gradient-overlap features reaches only about:
 
 **~0.20**
 
 Conclusion:
-recurrent ecology depends strongly on current `f/Q/s` interaction; it is not captured by count/spacing + static overlap alone.
 
-### Spent LIFE-001 eight-way counterfactual feasibility scan
+recurrent ecology depends on current `f/Q/s` interaction, not count/spacing plus static overlap alone.
 
-Before EI-CHOICE-001 formalization, already-spent 89M–92M roots showed:
+### Pre-CHOICE-001 spent counterfactual scan
 
-- selected current slow competence about 0.237 vs eight-way mean 0.149
-- selected-minus-alternative self-gain about -0.0417
-- mean self-value rank about 4.87/8
-- top-1 about 5.5%
+Spent LIFE-001 89M–92M roots suggested:
 
-This motivated the fresh formal EI-CHOICE-001 audit.
-The formal result independently replicated the negative prospective alignment.
+- selected current slow competence ~0.237 vs mean ~0.149
+- selected-minus-alternative self gain ~-0.0417
+- self-value rank ~4.87/8
+- top-1 ~5.5%
 
----
+Fresh CHOICE-001 independently replicated the negative prospective alignment.
 
-## 7. Current active scientific question
+### Pre-CHOICE-002 spent score decomposition
 
-The immediate prospective-value route is now a formal NO-GO.
+After CHOICE-001 closure, spent 216M–219M roots suggested:
 
-The most useful next question is not to rename residual behavior as interest.
+- FULL/SLOW owner agreement 87.5%
+- FULL/SLOW handle agreement 85.9%
+- FULL/FAST agreement ~0.8%
+- slow prominence share ~95%
+- slow rank ~1.21/64
+- fast rank ~22.66/64
+- FULL/SLOW prominence correlation ~0.953
 
-Two clean next directions remain:
-
-### A. Current-score capture decomposition
-
-Audit exactly what drives the neutral endogenous selection at the post-K8 state:
-
-- full `f+s` choice
-- slow-only `s` choice
-- fast-only `f` choice
-- per-object score contribution decomposition
-- owner/handle agreement
-- prominence contribution
-- relationship between selected current slow competence and full score
-
-This can test whether current selection is largely explained by slow retained strength, fast residue, or their interaction.
-
-A result here would sharpen the non-semantic null before any longer-horizon value test.
-
-### B. Longer-horizon prospective value
-
-Only after current-score capture is understood, consider a newly preregistered same-state counterfactual horizon:
-
-- freeze one initial choice point;
-- branch all 8 possible first replays from identical bytes;
-- then allow matched future opportunities / washes under a fixed horizon;
-- compare candidate-selected first replay against alternatives using a predeclared future utility such as mean slow competence / retained competence under a fixed future task distribution.
-
-Any such study must beat:
-
-- current-score capture
-- recency
-- CAP-002 affine capacity replacement
-- immediate EI-CHOICE-001 value failure
-- matched/random reexperience controls
-
-Do not define the future utility after seeing formal results.
-
-Recommended next move:
-
-**do a spent-root exploratory current-score decomposition first.**
-If it yields a stable, simple explanation, freeze EI-CHOICE-002 around that explanation before opening fresh seeds.
+Fresh CHOICE-002 independently replicated that pattern.
 
 ---
 
-## 8. Immediate next commands / checks
+## 9. Current active scientific question
 
-Repository status first:
+Immediate prospective value has failed, and current slow-score capture now passes formally.
+
+The next high-information question is:
+
+> does the disposition selected by the slow-dominated neutral choice have a
+> reproducibly beneficial consequence only over a longer future trajectory,
+> compared with forcing one of the seven alternative first replays from the
+> exact same pre-state?
+
+Before formalization, use spent roots only.
+
+A clean exploratory branch can be:
+
+1. freeze one post-K8 candidate state;
+2. record the candidate's actual initial selected disposition;
+3. create 8 byte-identical clones;
+4. on clone j, force one complete replay of disposition j + ordinary quiet;
+5. apply the same first wash;
+6. for the next H opportunities, let each branch use the ordinary endogenous
+   choice → replay → quiet → matched wash loop;
+7. measure a **predeclared** future utility.
+
+Candidate primary utility for feasibility:
+
+**final mean slow competence across the 8 fixed disposition gradients after H=8 opportunities.**
+
+Secondary diagnostics may include:
+
+- final mean behavioral signed margin;
+- mean pairwise OPEN;
+- retained-disposition count;
+- future selection diversity / entropy.
+
+Do not choose the formal primary utility after seeing exploratory outcomes.
+
+The candidate-selected initial branch must be compared with the seven same-state
+forced alternatives.
+
+This future study must beat:
+
+- current slow-score capture;
+- recency/spacing;
+- CAP-002 affine capacity replacement;
+- CHOICE-001 immediate prospective-value failure;
+- matched/random reexperience controls.
+
+No target identity, semantic interest score, age slot, recurrence counter,
+review priority, or retrieval trick may be added.
+
+---
+
+## 10. Immediate next checks
+
+Repository:
 
 ```bash
 cd /home/data/Projects/Folunar
 git status --short --branch
-git log -8 --oneline
+git log -10 --oneline
 ```
 
-Regression baseline after EI-CHOICE-001:
+Regression baseline:
 
-**252 tests passing**
+**257 tests passing**
 
 Candidate integrity:
 
@@ -423,23 +426,23 @@ Do not open a new formal seed range until the next preregistration and implement
 
 ---
 
-## 9. Current interpretation boundary
+## 11. Current interpretation boundary
 
-The strongest defensible controlled story is now:
+The strongest defensible controlled story is:
 
 `experience`
 → exact fast dynamics
 → thresholded eligibility
 → exact slow write
 → finite shared capacity
-→ retained current score geometry
-→ endogenous selection
+→ retained slow geometry
+→ endogenous neutral selection
 → generic reexperience/consolidation
 → turnover.
 
-What is **not** supported:
+Current evidence does **not** support:
 
-- selection predicts immediate replay utility;
+- immediate prospective replay utility;
 - semantic interest;
 - curiosity;
 - boredom;
@@ -450,4 +453,4 @@ What is **not** supported:
 
 §38 remains **OPEN / exploratory**.
 
-The next evidence should become harder to explain with current-score geometry and finite-capacity dynamics, not easier to narrate.
+The next evidence should become harder to explain with retained slow geometry and finite-capacity dynamics, not easier to narrate.
