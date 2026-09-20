@@ -150,7 +150,7 @@ than a new cognitive module.
 - Wilson intervals and deterministic paired bootstrap;
 - ignored raw runs plus committed concise verdicts.
 
-Current deterministic suite: **197 tests passing**.
+Current deterministic suite: **203 tests passing**.
 
 ## PG-003 — shared-state interference No-Go
 
@@ -1037,3 +1037,23 @@ The one-step causal state decomposition localizes the turnover effect to slow co
 SLOW-ONLY also exceeds FAST-ONLY on all three preregistered causal contrasts, while FULL preserves the same qualitative separation. Thus the frozen shared law can simultaneously strengthen within-disposition structural discrimination and reduce short-horizon global dominance of the just-reexperienced disposition, without any explicit satiation, boredom, age, review, or interest variable.
 
 §38 remains **OPEN / exploratory**. The active frontier is now ecological lifetime structure: partial reexperience, long gaps before return, heterogeneous recurrence/spacing, mixed complete and incomplete episodes, repeated recovery/revision cycles, and whether the observed competence/attention separation remains useful rather than degenerating under richer statistics.
+
+EI-LIFE-002 then keeps EI-008 unchanged and preregisters two ecological stress tracks: sparse pair-coverage return after long completed-work gaps, and heterogeneous recurrence frequency under mild/heavy skew.
+
+Artifacts:
+
+- preregistration: `docs/experiments/EI-LIFE-002-sparse-return-recurrence.md`;
+- preregistration freeze commit: `da9926c`;
+- implementation freeze commit: `d8253e1`;
+- result: `docs/experiments/EI-LIFE-002-result-v1.md`;
+- mechanistic boundary: `docs/experiments/EI-LIFE-002-mechanistic-boundary.md`;
+- updated §38 audit: `docs/experiments/EMERGENT-INTEREST-EVIDENCE-AUDIT-v10.md`;
+- raw run: `runs/ei-life002-confirmatory-v1/`.
+
+EI-LIFE-002 is a **44/45 NO-GO**. The sole failed frozen criterion is `05_high_owner_gap`: C75/C100 high-coverage replay was preregistered to reduce owner-vs-best-other gap by at least `-0.035`, but the formal mean was `-0.02550`. Its paired-bootstrap 95% CI is `[-0.04246,-0.01034]`, so the direction is stable but the minimum preregistered magnitude is not met and must not be repaired post hoc.
+
+The rest of Track A is strong. Coverage produces strictly increasing competence margin and quiet-gate activation: C25/C50/C75/C100 margin deltas are `+0.0208/+0.0558/+0.0925/+0.1182`, while gate activation is `12.5%/38.8%/58.6%/78.4%`. High coverage has pooled margin gain `+0.10535`, CI `[+0.08134,+0.13091]`, and same-owner turnover `-26.04pp`, CI `[-32.16,-20.31]pp`. The competence/attention separation remains directionally present at gap 0, 4, and 16; gap-16 high-coverage margin is `+0.1050` and owner-gap delta is `-0.0229`.
+
+Track B also passes all frozen recurrence claims. Mild skew has mean rho(count, margin) `+0.198` and highest-minus-zero competence `+0.173`, CI `[+0.126,+0.219]`; heavy skew has rho `+0.330` and competence `+0.199`, CI `[+0.159,+0.239]`. Corresponding high-minus-zero best/mean centered-salience intervals stay inside the preregistered `[-0.10,+0.10]` non-domination band. Recurrence therefore accumulates substantial within-disposition competence without requiring a comparably large positive global-salience hierarchy.
+
+§38 remains **OPEN / exploratory**. The next useful question is not to loosen EI-LIFE-002's failed owner-gap threshold, but to explain what controls owner-gap effect magnitude and how pair coverage, slow-state geometric overlap, mixed incomplete/complete returns, and environment-driven recurrence schedules interact.
