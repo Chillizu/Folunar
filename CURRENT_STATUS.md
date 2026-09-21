@@ -1231,3 +1231,21 @@ EI-CHOICE-002 is a formal **37/37 PASS**. FULL neutral choice agrees with SLOW-O
 The selected handle ranks **1.28/64** under SLOW-ONLY scores and is the SLOW-ONLY top-1 object in **85.94%** of lifetimes, while its FAST-ONLY rank is **22.37/64**. FULL top prominence correlates **+0.95387** with SLOW-ONLY prominence but only **+0.23428** with FAST-ONLY prominence. Score and selected-prominence decomposition are exact to approximately `1e-15`, and all four blocks reproduce the slow-dominant pattern.
 
 The current controlled null is therefore substantially stronger: `retained slow geometry -> neutral selection -> reexperience -> generic consolidation -> turnover`. Residual fast state is not a strong generic explanation for the audited neutral return. Combined with EI-CHOICE-001, the current candidate both (a) selects what is already slow-strong and (b) does not select what has better immediate consolidation value. §38 remains **OPEN / exploratory**. The next high-information frontier is a preregistered long-horizon same-state counterfactual value test with the future utility metric frozen before fresh seeds.
+
+EI-CHOICE-003 then tests the strongest remaining prospective-value rescue on unchanged EI-008: whether the slow-dominated neutral choice identified by EI-CHOICE-002 leads to better H=8 future slow-state utility than seven same-state alternative first replays after averaging across four pre-frozen matched nuisance environments. The preregistration is frozen at `f6ffa88`, implementation at `8d36b2f`, and the fresh formal population uses 64 lifetimes from 224M–227M.
+
+Artifacts:
+
+- preregistration: `docs/experiments/EI-CHOICE-003-future-environment-ensemble-value.md`;
+- preregistration freeze commit: `f6ffa88`;
+- implementation freeze commit: `8d36b2f`;
+- result: `docs/experiments/EI-CHOICE-003-result-v1.md`;
+- mechanistic boundary: `docs/experiments/EI-CHOICE-003-mechanistic-boundary.md`;
+- updated §38 audit: `docs/experiments/EMERGENT-INTEREST-EVIDENCE-AUDIT-v20.md`;
+- raw run: `runs/ei-choice003-confirmatory-v1/`.
+
+EI-CHOICE-003 is a formal **24/30 NO-GO**. The selected option's environment-averaged H=8 future slow-utility advantage has a small positive point estimate of **+0.002188**, narrowly above the frozen +0.002 threshold, and three of four block means are positive. However the paired-bootstrap 95% CI is **[-0.002560,+0.007674]**, mean expected-utility rank is **4.55/8**, top-half rate **46.88%**, top-1 rate **7.81%**, and the within-lifetime random-choice permutation p-value is **0.25067**. Thus the pooled mean is not supported as a reliable within-lifetime prospective alignment effect.
+
+All four pooled future-environment means are weakly positive (+0.00383, +0.00153, +0.00097, +0.00241), but only **48.44%** of future environments per lifetime give positive selected advantage on average, below the frozen 55% requirement, and **48.44%** of lifetimes flip sign across the four nuisance environments. The result therefore preserves a weak positive aggregate tendency while rejecting the stronger claim that the candidate reliably selects the first replay with better H=8 future slow-state utility.
+
+Combined with EI-CHOICE-001 and EI-CHOICE-002, the strongest current controlled account remains `retained slow geometry -> neutral selection -> reexperience -> generic consolidation / capacity dynamics`. Neither immediate nor H=8 prospective replay utility is formally supported. §38 remains **OPEN / exploratory**. The next frontier should analyze the attractor/capture structure of slow-dominated return itself rather than extending the horizon until a favorable mean appears.
