@@ -1249,3 +1249,22 @@ EI-CHOICE-003 is a formal **24/30 NO-GO**. The selected option's environment-ave
 All four pooled future-environment means are weakly positive (+0.00383, +0.00153, +0.00097, +0.00241), but only **48.44%** of future environments per lifetime give positive selected advantage on average, below the frozen 55% requirement, and **48.44%** of lifetimes flip sign across the four nuisance environments. The result therefore preserves a weak positive aggregate tendency while rejecting the stronger claim that the candidate reliably selects the first replay with better H=8 future slow-state utility.
 
 Combined with EI-CHOICE-001 and EI-CHOICE-002, the strongest current controlled account remains `retained slow geometry -> neutral selection -> reexperience -> generic consolidation / capacity dynamics`. Neither immediate nor H=8 prospective replay utility is formally supported. §38 remains **OPEN / exploratory**. The next frontier should analyze the attractor/capture structure of slow-dominated return itself rather than extending the horizon until a favorable mean appears.
+
+EI-BASIN-001 then turns the post-CHOICE frontier into a calibration/holdout predictive dynamics test. The preregistration is frozen at `957d05c`, implementation at `6c57170`, and Track-A calibration parameters are explicitly frozen before holdout at commit `829ce28`. Track A uses 64 fresh 228M–231M lifetimes; Track B uses 64 disjoint 232M–235M lifetimes.
+
+Artifacts:
+
+- preregistration: `docs/experiments/EI-BASIN-001-slow-owner-gap-capture.md`;
+- preregistration freeze commit: `957d05c`;
+- implementation freeze commit: `6c57170`;
+- pre-holdout calibration freeze: `docs/experiments/EI-BASIN-001-calibration-freeze.md`, commit `829ce28`;
+- result: `docs/experiments/EI-BASIN-001-result-v1.md`;
+- mechanistic boundary: `docs/experiments/EI-BASIN-001-mechanistic-boundary.md`;
+- updated §38 audit: `docs/experiments/EMERGENT-INTEREST-EVIDENCE-AUDIT-v21.md`;
+- raw run: `runs/ei-basin001-confirmatory-v1/`.
+
+EI-BASIN-001 is a formal **39/39 PASS**. Track A freezes the clipped capture law `C_hat(G)=clip(3.8393542 + 30.1601509*G,0,8)` and next-same threshold `tau=0.00806595` before Track B is opened. On independent holdout, the exact post-replay slow owner gap has `corr(G,C)=+0.7320`; the frozen predictor has correlation `+0.8332`, R² `0.6531`, and RMSE `2.219` capture steps. All four holdout block correlations are strong and positive: `+0.811,+0.864,+0.767,+0.747`.
+
+Holdout slow-gap quartiles show a sharp basin ordering in mean H=8 capture duration: **0.125 → 2.50 → 6.81 → 8.00**. The frozen Track-A threshold predicts first future same-owner behavior on Track B with AUC **0.9859**, balanced accuracy **96.43%**, sensitivity **92.86%**, specificity **100%**, and ordinary accuracy **95.31%**. FULL/SLOW next-owner agreement is **92.19%** in both calibration and holdout, while post-wash fast anisotropy remains nontrivial, so the result is interpreted as a strong predictive slow-state coordinate inside the full dynamics rather than a one-dimensional deterministic reduction.
+
+The strongest current controlled account is therefore now: `retained slow geometry -> endogenous selection -> replay -> post-replay slow owner gap -> capture / turnover dynamics`. Immediate and H=8 prospective utility remain formal NO-GOs; the new PASS explains repeated return more exactly without making it more intentional. §38 remains **OPEN / exploratory**. The next high-information frontier is a same-state basin-crossing intervention that causally moves the slow owner gap across a preregistered boundary while keeping future conditions matched.
