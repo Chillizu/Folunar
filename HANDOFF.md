@@ -260,25 +260,49 @@ Formal BASIN-002 roots 236M–239M are now spent formal evidence and must not be
 
 ## 8. Current active scientific question
 
-The BASIN predictive-versus-causal gap is now closed.
+The BASIN predictive-versus-causal gap is closed, and the first
+post-BASIN-002 mechanism probe is now complete on spent roots.
 
-The next high-information question is **what part of the capture loop carries the causal effect**.
+### A. First-return mediation — spent-root feasibility complete
 
-Two especially useful spent-root feasibility studies:
+File:
 
-### A. First-return mediation
+- `docs/experiments/EI-BASIN-002-first-return-mediation-spent-v1.md`
 
-Force/match the first future owner decision across UP and DOWN branches, then let ordinary FULL dynamics resume.
+Population:
 
-Question:
+- 128 spent EI-CHOICE-002 worlds;
+- 115 geometry-eligible;
+- 460 eligible world×environment branches;
+- exact spent nuisance offsets 970k / 980k / 990k / 1,000k;
+- H=8.
 
-> does the slow-gap intervention still alter later capture once the first return itself is held fixed?
+Key result:
 
-If the effect largely vanishes, the basin is primarily mediated by the first self-replay feedback step.
+- uncontrolled UP-minus-DOWN `capture_from_t0`: **+3.3478 / 8**;
+- uncontrolled tail selected occupancy from t=1: **+2.1457 / 7**;
+- after forcing UP and DOWN to the same BASE first owner, tail selected
+  occupancy remains **+1.5935 / 7**;
+- BASE-first residual 95% paired bootstrap:
+  **[+1.2217,+1.9804]**;
+- absolute tail effect removed by first-return matching: **+0.5522**,
+  95% CI **[+0.3565,+0.7674]**;
+- point-estimate fraction removed: **25.73%**;
+- point-estimate fraction remaining: **74.27%**;
+- residual BASE-first effect is positive in all 4 blocks and all 4
+  spent environments;
+- selected-first residual tail effect: **+1.7913**;
+- competitor-first residual tail effect: **+1.4717**.
 
-If a large effect remains, slow geometry has deeper persistence beyond first-return mediation.
+Interpretation:
 
-### B. Equal-gap / different-direction sufficiency
+The first future return/replay is a genuine amplifier, but it is **not
+the dominant carrier** of the slow-geometry causal basin. Substantial
+causal separation persists after first-return identity is held fixed.
+
+This is exploratory evidence only, not a new formal PASS.
+
+### B. Equal-gap / different-direction sufficiency — next probe
 
 Construct multiple slow-state perturbations that reach the same current scalar owner gap `G` but differ in orthogonal slow geometry.
 
@@ -286,11 +310,18 @@ Question:
 
 > is future capture approximately invariant at matched `G`, or does higher-dimensional slow geometry matter materially?
 
-This directly tests whether BASIN-001's scalar `G` is a sufficient coordinate versus merely a powerful projection.
+This now becomes the highest-information spent-root probe because
+first-return mediation shows that the residual basin persists beyond the
+first replay event. It directly tests whether BASIN-001's scalar `G`
+is a sufficient local coordinate versus merely a powerful projection of
+higher-dimensional slow state.
 
 Start with spent roots only.
 
-Do not reserve fresh seeds until one of these probes yields a clean falsifiable contract.
+Do not reserve fresh seeds yet. First obtain a clean feasibility result
+for equal-gap / different-direction sufficiency, then decide whether the
+next confirmatory contract should target mediation, scalar sufficiency,
+or both.
 
 ---
 

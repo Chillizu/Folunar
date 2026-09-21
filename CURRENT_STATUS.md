@@ -1296,3 +1296,39 @@ The strongest controlled mechanism chain is now:
 `retained slow geometry -> endogenous selection -> genuine replay -> post-replay slow geometry -> causal capture basin -> persistence / turnover`.
 
 EI-CHOICE-001 and EI-CHOICE-003 remain formal prospective-value NO-GOs. §38 remains **OPEN / exploratory**. The next frontier is to distinguish first-return mediation from deeper basin persistence and to test whether equal scalar gap reached through different slow-state directions yields equivalent future capture.
+
+### Spent-root first-return mediation feasibility
+
+The first of those two mechanism probes is now complete on permanently spent
+EI-CHOICE-002 roots only. See
+`docs/experiments/EI-BASIN-002-first-return-mediation-spent-v1.md`.
+
+The corrected final exploratory run uses 128 spent worlds, 115 geometry-eligible
+worlds, four exact spent nuisance offsets (970k / 980k / 990k / 1,000k), and
+460 eligible world×environment branches. The uncontrolled UP-minus-DOWN
+`capture_from_t0` effect is **+3.3478 / 8**, internally reproducing the
+pre-freeze BASIN-002 spent-root causal scale.
+
+When the first future owner is forced to be identical across UP and DOWN by
+matching both branches to the BASE first owner, the later `t=1..` selected
+occupancy difference remains **+1.5935 / 7**, paired-bootstrap 95% CI
+**[+1.2217,+1.9804]**. The corresponding uncontrolled tail effect is
+**+2.1457 / 7**. First-return matching removes **+0.5522** tail occupancy,
+95% CI **[+0.3565,+0.7674]**, or **25.73%** at the point estimate, leaving
+**74.27%** of the tail effect.
+
+The residual BASE-first effect is positive in all four spent blocks and all
+four spent environments. Diagnostic controls also retain substantial effects
+when both branches are forced to replay the selected owner first (**+1.7913**)
+or the strongest competitor first (**+1.4717**).
+
+This exploratory result therefore rejects the simplest one-step account in
+which the slow-gap intervention matters only by changing the first future
+return and all later capture is downstream of that event. The first return is
+a real amplifier, but substantial causal separation persists beyond it.
+
+No formal status changes: this is not a new PASS, prospective-value NO-GOs
+remain binding, and §38 remains **OPEN / exploratory**. The highest-information
+next spent-root probe is now equal-gap / different-direction sufficiency:
+whether multiple slow-state perturbations matched on scalar `G` produce
+equivalent capture or reveal materially higher-dimensional slow geometry.
