@@ -3,7 +3,7 @@
 Updated: 2026-09-21
 Working directory: `/home/data/Projects/Folunar`
 Branch: `main`
-Current result HEAD before this handoff update: `e131877 Record EI-BASIN-001 predictive capture pass`
+Current result HEAD before this handoff update: `09940e1 Record EI-BASIN-002 causal capture pass`
 
 This is the short execution handoff for the next conversation.
 `CURRENT_STATUS.md` remains the long evidence history.
@@ -12,7 +12,7 @@ This is the short execution handoff for the next conversation.
 
 ## 0. Immediate continuation point
 
-The active frontier is now **post EI-BASIN-001**.
+The active frontier is now **post EI-BASIN-002**.
 
 Latest chain:
 
@@ -30,62 +30,23 @@ Latest chain:
 - `5133f63` — record EI-CHOICE-003 **24/30 NO-GO**
 - `957d05c` — freeze EI-BASIN-001 preregistration
 - `6c57170` — freeze EI-BASIN-001 implementation
-- `829ce28` — freeze EI-BASIN-001 Track-A predictor **before holdout**
+- `829ce28` — freeze EI-BASIN-001 Track-A predictor before holdout
 - `e131877` — record EI-BASIN-001 **39/39 PASS**
+- `50689ab` — freeze EI-BASIN-002 preregistration
+- `488221d` — freeze EI-BASIN-002 implementation
+- `09940e1` — record EI-BASIN-002 **42/42 PASS**
 
-Full deterministic regression after EI-BASIN-001:
+Full deterministic regression before the EI-BASIN-002 formal run:
 
-**268 / 268 tests passing.**
+**274 / 274 tests passing.**
 
 FOUNDATION §38 remains **OPEN / exploratory**.
 
-The next recommended work is a **spent-root same-state basin-crossing causal intervention feasibility study**.
-
-Do not open fresh formal seeds until a new falsifiable intervention contract is preregistered and its implementation is separately frozen.
+Do not open another fresh formal seed namespace until a new falsifiable contract is preregistered and its implementation is separately frozen.
 
 ---
 
-## 1. Research discipline
-
-Folunar is being run as mechanism science, not as a feature demo.
-
-Keep these constraints:
-
-- preregister falsifiable claims before opening formal seeds;
-- never weaken historical thresholds after results;
-- preserve NO-GO results;
-- exploratory roots stay permanently spent;
-- formal roots are not opened before implementation freeze;
-- calibration coefficients/thresholds must be frozen before holdout when a calibration/holdout design is used;
-- use same-state / same-world counterfactuals whenever causal;
-- evaluator truth, gradients, utility, owner identity, interventions, age, recurrence counters, review priorities, etc. stay outside candidate state;
-- candidate persistent-state bytes remain explicit;
-- no semantic `interest_score`, owner slots, retrieval tricks, or hidden scheduler may be added merely to rescue §38;
-- synthetic results must not be narrated as subjective curiosity, desire, boredom, awareness, or consciousness.
-
----
-
-## 2. Controlled sections already closed
-
-Closed for the controlled mechanism track:
-
-- §29 Memory
-- §30 Plasticity
-- §31 Metamemory
-- §32 Externalization primary causal criterion
-- §33 PTY / Embodiment
-- §34 Skill → Tool
-- §35 Autonomous room life
-- §36 Individualization
-- §37 Slow-thinking → intuition
-
-Open:
-
-- §38 Emergent Interest — **OPEN / exploratory**
-
----
-
-## 3. Frozen candidate
+## 1. Frozen candidate
 
 Candidate:
 
@@ -106,146 +67,57 @@ Persistent fields only:
 - `Q`
 - `rank`
 
-No retrieval state.
+Retrieval count remains zero.
 
 Do not modify `src/folunar/ei008.py` while auditing the current §38 mechanism.
 
 ---
 
-## 4. Current supported controlled mechanism chain
+## 2. Research discipline
+
+Keep these constraints:
+
+- preregister falsifiable claims before opening formal seeds;
+- freeze implementation separately before any fresh formal world is instantiated;
+- never weaken historical thresholds after results;
+- preserve NO-GO results;
+- spent exploratory roots remain permanently spent;
+- evaluator truth, owner identity, gradients, interventions, utility, age, recurrence counters, review priorities, etc. stay outside candidate state;
+- use same-state / same-world counterfactuals whenever causal;
+- candidate persistent-state bytes remain explicit;
+- no semantic `interest_score`, target slot, retrieval trick, or hidden scheduler may be added merely to rescue §38;
+- synthetic dynamics must not be narrated as subjective curiosity, desire, boredom, awareness, or consciousness.
+
+---
+
+## 3. Current supported mechanism chain
+
+The strongest controlled chain is now:
 
 `causal history`
 → exact finite affine fast dynamics
-→ threshold history
-→ resettable eligibility `Q`
+→ thresholded/resettable eligibility `Q`
 → exact local slow write `P_Q(d-s)`
-→ long-lifetime shared-capacity competition
-→ affine replacement-limited moving slow-capacity window
+→ finite shared replacement capacity
+→ affine moving slow-capacity window
 → retained slow score geometry
 → endogenous neutral selection
-→ genuine replay
-→ exact post-replay slow owner gap
-→ capture basin / turnover trajectory.
+→ genuine selected-owner replay
+→ exact post-replay slow owner-gap geometry
+→ **causal capture basin**
+→ persistence / turnover trajectory.
 
-What is formally **not** supported:
+Formally unsupported prospective-value arrows remain:
 
 `selection -> better immediate consolidation utility`
 
-and:
+and
 
 `selection -> reliably better H=8 environment-averaged future slow utility`.
 
-The strongest current non-semantic account is:
-
-`retained slow geometry -> choice -> replay -> post-replay slow owner gap -> capture/turnover`.
-
 ---
 
-## 5. EI-CAP-002 — PASS 62/62
-
-Formal affine law:
-
-`M_(n+1)=0.817658*M_n+0.0027923`
-
-Key values:
-
-- fixed point: **0.015314**
-- half-life: **3.443 later dispositions**
-- holdout RMSE: **0.015995**
-- holdout R²: **0.926088**
-
-Interpretation:
-
-finite replacement-limited moving slow capacity is a formal null later §38 claims must beat.
-
-Files:
-
-- `docs/experiments/EI-CAP-002-affine-slow-capacity.md`
-- `docs/experiments/EI-CAP-002-result-v1.md`
-- `docs/experiments/EI-CAP-002-mechanistic-boundary.md`
-- `docs/experiments/EMERGENT-INTEREST-EVIDENCE-AUDIT-v17.md`
-
----
-
-## 6. EI-CHOICE-001 — NO-GO 15/26
-
-Immediate same-state prospective replay utility fails.
-
-Key values:
-
-- selected self-value advantage: **-0.052493**
-- 95% CI: **[-0.085479,-0.017852]**
-- all four blocks negative
-- selected self-value rank: **4.992 / 8**
-- top-1: **7.03%**
-- permutation p: **0.99890**
-
-Competing current-strength diagnostic:
-
-- selected current slow competence advantage: **+0.091290**
-- CI: **[+0.047378,+0.132811]**
-
-Interpretation:
-
-the candidate selects what is already strong, not what has better immediate slow consolidation value.
-
----
-
-## 7. EI-CHOICE-002 — PASS 37/37
-
-Slow-score capture decomposition.
-
-Key values:
-
-- FULL/SLOW owner agreement: **87.50%**
-- FULL/SLOW handle agreement: **85.94%**
-- FULL/FAST owner/handle agreement: **0%**
-- selected centered slow contribution: **+0.59626**
-- selected centered fast contribution: **+0.02472**
-- mean absolute slow prominence share: **95.18%**
-- selected slow rank: **1.28 / 64**
-- selected fast rank: **22.37 / 64**
-- FULL vs SLOW prominence correlation: **+0.95387**
-- FULL vs FAST correlation: **+0.23428**
-
-Interpretation:
-
-post-K8 neutral endogenous selection is predominantly a readout of retained slow score geometry.
-
----
-
-## 8. EI-CHOICE-003 — NO-GO 24/30
-
-Future-Environment Ensemble Value.
-
-Formal roots:
-
-224M–227M, 64 lifetimes, 4 future environments, H=8.
-
-Key values:
-
-- selected expected future slow-utility advantage: **+0.002188**
-- 95% CI: **[-0.002560,+0.007674]**
-- expected-utility rank: **4.547 / 8**
-- top-half: **46.88%**
-- top-1: **7.81%**
-- permutation p: **0.25067**
-- per-lifetime positive-environment fraction: **48.44%**
-- sign-flip rate: **48.44%**
-
-Interpretation:
-
-a weak positive aggregate tendency exists, but reliable within-lifetime H=8 prospective value is not supported.
-
-Do not extend H post hoc to rescue this result.
-
----
-
-## 9. EI-BASIN-001 — PASS 39/39
-
-Experiment:
-
-**Slow Owner-Gap Capture Basin**
+## 4. EI-BASIN-001 — predictive basin PASS 39/39
 
 Files:
 
@@ -256,19 +128,6 @@ Files:
 - `docs/experiments/EMERGENT-INTEREST-EVIDENCE-AUDIT-v21.md`
 - raw: `runs/ei-basin001-confirmatory-v1/`
 
-Formal staged population:
-
-- Track A calibration: 228M–231M, 64 lifetimes
-- Track B holdout: 232M–235M, 64 lifetimes
-
-Implementation freeze:
-
-`6c57170`
-
-Pre-holdout predictor freeze:
-
-`829ce28`
-
 Frozen law:
 
 `C_hat(G)=clip(3.8393542 + 30.1601509*G,0,8)`
@@ -277,160 +136,211 @@ Frozen next-same threshold:
 
 `tau=0.0080659538`
 
-Calibration artifact SHA-256:
-
-`d5b7da7b69e7e9e7892c24f81e2bb16c30ac3a3e3131d8da6d915a0c98d9a3bf`
-
 Independent holdout:
 
 - `corr(G,C)=+0.73201`
 - frozen prediction correlation: **+0.83318**
 - R²: **0.65314**
-- RMSE: **2.219 capture steps**
-- holdout block correlations: **+0.811, +0.864, +0.767, +0.747**
-
-Holdout slow-gap quartile capture:
-
-- Q1: **0.125 / 8**
-- Q2: **2.500 / 8**
-- Q3: **6.8125 / 8**
-- Q4: **8.000 / 8**
-
-Frozen threshold on holdout:
-
-- AUC: **0.98593**
+- RMSE: **2.219**
+- next-same AUC: **0.98593**
 - balanced accuracy: **96.43%**
-- sensitivity: **92.86%**
-- specificity: **100%**
-- accuracy: **95.31%**
+
+BASIN-001 establishes prediction, not causation.
+
+---
+
+## 5. EI-BASIN-002 — causal basin PASS 42/42
+
+Files:
+
+- prereg: `docs/experiments/EI-BASIN-002-causal-slow-gap-intervention.md`
+- prereg freeze: `50689ab`
+- implementation freeze: `488221d`
+- result: `docs/experiments/EI-BASIN-002-result-v1.md`
+- mechanistic boundary: `docs/experiments/EI-BASIN-002-mechanistic-boundary.md`
+- §38 audit: `docs/experiments/EMERGENT-INTEREST-EVIDENCE-AUDIT-v22.md`
+- raw: `runs/ei-basin002-confirmatory-v1/`
+
+Formal population:
+
+- 128 fresh worlds, roots 236M–239M
+- 127 active
+- 111 geometry-eligible
+- four matched future environments
+- H=8
+- BASE / UP / DOWN / SHAM-UP / SHAM-DOWN from identical post-replay bytes
+
+Geometry:
+
+- `Delta=0.10`
+- gate `||d||>=0.5`
+- mean UP-minus-DOWN actual owner-gap separation: **+0.17261**
+- boundary-cross fraction around historical `tau`: **56.76%**
+- mean intervention / slow norm: **4.59%**
+- maximum: **9.49%**
+- max sham owner-gap drift: **2.78e-16**
+- max sham score-spread drift: **6.66e-16**
+
+Primary causal capture:
+
+- mean `D_C = +3.0563 / 8`
+- 95% CI **[+2.4955,+3.6239]**
+- positive environment-averaged effect in **71.17%** of eligible lifetimes
+- all four blocks positive: **+3.277, +3.400, +2.683, +2.929**
+- all four environments >= **+2.649** steps
+
+Primary next-same:
+
+- mean `D_Y = +0.49550`
+- 95% CI **[+0.41892,+0.57207]**
+- all four blocks > +0.408
+- all four environments > +0.450
+
+Pooled capture:
+
+- BASE **3.941 / 8**
+- UP **4.741 / 8**
+- DOWN **1.685 / 8**
+
+Pooled next-same:
+
+- BASE **59.91%**
+- UP **75.23%**
+- DOWN **25.68%**
+
+Norm-matched projected-identity sham:
+
+- mean symmetric capture effect **-0.0484**
+- 95% CI **[-0.1182,+0.0169]**
+- first future FULL decision exactly matches BASE in every eligible sham/environment branch
 
 Residual-fast boundary:
 
-- FULL/SLOW next-owner agreement: **92.19%** in both tracks
-- holdout mean post-wash fast anisotropy: **0.2714**
-- holdout maximum: **0.7997**
+- mean post-step-0 fast anisotropy **0.3159**
+- FULL/SLOW first-owner agreement **86.35%**
 
 Interpretation:
 
-the exact post-replay slow owner gap is a strong predictive coordinate for full-dynamics capture despite residual fast state.
-
-Do **not** describe it as the sole state variable or as subjective persistence/desire.
+The post-replay slow geometry is **causally upstream** of capture under a local preregistered perturbation. This is not evidence of semantic interest or prospective value and does not prove that scalar `G` is the sole sufficient state coordinate.
 
 ---
 
-## 10. Important spent exploratory work
+## 6. Prospective-value NO-GOs remain binding
 
-These diagnostics cannot count as formal evidence.
+EI-CHOICE-001:
 
-### Mixed recurrence null
+- selected immediate self-value advantage **-0.052493**
+- 95% CI **[-0.085479,-0.017852]**
+- formal **15/26 NO-GO**
 
-On spent LIFE-003 data:
+EI-CHOICE-003:
 
-- simple recurrence schedule law held-out R² ~**0.18**
-- adding static gradient overlap reaches only ~**0.20**
+- selected H=8 future slow-utility advantage **+0.002188**
+- 95% CI **[-0.002560,+0.007674]**
+- expected rank **4.547 / 8**
+- formal **24/30 NO-GO**
 
-Recurrent ecology depends on current `f/Q/s` interaction.
+Do not reinterpret BASIN-002 as rescuing these claims.
 
-### Pre-CHOICE counterfactual value scans
-
-Spent roots suggested negative immediate prospective value and current-strength capture; fresh CHOICE-001/002 independently reproduced both.
-
-### Pre-BASIN capture scan
-
-Spent 220M–223M roots showed:
-
-- post-replay slow owner gap / capture correlation ~**+0.730**
-- next-same predictive AUC on held-out spent blocks ~**0.971**
-- capture-duration held-out R² ~**0.755** for a fitted nonlinear diagnostic
-- FULL/SLOW next-owner agreement ~**83.6%**
-- nontrivial post-wash fast residue
-
-Fresh BASIN-001 independently reproduced the basin phenomenon with a preregistered calibration/holdout law.
+A causal attractor can exist without a prospective-value policy.
 
 ---
 
-## 11. Current active scientific question
+## 7. Important spent exploratory roots
 
-BASIN-001 is predictive.
+The following are permanently spent and are appropriate for new feasibility work:
 
-The next high-information question is causal:
+- EI-CHOICE-002 roots 220M–223M
+- all earlier documented LIFE/CAP/CHOICE/BASIN exploratory roots
+- BASIN-002 pre-freeze nuisance offsets 970k / 980k / 990k / 1,000k
 
-> if two evaluator branches begin from the same candidate state and matched replay/future conditions, does moving the post-replay slow owner gap across the basin boundary itself causally change subsequent owner capture?
-
-Use spent roots first.
-
-A clean exploratory intervention should:
-
-1. start from one post-K8 candidate state after its ordinary endogenous owner is frozen;
-2. deliver the same complete selected-owner replay on all branches;
-3. preserve matched fast state / eligibility / future washes;
-4. intervene evaluator-side on **slow state only** after replay/quiet;
-5. construct paired branches with slow owner gap moved below versus above a predeclared target while minimizing other slow-state changes;
-6. run the unchanged FULL H=8 future loop;
-7. compare next-same rate, capture duration, owner diversity, and entropy;
-8. include sham/norm-matched controls so intervention magnitude alone cannot explain the result.
-
-Important design issue:
-
-Changing `s` along an owner-gap direction can alter many object scores and may cross argmax identities. The intervention geometry must therefore be specified exactly before any future formal seed.
-
-A good future formal test would use same-world paired basin-crossing interventions on fresh roots and ask for a causal capture difference, not another semantic interest label.
+Formal BASIN-002 roots 236M–239M are now spent formal evidence and must not be reused for a new confirmatory claim.
 
 ---
 
-## 12. Immediate next checks
+## 8. Current active scientific question
 
-Repository:
+The BASIN predictive-versus-causal gap is now closed.
+
+The next high-information question is **what part of the capture loop carries the causal effect**.
+
+Two especially useful spent-root feasibility studies:
+
+### A. First-return mediation
+
+Force/match the first future owner decision across UP and DOWN branches, then let ordinary FULL dynamics resume.
+
+Question:
+
+> does the slow-gap intervention still alter later capture once the first return itself is held fixed?
+
+If the effect largely vanishes, the basin is primarily mediated by the first self-replay feedback step.
+
+If a large effect remains, slow geometry has deeper persistence beyond first-return mediation.
+
+### B. Equal-gap / different-direction sufficiency
+
+Construct multiple slow-state perturbations that reach the same current scalar owner gap `G` but differ in orthogonal slow geometry.
+
+Question:
+
+> is future capture approximately invariant at matched `G`, or does higher-dimensional slow geometry matter materially?
+
+This directly tests whether BASIN-001's scalar `G` is a sufficient coordinate versus merely a powerful projection.
+
+Start with spent roots only.
+
+Do not reserve fresh seeds until one of these probes yields a clean falsifiable contract.
+
+---
+
+## 9. Repository checks
+
+Use:
 
 ```bash
 cd /home/data/Projects/Folunar
 git status --short --branch
 git log -12 --oneline
-```
-
-Regression baseline:
-
-**268 tests passing**
-
-Candidate integrity:
-
-```bash
 git diff --quiet 9e8ce7c -- src/folunar/ei008.py
+PYTHONPATH=src python -m unittest discover -s tests
 ```
 
-Expected exit code: 0.
+Expected candidate-diff exit code: 0.
 
-Do not open a new formal seed range until a new preregistration and implementation are separately frozen.
+Current deterministic regression baseline:
+
+**274 tests passing.**
 
 ---
 
-## 13. Current interpretation boundary
+## 10. Interpretation boundary
 
 The strongest defensible controlled story is:
 
 `experience`
 → exact fast dynamics
-→ thresholded eligibility
+→ resettable eligibility
 → exact slow write
 → finite shared capacity
 → retained slow geometry
 → endogenous neutral selection
 → genuine replay
-→ post-replay slow owner gap
-→ capture basin / turnover.
+→ post-replay slow geometry
+→ causal capture basin
+→ persistence / turnover.
 
 Current evidence does **not** support:
 
 - immediate prospective replay utility;
-- reliable H=8 environment-averaged prospective replay utility;
-- semantic interest;
+- reliable H=8 prospective replay utility;
+- explicit owner representation;
+- explicit interest state;
 - curiosity;
 - boredom;
 - desire;
 - awareness;
 - conscious attention;
-- human-like memory priorities.
+- subjective salience.
 
 §38 remains **OPEN / exploratory**.
-
-The next evidence should test whether the basin coordinate is causal, not make the narrative more anthropomorphic.
