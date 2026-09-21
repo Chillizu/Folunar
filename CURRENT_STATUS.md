@@ -1,6 +1,6 @@
 # Current Status
 
-Updated: 2026-09-19
+Updated: 2026-09-21
 
 ## Generation
 
@@ -150,7 +150,7 @@ than a new cognitive module.
 - Wilson intervals and deterministic paired bootstrap;
 - ignored raw runs plus committed concise verdicts.
 
-Current deterministic suite: **240 tests passing**.
+Current deterministic suite: **274 tests passing**.
 
 ## PG-003 — shared-state interference No-Go
 
@@ -1268,3 +1268,31 @@ EI-BASIN-001 is a formal **39/39 PASS**. Track A freezes the clipped capture law
 Holdout slow-gap quartiles show a sharp basin ordering in mean H=8 capture duration: **0.125 → 2.50 → 6.81 → 8.00**. The frozen Track-A threshold predicts first future same-owner behavior on Track B with AUC **0.9859**, balanced accuracy **96.43%**, sensitivity **92.86%**, specificity **100%**, and ordinary accuracy **95.31%**. FULL/SLOW next-owner agreement is **92.19%** in both calibration and holdout, while post-wash fast anisotropy remains nontrivial, so the result is interpreted as a strong predictive slow-state coordinate inside the full dynamics rather than a one-dimensional deterministic reduction.
 
 The strongest current controlled account is therefore now: `retained slow geometry -> endogenous selection -> replay -> post-replay slow owner gap -> capture / turnover dynamics`. Immediate and H=8 prospective utility remain formal NO-GOs; the new PASS explains repeated return more exactly without making it more intentional. §38 remains **OPEN / exploratory**. The next high-information frontier is a same-state basin-crossing intervention that causally moves the slow owner gap across a preregistered boundary while keeping future conditions matched.
+
+## EI-BASIN-002 — causal slow-gap intervention PASS
+
+EI-BASIN-002 upgrades the BASIN-001 predictive result to a same-state causal intervention on unchanged EI-008.
+
+Evidence chain:
+
+- preregistration: `docs/experiments/EI-BASIN-002-causal-slow-gap-intervention.md`;
+- preregistration freeze: `50689ab`;
+- implementation freeze: `488221d`;
+- result: `docs/experiments/EI-BASIN-002-result-v1.md`;
+- mechanistic boundary: `docs/experiments/EI-BASIN-002-mechanistic-boundary.md`;
+- updated §38 audit: `docs/experiments/EMERGENT-INTEREST-EVIDENCE-AUDIT-v22.md`;
+- raw run: `runs/ei-basin002-confirmatory-v1/`.
+
+Fresh formal population: 128 lifetimes from 236M–239M, four matched future nuisance environments, H=8. The formal verdict is **42/42 PASS**.
+
+Among 127 active worlds, 111 satisfy the preregistered local geometry gate. The minimum-norm slow-state perturbation aligned versus anti-aligned with the selected-owner / strongest-competitor score direction changes H=8 capture by **+3.0563 steps** on average, paired-bootstrap 95% CI **[+2.4955,+3.6239]**. The first future same-owner probability changes by **+49.55pp**, CI **[+41.89,+57.21]pp**. All four formal blocks and all four future environments reproduce the causal sign.
+
+The intervention is small relative to the post-replay slow state: mean norm ratio **4.59%**, maximum **9.49%**. A same-L2 projected-identity sham has mean symmetric capture effect only **-0.0484 steps**, CI **[-0.1182,+0.0169]**, leaves the current owner gap unchanged to `2.78e-16`, and preserves the first future FULL decision exactly in every eligible environment branch.
+
+Residual fast state remains present: mean post-step-0 fast anisotropy is **0.3159** and FULL/SLOW first-owner agreement is **86.35%**. Therefore the result is not interpreted as a one-dimensional deterministic reduction or as evidence of subjective interest.
+
+The strongest controlled mechanism chain is now:
+
+`retained slow geometry -> endogenous selection -> genuine replay -> post-replay slow geometry -> causal capture basin -> persistence / turnover`.
+
+EI-CHOICE-001 and EI-CHOICE-003 remain formal prospective-value NO-GOs. §38 remains **OPEN / exploratory**. The next frontier is to distinguish first-return mediation from deeper basin persistence and to test whether equal scalar gap reached through different slow-state directions yields equivalent future capture.
