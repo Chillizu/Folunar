@@ -1429,3 +1429,74 @@ Additional non-result infrastructure now exists:
 
 These additions do not modify `src/folunar/ei008.py`, do not alter candidate
 persistent state, and do not change §38's formal status.
+
+## EI-BASIN-003 — fresh local reaction-coordinate equivalence NO-GO
+
+The exploratory Band-A result motivated a fresh confirmatory equivalence test,
+but the formal contract deliberately required both trajectory equivalence and
+sufficient population coverage of the local max-identity chart.
+
+Preregistration freeze:
+
+- `ce6708b` — `docs/experiments/EI-BASIN-003-local-reaction-coordinate-equivalence.md`.
+
+Implementation freeze:
+
+- `8a5a0b2` — formal runner and tests.
+
+Before the formal run, targeted formal-mechanics tests passed **6/6**, the full
+repository regression passed **294/294**, and EI-008 remained unchanged from
+`9e8ce7c`.
+
+The formal population uses 128 fresh worlds from roots 240M–243M, four matched
+future environments, H=8, orthogonal scale 5, target gap shift +0.03, and six
+held-out deterministic orthobasis directions 3..8. Exploratory directions 0..2
+are not reused.
+
+Formal verdict: **38/40 NO-GO**.
+
+The two failed checks are geometry coverage:
+
+- eligible worlds: **57/128 = 44.53%**, below the frozen 50% minimum;
+- block eligible counts: **15 / 15 / 18 / 9**, so block 3 misses the frozen
+  minimum of 12.
+
+Reason counts are 57 `ok`, 57 `gap_drift`, and 14 `d_norm_gate`.
+
+Crucially, all frozen trajectory-equivalence checks pass among the 57 eligible
+worlds:
+
+- mean matched ± capture absolute difference **0.04971 / 8**;
+- lifetime-bootstrap 95% interval **[0.01170, 0.10088]**;
+- capture-difference fraction **1.535%**;
+- mean occupancy absolute difference **0.11696 / 8**;
+- occupancy-difference fraction **6.213%**;
+- first-owner difference fraction **1.023%**;
+- next-same difference fraction **0.219%**;
+- every block, environment, and held-out direction remains below its frozen
+  capture-divergence margin.
+
+This conditional success cannot rescue the preregistered coverage failure.
+The formal verdict remains NO-GO.
+
+Post-result reporting-only analysis localizes the boundary. Among the 57
+`gap_drift` worlds, 27 already cross a full max-minus-max argmax cell boundary
+on the pure ALONG +0.03 branch; the remaining 30 preserve ALONG but cross under
+at least one held-out orthogonal branch. The full owner-gap functional is
+therefore behaving as expected for a piecewise-affine max-minus-max geometry:
+`G` is very stable inside a local max-identity cell, but one fixed chart does
+not cover enough fresh states at the frozen scale.
+
+Canonical formal documents:
+
+- `docs/experiments/EI-BASIN-003-result-v1.md`;
+- `docs/experiments/EI-BASIN-003-mechanistic-boundary.md`;
+- `docs/experiments/EMERGENT-INTEREST-EVIDENCE-AUDIT-v24.md`;
+- raw: `runs/ei-basin003-confirmatory-v1/`.
+
+The next high-information frontier is a **spent-root piecewise reaction-chart
+audit** on the now-spent 240M–243M formal population. Do not weaken the failed
+coverage thresholds and do not open another fresh namespace until a new
+falsifiable contract is earned.
+
+§38 remains **OPEN / exploratory**.

@@ -3,7 +3,7 @@
 Updated: 2026-09-22
 Working directory: `/home/data/Projects/Folunar`
 Branch: `main`
-Current local HEAD observed on 2026-09-22: `7ecba3e Record first-return mediation feasibility`
+Current implementation HEAD before EI-BASIN-003 result commit: `8a5a0b2 Implement frozen EI-BASIN-003 equivalence audit`
 
 This is the short execution handoff for the next conversation.
 `CURRENT_STATUS.md` remains the long evidence history.
@@ -12,7 +12,7 @@ This is the short execution handoff for the next conversation.
 
 ## 0. Immediate continuation point
 
-The active frontier is now **post EI-BASIN-002**.
+The active frontier is now **post EI-BASIN-003 formal NO-GO**.
 
 Latest chain:
 
@@ -35,10 +35,14 @@ Latest chain:
 - `50689ab` — freeze EI-BASIN-002 preregistration
 - `488221d` — freeze EI-BASIN-002 implementation
 - `09940e1` — record EI-BASIN-002 **42/42 PASS**
+- `8bfd4b1` — record EI-BASIN-003 spent local-coordinate feasibility (**Band A exploratory**)
+- `ce6708b` — freeze EI-BASIN-003 fresh equivalence preregistration
+- `8a5a0b2` — freeze EI-BASIN-003 formal implementation
+- formal EI-BASIN-003 run — **38/40 NO-GO** (coverage checks 03/04 fail)
 
-Full deterministic regression before the EI-BASIN-002 formal run:
+Full deterministic regression before the EI-BASIN-003 formal run:
 
-**274 / 274 tests passing.**
+**294 / 294 tests passing.**
 
 FOUNDATION §38 remains **OPEN / exploratory**.
 
@@ -105,6 +109,8 @@ The strongest controlled chain is now:
 → genuine selected-owner replay
 → exact post-replay slow owner-gap geometry
 → **causal capture basin**
+→ piecewise max-identity chart geometry
+→ locally stable reaction coordinate `G` inside a chart
 → persistence / turnover trajectory.
 
 Formally unsupported prospective-value arrows remain:
@@ -302,174 +308,130 @@ causal separation persists after first-return identity is held fixed.
 
 This is exploratory evidence only, not a new formal PASS.
 
-### B. Equal-gap / different-direction sufficiency — spent-root probe in progress
+### B. EI-BASIN-003 — equal-gap / different-direction line
 
-Implementation currently exists in the working tree:
+Spent-root feasibility first tested whether scalar owner gap `G` behaves like a
+useful local reaction coordinate under orthogonal slow-state displacement.
 
-- `src/folunar/ei_basin003_equalgap.py`
-- `experiments/ei_basin003_equalgap.py`
-- `experiments/ei_basin003_equalgap_scale.py`
-- `experiments/ei_basin003_equalgap_geometry_scale.py`
-
-The construction fixes the same scalar owner gap while adding equal-norm
-orthogonal slow-state offsets:
-
-- spent EI-CHOICE-002 roots 220M–223M only;
-- exact spent future nuisance offsets 970k / 980k / 990k / 1,000k;
-- `TARGET_G_SHIFT = +0.03`;
-- three deterministic directions orthogonal to the active owner-gap
-  direction;
-- ± branches have the same scalar `G` and the same orthogonal norm;
-- H=8;
-- no fresh formal seed namespace is opened.
-
-Existing full spent-root results:
-
-**orth_scale = 1**
-
-- 96 / 128 worlds geometry-eligible;
-- maximum equal-gap error: ~4.72e-16;
-- mean orth-branch perturbation / slow norm: ~1.81%;
-- maximum: ~4.03%;
-- mean ± pair capture absolute difference: **0.01736 step**;
-- only **0.781%** of matched ± pairs differ in capture;
-- only **1.823%** differ in selected occupancy;
-- first-owner difference rate: **0.434%**.
-
-Raw: `runs/ei-basin003-equalgap-spent-v1/`.
-
-**orth_scale = 3**
-
-- 88 / 128 worlds geometry-eligible;
-- maximum equal-gap error: ~5.83e-16;
-- mean orth-branch perturbation / slow norm: ~3.99%;
-- maximum: ~8.65%;
-- mean ± pair capture absolute difference: **0.05019 step**;
-- only **2.083%** of matched ± pairs differ in capture;
-- only **3.788%** differ in selected occupancy;
-- first-owner difference rate: **1.042%**.
-
-Raw: `runs/ei-basin003-equalgap-scale3-spent-v1/`.
-
-Geometry-only stress sweep:
-
-- scale 2: 91 / 128 eligible, mean perturbation ~2.63%, max ~6.37%;
-- scale 4: 83 / 128 eligible, mean perturbation ~4.54%, max ~11.27%;
-- scale 5: 75 / 128 eligible, mean perturbation ~5.60%, max ~13.94%.
-
-Interpretation so far:
-
-Within the tested local neighborhood, future capture is remarkably stable
-under substantial slow-state changes orthogonal to scalar owner gap `G`.
-This is exploratory evidence that `G` may behave like a useful local
-reaction coordinate rather than merely a correlated projection. Scale 3
-does reveal a small but non-zero higher-dimensional effect, so sufficiency
-should not yet be claimed globally.
-
-The pre-result interpretation guard was written before scale-5 outcomes:
-
-- `docs/experiments/EI-BASIN-003-local-reaction-coordinate-decision-draft.md`
-
-It is explicitly **exploratory / not a formal preregistration**.
-
-The Miodesk execution path later recovered. Before opening the pending
-scale-5 result, the new mechanism checks passed **10/10**, the full repository
-regression passed **288/288**, and `src/folunar/ei008.py` remained unchanged
-against `9e8ce7c`.
-
-The exact scale-5 spent-root run then completed at:
-
-- `runs/ei-basin003-equalgap-scale5-spent-v1/`.
-
-Key result:
-
-- 75 / 128 worlds geometry-eligible;
-- mean orthogonal perturbation / slow norm **6.32%**, max **13.94%**;
-- mean matched ± capture absolute difference **0.07333 step**;
-- capture-difference fraction **2.778%**;
-- mean matched ± occupancy absolute difference **0.1000 step**;
-- occupancy-difference fraction **5.333%**;
-- first-owner difference fraction **1.333%**;
-- next-same difference fraction **0.444%**;
-- all integrity checks true.
-
-The frozen pre-result classifier returns **Band A** with no failed Band-A
-criteria. This is still exploratory spent-root evidence, not a formal PASS.
-
-Canonical result documents:
+Canonical spent evidence:
 
 - `docs/experiments/EI-BASIN-003-spent-feasibility-result-v1.md`;
 - `docs/experiments/EI-BASIN-003-spent-mechanistic-boundary.md`;
 - `docs/experiments/EMERGENT-INTEREST-EVIDENCE-AUDIT-v23.md`.
 
-The next scientific action is now justified: write and freeze a fresh-seed
-formal **local reaction-coordinate equivalence** contract using orthogonal
-directions not used by the spent exploratory probe. Do not instantiate those
-fresh worlds before the preregistration and implementation are frozen in
-separate commits.
+At spent orthogonal scale 5:
 
-Prepared while execution was unavailable:
+- 75 / 128 worlds geometry-eligible;
+- mean perturbation / slow norm **6.32%**, max **13.94%**;
+- mean matched ± capture difference **0.07333 step**;
+- capture-difference fraction **2.778%**;
+- first-owner difference fraction **1.333%**;
+- next-same difference fraction **0.444%**.
 
-- `docs/experiments/EI-BASIN-003-local-reaction-coordinate-decision-draft.md`
-  — pre-result exploratory Band A/B/C interpretation guard;
-- `tests/test_ei_basin003_equalgap.py`
-  — spent-root equal-gap / only-s / state-size / namespace invariants;
-- `src/folunar/ei_basin003_decision.py`
-  — deterministic Band A/B/C classifier;
-- `tests/test_ei_basin003_decision.py`
-  — synthetic classifier coverage;
-- `experiments/ei_basin003_decide.py`
-  — summary classifier CLI;
-- `experiments/ei_basin003_residual_analysis.py`
-  — no-new-world residual localization for B/C outcomes.
+The pre-result exploratory classifier returned **Band A**, which justified a
+fresh confirmatory contract but did not create a formal PASS.
 
-The frozen decision draft classifies both existing scale-1 and scale-3
-summaries as **Band A**. This is only a consistency check; it creates no formal
-status.
+Formal preregistration:
 
-When `exec_command` becomes available, use this order:
+- `docs/experiments/EI-BASIN-003-local-reaction-coordinate-equivalence.md`;
+- freeze `ce6708b`.
 
-```bash
-cd /home/data/Projects/Folunar
+Formal implementation:
 
-# 1. Lowest-cost new mechanism checks first.
-PYTHONPATH=src python -m unittest \
-  tests.test_ei_basin003_equalgap \
-  tests.test_ei_basin003_decision -v
+- `src/folunar/ei_basin003.py`;
+- `experiments/ei_basin003.py`;
+- `tests/test_ei_basin003.py`;
+- freeze `8a5a0b2`.
 
-# 2. Confirm the full deterministic baseline and EI-008 freeze.
-PYTHONPATH=src python -m unittest discover -s tests
-git diff --quiet 9e8ce7c -- src/folunar/ei008.py
-echo $?
+Before opening fresh roots:
 
-# 3. Run the pending spent-root stress result exactly once at this output.
-PYTHONPATH=src python experiments/ei_basin003_equalgap_scale.py \
-  --scale 5 \
-  --workers 4 \
-  --output runs/ei-basin003-equalgap-scale5-spent-v1
+- formal-mechanics tests **6/6 PASS**;
+- full deterministic regression **294/294 PASS**;
+- EI-008 diff against `9e8ce7c`: exit **0**.
 
-# 4. Apply the pre-result decision rule.
-PYTHONPATH=src python experiments/ei_basin003_decide.py \
-  runs/ei-basin003-equalgap-scale5-spent-v1/summary.json
+Formal population:
 
-# 5. If Band B/C (or for diagnostics after A), localize residuals without
-#    instantiating any new world.
-PYTHONPATH=src python experiments/ei_basin003_residual_analysis.py \
-  runs/ei-basin003-equalgap-spent-v1/rows.jsonl \
-  runs/ei-basin003-equalgap-scale3-spent-v1/rows.jsonl \
-  runs/ei-basin003-equalgap-scale5-spent-v1/rows.jsonl \
-  --output runs/ei-basin003-residual-scale1-3-5-spent-v1.json
-```
+- 128 fresh worlds, roots 240M–243M;
+- target gap shift `+0.03`;
+- orthogonal scale 5;
+- six held-out orthobasis directions **3..8**;
+- exploratory directions 0..2 not reused;
+- four matched future environments;
+- H=8.
 
-Decision discipline:
+Formal verdict:
 
-- **Band A:** local reaction-coordinate feasibility is strong enough to draft a
-  fresh-seed formal contract, but do not claim sufficiency from spent roots.
-- **Band B:** do not preregister scalar sufficiency; identify residual
-  coordinates first.
-- **Band C:** treat the tested neighborhood as materially higher-dimensional.
-- **INVALID / GEOMETRY_BOUNDARY:** fix integrity/domain interpretation before
-  any scientific claim.
+**38 / 40 NO-GO**
+
+Failed frozen checks:
+
+- `03_geometry_eligibility`: **57/128 = 44.53%**, below 50%;
+- `04_block_eligible_minimum`: block counts **15/15/18/9**, with block 3
+  below the frozen minimum 12.
+
+All frozen trajectory-equivalence checks pass inside the 57 eligible worlds:
+
+- mean matched ± capture absolute difference **0.04971 / 8**;
+- lifetime-bootstrap 95% interval **[0.01170, 0.10088]**;
+- capture-difference fraction **1.535%**;
+- mean occupancy absolute difference **0.11696 / 8**;
+- occupancy-difference fraction **6.213%**;
+- first-owner difference fraction **1.023%**;
+- next-same difference fraction **0.219%**;
+- every block/environment/held-out-direction capture-divergence margin passes.
+
+This conditional pattern **does not rescue the formal NO-GO** because adequate
+chart coverage was preregistered as part of the claim.
+
+Reason counts:
+
+- `ok`: 57;
+- `gap_drift`: 57;
+- `d_norm_gate`: 14.
+
+Reporting-only post-result diagnosis shows that, among the 57 `gap_drift`
+worlds:
+
+- 27 already cross a full max-minus-max cell boundary on pure ALONG +0.03;
+- 30 preserve ALONG but cross under at least one held-out orthogonal branch.
+
+The current mechanistic interpretation is therefore **piecewise**:
+
+`slow state`
+→ max-identity cell
+→ local scalar owner gap `G`
+→ local capture basin.
+
+`G` behaves strongly inside a cell, but one fixed local chart at scale 5 did
+not cover enough fresh states to satisfy the formal population-level claim.
+
+Canonical formal evidence:
+
+- `docs/experiments/EI-BASIN-003-result-v1.md`;
+- `docs/experiments/EI-BASIN-003-mechanistic-boundary.md`;
+- `docs/experiments/EMERGENT-INTEREST-EVIDENCE-AUDIT-v24.md`;
+- raw: `runs/ei-basin003-confirmatory-v1/`.
+
+### Immediate next scientific action
+
+The 240M–243M formal roots are now spent and may be used for exploratory
+mechanism work.
+
+Do **not** weaken the failed 50% eligibility threshold or 12-per-block minimum.
+
+Do **not** open another fresh namespace yet.
+
+The next high-information probe is a **piecewise reaction-chart audit** on the
+spent formal roots:
+
+1. sweep smaller target-gap shifts without changing EI-008;
+2. separate ALONG cell crossing from orthogonal cell crossing;
+3. measure chart coverage versus within-chart trajectory equivalence;
+4. test whether a small finite family of max-identity charts explains the
+   residual geometry.
+
+Only if that spent-root feasibility supports a new falsifiable claim should a
+new formal namespace be preregistered.
 
 ---
 
@@ -487,9 +449,9 @@ PYTHONPATH=src python -m unittest discover -s tests
 
 Expected candidate-diff exit code: 0.
 
-Current deterministic regression baseline after EI-BASIN-003 feasibility infrastructure:
+Current deterministic regression baseline before the EI-BASIN-003 formal run:
 
-**288 tests passing.**
+**294 tests passing.**
 
 ---
 
@@ -507,6 +469,8 @@ The strongest defensible controlled story is:
 → genuine replay
 → post-replay slow geometry
 → causal capture basin
+→ piecewise max-identity chart geometry
+→ locally stable reaction coordinate `G` inside a chart
 → persistence / turnover.
 
 Current evidence does **not** support:
