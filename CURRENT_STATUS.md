@@ -1332,3 +1332,100 @@ remain binding, and §38 remains **OPEN / exploratory**. The highest-information
 next spent-root probe is now equal-gap / different-direction sufficiency:
 whether multiple slow-state perturbations matched on scalar `G` produce
 equivalent capture or reveal materially higher-dimensional slow geometry.
+
+### EI-BASIN-003 equal-gap / different-direction spent-root feasibility
+
+The second post-BASIN-002 mechanism probe is now implemented and partially run
+on permanently spent EI-CHOICE-002 roots only. It asks whether H=8 capture is
+approximately invariant when scalar post-replay selected-owner gap `G` is held
+fixed while the slow state is displaced in orthogonal directions.
+
+Implementation:
+
+- `src/folunar/ei_basin003_equalgap.py`;
+- `experiments/ei_basin003_equalgap.py`;
+- `experiments/ei_basin003_equalgap_scale.py`;
+- `experiments/ei_basin003_equalgap_geometry_scale.py`.
+
+All branches use `TARGET_G_SHIFT=+0.03`, three deterministic directions
+orthogonal to the active owner-gap direction, equal-norm ± pairs, four exact
+spent future nuisance namespaces, and H=8. No fresh formal seeds are opened.
+
+At `orth_scale=1`, 96/128 worlds are geometry-eligible. Equal-gap error is
+approximately `4.7e-16`; mean orthogonal branch perturbation is 1.81% of slow
+norm (max 4.03%). Mean matched ± capture difference is only **0.01736 step**,
+capture differs in **0.781%** of pairs, selected occupancy differs in **1.823%**,
+and first-owner identity differs in **0.434%**.
+
+At `orth_scale=3`, 88/128 worlds remain eligible. Mean orthogonal perturbation
+is 3.99% of slow norm (max 8.65%). Mean matched ± capture difference rises to
+**0.05019 step**, capture differs in **2.083%** of pairs, selected occupancy in
+**3.788%**, and first-owner identity in **1.042%**.
+
+Thus strict scalar sufficiency is already too strong: higher-dimensional
+residual effects are non-zero. However, within the tested local neighborhood,
+trajectory divergence remains small compared with EI-BASIN-002's causal
+UP-minus-DOWN capture separation of **+3.0563 / 8**. The current exploratory
+interpretation is therefore that `G` may be a useful **local reaction
+coordinate**, not a complete or globally sufficient state variable.
+
+A geometry-only stress sweep gives 91/128 eligible at scale 2, 83/128 at scale
+4, and 75/128 at scale 5.
+
+Before scale-5 H=8 outcomes were available, a non-formal interpretation guard
+was written at
+`docs/experiments/EI-BASIN-003-local-reaction-coordinate-decision-draft.md`.
+It froze exploratory Band A/B/C decision thresholds without opening fresh
+seeds. Existing scale-1 and scale-3 results both classify as **Band A** under
+that pre-result rule.
+
+After the Miodesk execution path recovered, new EI-BASIN-003 mechanism tests
+passed **10/10**, the full deterministic repository regression passed
+**288/288**, and `src/folunar/ei008.py` remained byte-diff clean against the
+historical `9e8ce7c` freeze.
+
+The spent-root scale-5 H=8 run then completed successfully:
+
+- 75/128 worlds geometry-eligible (**58.59%**);
+- mean orthogonal perturbation / slow norm **6.32%**, maximum **13.94%**;
+- maximum equal-gap error **6.94e-16**;
+- mean matched ± capture absolute difference **0.07333 / 8**;
+- capture-difference fraction **2.778%**;
+- mean matched ± selected-occupancy absolute difference **0.1000 / 8**;
+- occupancy-difference fraction **5.333%**;
+- first-owner difference fraction **1.333%**;
+- next-same difference fraction **0.444%**;
+- every integrity condition true.
+
+The pre-result classifier returns **Band A** with no failed Band-A criteria.
+This remains exploratory spent-root evidence, not a formal PASS.
+
+Scale-5 residual analysis shows that the small higher-dimensional residue is
+structured: environment 1 and exploratory direction 2 are more sensitive, and
+the target-gap quartile closest to historical `tau` has the largest mean
+capture divergence. Across all 900 scale-5 matched ± pair records, 60 show any
+capture/occupancy/first-owner trajectory divergence; the first differing owner
+occurs at mean zero-based step 2.55 among those records.
+
+Canonical exploratory documents are now:
+
+- `docs/experiments/EI-BASIN-003-spent-feasibility-result-v1.md`;
+- `docs/experiments/EI-BASIN-003-spent-mechanistic-boundary.md`;
+- `docs/experiments/EMERGENT-INTEREST-EVIDENCE-AUDIT-v23.md`.
+
+Additional non-result infrastructure now exists:
+
+- `tests/test_ei_basin003_equalgap.py` freezes equal-gap / only-s / state-size /
+  spent-root invariants;
+- `src/folunar/ei_basin003_decision.py` implements the pre-result Band A/B/C
+  classifier;
+- `tests/test_ei_basin003_decision.py` covers A/B/C, integrity failure, and
+  geometry-boundary cases;
+- `experiments/ei_basin003_decide.py` classifies a produced summary;
+- `experiments/ei_basin003_residual_analysis.py` is prepared to localize any
+  higher-dimensional divergence by direction, block, environment, target-gap
+  quartile, distance to historical `tau`, and first trajectory-divergence
+  step without instantiating new worlds.
+
+These additions do not modify `src/folunar/ei008.py`, do not alter candidate
+persistent state, and do not change §38's formal status.
