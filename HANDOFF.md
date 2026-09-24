@@ -3,7 +3,7 @@
 Updated: 2026-09-24
 Working directory: `/home/data/Projects/Folunar`
 Branch: `main`
-Latest research-result commit: `667cfe6 Record EI-BASIN-003 boundary discontinuity probe`
+Latest research-result commit: `b4e2ab4 Record EI-BASIN-003 cross-chart actual-G probe`
 
 This is the short execution handoff for the next conversation.
 `CURRENT_STATUS.md` remains the long evidence history.
@@ -539,11 +539,68 @@ changes**, not established dynamical discontinuities.
 
 Therefore do **not** open a fresh boundary-discontinuity contract.
 
-The next high-information spent-root question is instead **cross-chart
-actual-G matching**: find states from different max-identity charts with the
-same actual piecewise owner gap `G(s)`, then test whether H=8 trajectories
-remain equivalent. Only if that is feasible and falsifiable should a new fresh
-namespace be preregistered.
+The cross-chart actual-G matching probe is now complete on the same spent
+240M-243M roots.
+
+Files:
+
+- feasibility script:
+  `experiments/ei_basin003_cross_chart_equalgap.py`;
+- H=8 trajectory script:
+  `experiments/ei_basin003_cross_chart_equalgap_trajectory.py`;
+- result:
+  `docs/experiments/EI-BASIN-003-cross-chart-actual-gap-spent-v1.md`;
+- raw feasibility:
+  `runs/ei-basin003-cross-chart-equalgap-feasibility-spent-v1/`;
+- raw H=8 probe:
+  `runs/ei-basin003-cross-chart-equalgap-trajectory-spent-v1/`.
+
+Feasibility:
+
+- all **114 / 114** d-norm-eligible worlds admit a deterministic pair from
+  different max-identity charts with the same actual max-defined `G(s)` and
+  matched perturbation norm;
+- max actual equal-G residual **5.27e-16**;
+- max norm residual **2.22e-16**;
+- pair separation is **2% of slow norm**;
+- 72 / 114 pairs stay within maximum perturbation/slow <=10%, 94 / 114 <=15%,
+  107 / 114 <=20%, and 112 / 114 <=25%;
+- crossing group counts remain 105 `other_owner_pool` and 9 `selected_owner`.
+
+Matched H=8 result over 456 world×environment pairs:
+
+- mean capture abs difference **0.34211 / 8**,
+  lifetime-bootstrap 95% **[0.21272,0.48684]**;
+- mean selected-occupancy abs difference **0.43860 / 8**,
+  95% **[0.29825,0.59649]**;
+- first-owner differs in **15.35%**;
+- next-same differs in **3.51%**;
+- mean H=8 owner-sequence Hamming fraction **14.88%**.
+
+The effect does not disappear in the most local <=10% subset: capture abs
+difference is **0.43403 / 8** over 72 worlds.
+
+The asymmetry is mechanistically important but exploratory:
+
+- 105 `other_owner_pool` crossings: capture abs diff **0.37143 / 8**;
+- 9 `selected_owner` crossings: capture abs diff **0.00000 / 8**.
+
+Do not turn the nine-world selected-owner subgroup into a positive equivalence
+claim.
+
+Interpretation:
+
+`G(s)` is still a strong **local** reaction coordinate inside one stable
+max-identity chart, but exact scalar `G` plus matched perturbation norm is
+**not globally sufficient** across charts. This does not prove chart identity
+alone is causal; local gradient and the surrounding slow-score geometry also
+change across the matched states.
+
+Therefore do **not** preregister a fresh global-G-equivalence contract from
+this line. The next high-information spent-root question is stronger
+cross-chart matching: hold actual `G`, perturbation norm, selected-owner max
+score, and strongest-other max score separately fixed, then test whether the
+remaining chart/gradient change still carries H=8 divergence.
 
 ---
 
@@ -616,6 +673,7 @@ The strongest defensible controlled story is:
 → causal capture basin
 → piecewise max-identity chart geometry
 → locally stable reaction coordinate `G` inside a chart
+→ cross-chart geometry remains relevant beyond scalar `G`
 → persistence / turnover.
 
 Current evidence does **not** support:
