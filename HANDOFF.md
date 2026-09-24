@@ -3,7 +3,7 @@
 Updated: 2026-09-24
 Working directory: `/home/data/Projects/Folunar`
 Branch: `main`
-Latest research-result commit: `c52b210 Audit EI-BASIN-003 post-split amplification`
+Latest research-result commit: `d80f4b8 Trace EI-BASIN-003 chapter-write geometry`
 
 This is the short execution handoff for the next conversation.
 `CURRENT_STATUS.md` remains the long evidence history.
@@ -761,11 +761,63 @@ Current mechanism should therefore separate three layers:
    whether that latent separation remains behaviorally active, goes silent,
    or reappears.
 
-Next high-information spent-root diagnostic: inspect the owner-specific chapter
-write geometry at the first split, especially projections of the induced slow
-write difference onto subsequent owner-decision boundary normals. Keep this
-descriptive until a compact prospective quantity can be specified without
-selecting it from the 11 residual outcomes.
+The owner-specific chapter-write geometry audit is now complete.
+
+Files:
+
+- first-split geometry: `experiments/ei_basin003_chapter_write_geometry.py`;
+- recursive audit: `experiments/ei_basin003_recursive_write_boundary.py`;
+- result: `docs/experiments/EI-BASIN-003-chapter-write-geometry-spent-v1.md`;
+- raw: `runs/ei-basin003-chapter-write-geometry-spent-v1/` and
+  `runs/ei-basin003-recursive-write-boundary-spent-v1/`.
+
+At the first owner split, the original narrow residual triggers different owner
+choices, but the subsequent owner-specific chapters write a much larger slow
+separation. Median projection onto the next owner-boundary normal is only
+**0.000710** for the pre-split slow residual versus **0.14745** for the induced
+chapter-write difference; the next slow projection is **0.14758**.
+
+The immediate next decision can be reconstructed without the original residual
+or the branch-specific fast difference. Keeping only the shared baseline
+midpoint plus the two owner-specific slow writes reproduces the exact endpoint
+owner-divergence pattern: **7 / 7** persistent cases remain divergent and
+**4 / 4** immediately reconverged cases remain owner-same. Write-only boundary
+|t| ranges **0.00023-0.720** for the persistent cases and **1.093-241.80** for
+the reconverged cases. This is retrospective, not a threshold.
+
+Both common and differential write components matter. Common-only gives 5 / 7
+persistent and 0 / 4 reconverged boundary entries; differential-only gives
+6 / 7 and 2 / 4; together they recover 7 / 7 and 0 / 4. Owner-specific chapter
+feedback therefore both moves the pair midpoint and changes its separation.
+
+The reduction does **not** recursively reset at every later step. Across 56
+post-first-split transitions, exact actual decision recomputation is 56 / 56,
+removing fast branch difference matches 51 / 56, but replacing accumulated
+history by only the current chapter writes matches just **38 / 56**. For 39
+currently owner-divergent transitions, current-write-only matches **23 / 39**.
+Accumulated path-dependent state therefore matters after the first write event.
+
+A wide post-amplification pair can also cross multiple owner cells, so
+`nearest boundary inside endpoints` is no longer equivalent to endpoint owner
+difference; it matches 55 / 56 later transitions rather than 56 / 56. Use exact
+endpoint decisions in that regime.
+
+There is one direct silent-memory re-expression case: after a split at step 3,
+the branches reconverge behaviorally at step 4 while slow separation remains
+~**0.346**, then split again at step 5. Behavioral equality therefore need not
+mean latent-state equality.
+
+Current mechanism: a small residual susceptibility plus shared midpoint motion
+causes the first split; different owner-specific experiences are then
+consolidated into a much larger slow-state re-encoding through coupled common
+and differential writes. From there, accumulated state history supports later
+persistence, behavioral silence, or re-expression.
+
+Next high-information direction: characterize the **silent-memory regime** —
+how much amplified slow difference survives behavioral reconvergence, how it
+aligns with future decision normals, and which shared future inputs make it
+behaviorally visible again. Keep this spent-root/descriptive until a compact
+pre-outcome variable can be stated independently.
 
 ---
 
