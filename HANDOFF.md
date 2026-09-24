@@ -3,7 +3,7 @@
 Updated: 2026-09-24
 Working directory: `/home/data/Projects/Folunar`
 Branch: `main`
-Latest research-result commit: `bb14529 Audit EI-BASIN-003 context sensitivity`
+Latest research-result commit: `7caa711 Audit EI-BASIN-003 context observability`
 
 This is the short execution handoff for the next conversation.
 `CURRENT_STATUS.md` remains the long evidence history.
@@ -899,12 +899,54 @@ Current compact silent-memory description is therefore two-axis:
 2. `R_ctx` — state-only distance to the nearest validated shared-context
    exposure of the latent slow difference.
 
-Next step should not tune another scalar on these 17 residual outcomes. A
-stronger prospective direction is to preregister a canonical **shared-context
-probe family** and measure an observability profile (minimum radius, exposure
-fraction over probe directions, owner diversity on a fixed shell) from the
-current state alone. Only after that probe family is fixed independently should
-fresh roots be considered.
+The canonical shared-context observability probe family was frozen **before**
+the spent-profile audit:
+
+- contract: `docs/experiments/EI-BASIN-003-shared-context-probe-contract-v1.md`;
+- freeze commit: `0324fa4 Freeze shared-context observability probes`.
+
+It uses the SVD basis of the centered 64-handle coordinate matrix, retains all
+singular directions above `1e-10 * sigma_0`, and probes both signs. All 16
+geometrically dormant spent states have decision-relevant rank **48**, giving
+96 canonical shared-context rays each.
+
+The spent observability audit is complete:
+
+- audit: `experiments/ei_basin003_context_observability.py`;
+- result: `docs/experiments/EI-BASIN-003-context-observability-spent-v1.md`;
+- raw: `runs/ei-basin003-context-observability-spent-v1/`;
+- commit: `7caa711 Audit EI-BASIN-003 context observability`.
+
+The one known next-step re-expression state is radially compressed across the
+predeclared canonical profile: `R_axis=0.005505` ranks **1 / 16**; finite-ray
+q10/q25/q50/q75 each rank **1 / 16** by smaller radius, and q90 ranks **2 / 16**.
+Its finite-ray fraction ranks only **14 / 16**, and its large-shell exposure
+fractions are not exceptional (8x rank 6 / 16, 16x rank 7 / 16). The useful
+development-set signal is therefore broad **radial compression**, not simply
+more exposed directions.
+
+The re-expression state's finite-ray median is **q50=0.328510**. This q50 was
+chosen as the primary held-out predictor because it summarizes the broad radial
+profile rather than one extreme ray. That choice is explicitly development-
+informed and is now frozen before fresh data.
+
+A held-out EI-BASIN-004 contract is now preregistered but **NOT RUN**:
+
+- `docs/experiments/EI-BASIN-004-context-observability-preregister-v1.md`;
+- commit: `ffc208b Preregister EI-BASIN-004 context observability`.
+
+The fresh contract freezes four new 32-world block bases, 16 natural future
+environments, one dormant silent state maximum per world, and 32 independent
+shared-wash context probes per selected state. The primary test is a one-sided
+state-level Spearman association between pre-intervention canonical finite-ray
+q50 and independent wash re-expression rate, using 100,000 deterministic
+permutations. Population gate: >=12 primary dormant states from >=3 blocks;
+otherwise INCONCLUSIVE with no extra roots. Secondary observability components
+cannot rescue primary NO-SUPPORT.
+
+Do not generate EI-BASIN-004 data unless continuing from the frozen
+`ffc208b` contract without changing its roots, namespaces, state-selection rule,
+probe count, primary predictor, or support rule.
 
 ---
 
