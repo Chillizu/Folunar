@@ -3,7 +3,7 @@
 Updated: 2026-09-24
 Working directory: `/home/data/Projects/Folunar`
 Branch: `main`
-Latest research-result commit: `116d39f Trace EI-BASIN-003 crossing-coordinate dynamics`
+Latest research-result commit: `c52b210 Audit EI-BASIN-003 post-split amplification`
 
 This is the short execution handoff for the next conversation.
 `CURRENT_STATUS.md` remains the long evidence history.
@@ -718,9 +718,54 @@ retrospectively exact here, but previous-step clearance is not a clean
 prospective predictor. Do not turn it into a fresh formal threshold from these
 spent outcomes.
 
-Next high-information question: characterize the post-split amplification of
-the 11 owner-divergent futures, especially why only 4 alter capture, before
-considering any fresh prospective contract.
+The post-split amplification audit is now complete.
+
+Files:
+
+- audit: `experiments/ei_basin003_post_split_amplification.py`;
+- result: `docs/experiments/EI-BASIN-003-post-split-amplification-spent-v1.md`;
+- raw: `runs/ei-basin003-post-split-amplification-spent-v1/`.
+
+Important correction: the seven owner splits with zero capture difference were
+not necessarily dynamically absorbed. `capture_duration` counts only the
+initial consecutive selected-owner streak. Across all 11 owner-divergent
+futures, capture differs iff every pre-split step is selected-owner on both
+branches and exactly one branch remains selected-owner at the first split.
+This gate matches **11 / 11** cases: true in all 4 capture-residual futures and
+0 / 7 capture-neutral splits.
+
+Capture impact therefore is a metric gate, not a generic persistence label.
+The four capture-residual futures themselves range from only 1/8 or 1/6
+post-split owner divergence to 7/7 persistent divergence; capture-neutral
+cases can remain different for every remaining step.
+
+The first owner split usually does strongly amplify the latent slow-state
+difference. From the split decision to the next decision, slow separation
+increases by median **22.33x**, range **1.11x-31.57x**, with **10 / 11** cases
+above 10x. This comes after different owner-specific chapters are applied.
+
+Large latent amplification is not sufficient for behavioral persistence. Four
+cases immediately choose the same owner again despite gains up to **27.17x**.
+At the following decision, all 7 / 7 immediately persistent cases still have
+a full owner-changing boundary inside the pair endpoints, while all 4 / 4
+immediately reconverged cases do not. This is contemporaneous geometry, not a
+prospective threshold.
+
+Current mechanism should therefore separate three layers:
+
+1. capture-metric impact — whether the first split interrupts the initial
+   selected-owner streak asymmetrically;
+2. latent-state amplification — owner-specific chapter feedback usually
+   magnifies the slow difference strongly;
+3. behavioral persistence — later full decision-envelope geometry determines
+   whether that latent separation remains behaviorally active, goes silent,
+   or reappears.
+
+Next high-information spent-root diagnostic: inspect the owner-specific chapter
+write geometry at the first split, especially projections of the induced slow
+write difference onto subsequent owner-decision boundary normals. Keep this
+descriptive until a compact prospective quantity can be specified without
+selecting it from the 11 residual outcomes.
 
 ---
 
