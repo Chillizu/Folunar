@@ -3,7 +3,7 @@
 Updated: 2026-09-24
 Working directory: `/home/data/Projects/Folunar`
 Branch: `main`
-Latest research-result commit: `1a76938 Probe stronger EI-BASIN-003 cross-chart matching`
+Latest research-result commit: `ef7a7f9 Audit EI-BASIN-003 cross-chart local landscape`
 
 This is the short execution handoff for the next conversation.
 `CURRENT_STATUS.md` remains the long evidence history.
@@ -633,10 +633,50 @@ sufficient global state coordinate. Do not interpret the small numerical
 change from the prior cross-chart probe as an effect size, because the stronger
 constraints induce a different projected direction.
 
-Next high-information spent-root question: inspect the **runner-up margins /
-local score landscape** before adding another trajectory experiment. First
-measure how many additional independent score-margin constraints can be
-matched across opposite charts while preserving reasonable locality.
+The local score-landscape dimensionality audit is now complete on the same spent roots.
+
+Files:
+
+- geometry: `experiments/ei_basin003_cross_chart_landscape.py`;
+- H=8: `experiments/ei_basin003_cross_chart_landscape_trajectory.py`;
+- residual forensic: `experiments/ei_basin003_cross_chart_landscape_residual.py`;
+- result: `docs/experiments/EI-BASIN-003-cross-chart-landscape-spent-v1.md`.
+
+The slow state is 49-dimensional. Additional nearby non-active handle scores
+can be matched through **k=45** in all 114 eligible worlds; the resulting
+constraint rank is 48. At **k=46**, rank becomes 49 and the crossing projection
+collapses to numerical zero in all 114 worlds. This is an algebraic saturation
+point, not a behavioral threshold.
+
+Matching the broader landscape removes most of the earlier H=8 divergence:
+
+- top-score-only capture abs diff: **0.33991 / 8**;
+- k=40: **0.07237 / 8**;
+- k=44: **0.04386 / 8**;
+- k=45: **0.04386 / 8**.
+
+At k=45, occupancy abs diff is **0.02632 / 8**, first-owner diff **0.44%**,
+and owner-sequence Hamming **1.21%**. Only 4 / 456 futures retain nonzero
+capture difference.
+
+Residual forensics are strongly localized to the active crossing set: all four
+capture-residual futures first split on crossing-active handles; across all 11
+owner-divergent futures, 9 first split crossing-active -> crossing-active, one
+matched-extra -> crossing-active, and one unmatched-extra -> unmatched-extra.
+The four capture-residual pairs are highly local (~1.0%-2.3% perturbation/slow)
+and are not the near-degenerate projection cases.
+
+Current interpretation: a broad local score landscape explains most
+cross-chart behavioral divergence. The remaining rare residual is concentrated
+in the one-dimensional max-identity crossing coordinate that cannot be matched
+away while preserving opposite charts. This is exploratory and does not yet
+establish chart identity as an independently causal variable.
+
+Next high-information spent-root step: targeted crossing-coordinate dynamics.
+With the k=45 landscape controls fixed, track signed crossing margin through
+the matched washes and test whether pre-divergence margin evolution explains
+the rare residual futures. Do not define a prospective threshold from the
+residual outcomes themselves.
 
 ---
 
