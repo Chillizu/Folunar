@@ -3,7 +3,7 @@
 Updated: 2026-09-24
 Working directory: `/home/data/Projects/Folunar`
 Branch: `main`
-Latest research-result commit: `e248837 Audit EI-BASIN-003 silent-memory regime`
+Latest research-result commit: `bb14529 Audit EI-BASIN-003 context sensitivity`
 
 This is the short execution handoff for the next conversation.
 `CURRENT_STATUS.md` remains the long evidence history.
@@ -857,11 +857,54 @@ Current descriptive silent-memory modes are therefore:
 Only one direct re-expression event exists, so this is mechanistic evidence,
 not a frequency estimate or prospective rule.
 
-Next high-information direction: define a state-only **context sensitivity**
-quantity for owner-equal pairs — how much shared fast-midpoint motion is needed
-to reach a different-owner endpoint configuration while slow separation is
-held fixed — then test it retrospectively across all silent transitions before
-considering fresh formal roots.
+The state-only context-sensitivity audit is now complete.
+
+Files:
+
+- audit: `experiments/ei_basin003_context_sensitivity.py`;
+- result: `docs/experiments/EI-BASIN-003-context-sensitivity-spent-v1.md`;
+- raw: `runs/ei-basin003-context-sensitivity-spent-v1/`.
+
+Define a local shared-context susceptibility radius `R_ctx`: hold the two slow
+states fixed, replace branch fast states by their shared fast midpoint, and find
+the smallest validated shared-fast displacement that makes endpoint owners
+differ. If the shared midpoint already exposes different owners, classify the
+state as fast-masked and set `R_ctx=0`.
+
+Among the 17 silent transitions, 1 is fast-masked and 16 are geometrically
+dormant. The single dormant state that re-expresses on the next step has
+`R_ctx = 0.00323757`, rank **1 / 16**. The other 15 have minimum **0.0233407**,
+median **0.0488657**, and maximum **0.102755**. With only one positive event,
+this rank separation is descriptive and must not be converted into a cutoff.
+
+A robustness search over all different-owner handle-pair score-tie slabs gives
+the same radii to within max absolute difference **7.13e-10**, so the result is
+not materially dependent on the current-active-handle formulation.
+
+For retrospective validation only, replacing the current shared fast midpoint
+by the actual next shared midpoint while freezing the current two slow states
+matches the actual next owner-equal versus owner-different classification in
+**16 / 16** dormant states. In the one re-expression case, the shared-context
+move has norm **0.17167** versus `R_ctx=0.00323757`; its signed progress along
+the nearest dangerous direction is **0.005694**, about 1.76 radii.
+
+However `R_ctx` is a susceptibility coordinate, not a future-outcome threshold.
+One quiet case also moves farther than its nearest local radius along that
+normal, but the large context move crosses multiple decision cells and ends
+owner-equal again. Full endpoint/path geometry matters for large moves.
+
+Current compact silent-memory description is therefore two-axis:
+
+1. masking mode — fast-masked versus geometrically dormant;
+2. `R_ctx` — state-only distance to the nearest validated shared-context
+   exposure of the latent slow difference.
+
+Next step should not tune another scalar on these 17 residual outcomes. A
+stronger prospective direction is to preregister a canonical **shared-context
+probe family** and measure an observability profile (minimum radius, exposure
+fraction over probe directions, owner diversity on a fixed shell) from the
+current state alone. Only after that probe family is fixed independently should
+fresh roots be considered.
 
 ---
 
