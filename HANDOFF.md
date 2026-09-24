@@ -3,7 +3,7 @@
 Updated: 2026-09-24
 Working directory: `/home/data/Projects/Folunar`
 Branch: `main`
-Latest research-result commit: `d3ec385 Record EI-BASIN-004 held-out result`
+Latest research-result commit: `cf2dfbb Record EI-BASIN-005 held-out support`
 
 This is the short execution handoff for the next conversation.
 `CURRENT_STATUS.md` remains the long evidence history.
@@ -981,6 +981,71 @@ association. The eight fresh primary states are now spent held-out observations.
 Any next validation must be a new preregistered experiment/version with a new
 namespace and sampling plan. It must not be presented as completing or
 extending EI-BASIN-004 v1.
+
+### EI-BASIN-005 controlled observability
+
+EI-BASIN-005 was designed as a new controlled-population validation after the
+EI-BASIN-004 population scarcity failure. Generator development used the spent
+EI-BASIN-004 roots only for state-generation/yield diagnostics and did not
+compute or use the eight EI-BASIN-004 q50/outcome associations.
+
+Development:
+
+- `f033f1b Develop controlled dormant-state generator`;
+- 76 dormant states on spent development roots, balanced 22/18/19/17 across
+  blocks;
+- 76/76 passed canonical primary profile eligibility.
+
+Preregistration and implementation:
+
+- `970d1dd Preregister EI-BASIN-005 controlled observability`;
+- `0fb0bc3 Implement EI-BASIN-005 held-out runner`.
+
+EI-BASIN-005 has now been run exactly once. **Held-out result: SUPPORT.**
+
+Fresh population:
+
+- 128 worlds total;
+- 111 k=45 geometry-valid, 17 d-norm gated;
+- 95 primary-eligible controlled dormant states;
+- block counts **27 / 21 / 26 / 21**;
+- frozen gate required >=48 total and >=8 in every block, so it passed.
+
+Primary preregistered result:
+
+- X: finite canonical first-exposure radius q50;
+- Y: 32-probe independent shared-wash re-expression rate;
+- Spearman rho = **-0.4575774124**;
+- block-stratified permutations = **100,000**;
+- extreme permutations = **0**;
+- corrected one-sided p = **9.9999e-06**;
+- frozen verdict = **SUPPORT**.
+
+Outcome re-expression rate ranges 0..1, median **0.34375**, mean **0.42829**.
+Secondary associations are descriptive only; R_ctx and R_axis are also
+negative, while finite-ray fraction and broad shell exposure are not similarly
+aligned. This remains consistent with a radial observability interpretation,
+but secondary metrics do not alter the primary verdict.
+
+Integrity is green: EI-008 unchanged; canonical probe contract unchanged;
+EI-BASIN-005 preregistration unchanged; fresh roots and conditioning/probe
+namespaces disjoint from prior families; **294 / 294** tests pass.
+
+Files:
+
+- result: `docs/experiments/EI-BASIN-005-controlled-observability-result-v1.md`;
+- raw: `runs/ei-basin005-controlled-observability-heldout-v1/`.
+
+Interpretation boundary: SUPPORT applies only to the controlled dormant-memory
+population. It validates q50 as a state-only predictor of independent
+shared-context re-expression rate under this controlled mechanism. It does not
+estimate natural frequency, does not rescue EI-BASIN-003, does not change
+EI-BASIN-004 from INCONCLUSIVE, and does not support anthropomorphic claims.
+
+Next high-information direction: do not simply repeat q50 on another similar
+controlled population. Test transfer across a genuinely different context
+intervention family or an independently defined memory-generation regime under
+a new preregistration and fresh namespace.
 
 ---
 
