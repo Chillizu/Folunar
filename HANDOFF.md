@@ -3,7 +3,7 @@
 Updated: 2026-09-24
 Working directory: `/home/data/Projects/Folunar`
 Branch: `main`
-Latest research-result commit: `b4e2ab4 Record EI-BASIN-003 cross-chart actual-G probe`
+Latest research-result commit: `1a76938 Probe stronger EI-BASIN-003 cross-chart matching`
 
 This is the short execution handoff for the next conversation.
 `CURRENT_STATUS.md` remains the long evidence history.
@@ -597,10 +597,46 @@ alone is causal; local gradient and the surrounding slow-score geometry also
 change across the matched states.
 
 Therefore do **not** preregister a fresh global-G-equivalence contract from
-this line. The next high-information spent-root question is stronger
-cross-chart matching: hold actual `G`, perturbation norm, selected-owner max
-score, and strongest-other max score separately fixed, then test whether the
-remaining chart/gradient change still carries H=8 divergence.
+this line.
+
+The stronger cross-chart top-score match is now also complete:
+
+- scripts:
+  `experiments/ei_basin003_cross_chart_topscore.py` and
+  `experiments/ei_basin003_cross_chart_topscore_trajectory.py`;
+- result:
+  `docs/experiments/EI-BASIN-003-cross-chart-topscore-spent-v1.md`;
+- raw:
+  `runs/ei-basin003-cross-chart-topscore-feasibility-spent-v1/` and
+  `runs/ei-basin003-cross-chart-topscore-trajectory-spent-v1/`.
+
+It separately matches actual selected-owner max score, actual strongest-other
+max score, actual `G`, and perturbation norm across different charts.
+Feasibility remains **114 / 114**, with maximum score/G/norm residuals below
+`5e-16` and the same locality profile as the prior construction.
+
+H=8 divergence also remains:
+
+- capture abs diff **0.33991 / 8**, 95% **[0.20395,0.48904]**;
+- occupancy abs diff **0.41009 / 8**, 95% **[0.27851,0.55702]**;
+- first-owner diff **14.69%**;
+- owner-sequence Hamming **14.47%**;
+- <=10% locality subset capture diff **0.44792 / 8** over 72 worlds.
+
+The dominant 105 `other_owner_pool` crossings still carry the divergence;
+the 9 `selected_owner` worlds still have zero capture difference but remain too
+small for a positive equivalence claim.
+
+This rules out a simple unmatched common-mode top-score level as the main
+explanation. Scalar `G` plus the two active top-score values are still not a
+sufficient global state coordinate. Do not interpret the small numerical
+change from the prior cross-chart probe as an effect size, because the stronger
+constraints induce a different projected direction.
+
+Next high-information spent-root question: inspect the **runner-up margins /
+local score landscape** before adding another trajectory experiment. First
+measure how many additional independent score-margin constraints can be
+matched across opposite charts while preserving reasonable locality.
 
 ---
 
