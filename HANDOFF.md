@@ -3,7 +3,7 @@
 Updated: 2026-09-24
 Working directory: `/home/data/Projects/Folunar`
 Branch: `main`
-Latest research-result commit: `7caa711 Audit EI-BASIN-003 context observability`
+Latest research-result commit: `d3ec385 Record EI-BASIN-004 held-out result`
 
 This is the short execution handoff for the next conversation.
 `CURRENT_STATUS.md` remains the long evidence history.
@@ -944,9 +944,43 @@ permutations. Population gate: >=12 primary dormant states from >=3 blocks;
 otherwise INCONCLUSIVE with no extra roots. Secondary observability components
 cannot rescue primary NO-SUPPORT.
 
-Do not generate EI-BASIN-004 data unless continuing from the frozen
-`ffc208b` contract without changing its roots, namespaces, state-selection rule,
-probe count, primary predictor, or support rule.
+EI-BASIN-004 v1 has now been run exactly once under the frozen `ffc208b`
+contract. **Result: INCONCLUSIVE** because the preregistered population gate
+failed.
+
+Files:
+
+- runner: `experiments/ei_basin004_context_observability.py`;
+- result: `docs/experiments/EI-BASIN-004-context-observability-result-v1.md`;
+- raw: `runs/ei-basin004-context-observability-heldout-v1/`.
+
+Fresh population:
+
+- 128 worlds total;
+- geometry: 107 `ok`, 20 `d_norm_gate`, 1 `identity_or_numeric_guard`;
+- primary dormant states: **8**;
+- contributing blocks: **all 4**;
+- frozen gate required >=12 states from >=3 blocks.
+
+The block condition passed but 8 < 12, so the run is **INCONCLUSIVE**. Per the
+preregistration, the primary Spearman/permutation test was not run
+(`primary=null`) and secondary associations were left empty. Do not compute or
+interpret post-hoc associations from the eight stored X/Y values, change the
+state-selection rule, relax the gate, or add roots/probes to EI-BASIN-004 v1.
+
+Seed integrity was fully green: fresh roots, natural futures, and probe seeds
+are mutually disjoint where required and disjoint from spent EI-BASIN-003
+future namespaces. The frozen probe contract, preregistration, and EI-008
+candidate were unchanged at run start.
+
+Interpretation: this is specifically a **population-generation scarcity**
+result under the frozen natural silent-state generator. It is neither SUPPORT
+nor NO-SUPPORT for the q50 -> independent shared-wash re-expression
+association. The eight fresh primary states are now spent held-out observations.
+
+Any next validation must be a new preregistered experiment/version with a new
+namespace and sampling plan. It must not be presented as completing or
+extending EI-BASIN-004 v1.
 
 ---
 
