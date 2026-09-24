@@ -3,7 +3,7 @@
 Updated: 2026-09-24
 Working directory: `/home/data/Projects/Folunar`
 Branch: `main`
-Latest research-result commit: `ef7a7f9 Audit EI-BASIN-003 cross-chart local landscape`
+Latest research-result commit: `116d39f Trace EI-BASIN-003 crossing-coordinate dynamics`
 
 This is the short execution handoff for the next conversation.
 `CURRENT_STATUS.md` remains the long evidence history.
@@ -672,11 +672,55 @@ in the one-dimensional max-identity crossing coordinate that cannot be matched
 away while preserving opposite charts. This is exploratory and does not yet
 establish chart identity as an independently causal variable.
 
-Next high-information spent-root step: targeted crossing-coordinate dynamics.
-With the k=45 landscape controls fixed, track signed crossing margin through
-the matched washes and test whether pre-divergence margin evolution explains
-the rare residual futures. Do not define a prospective threshold from the
-residual outcomes themselves.
+The targeted k=45 crossing-coordinate dynamics audit is now complete.
+
+Files:
+
+- experiment: `experiments/ei_basin003_crossing_coordinate_dynamics.py`;
+- result: `docs/experiments/EI-BASIN-003-crossing-coordinate-dynamics-spent-v1.md`;
+- raw: `runs/ei-basin003-crossing-coordinate-dynamics-spent-v3/`.
+
+The original challenger-minus-incumbent crossing margin is not sufficient:
+only 4 / 11 owner-divergent futures straddle that original boundary at the
+actual divergence step, and only 1 / 11 does so strictly beforehand.
+
+The complete 64-handle full-score owner envelope gives a cleaner mechanism.
+Represent each matched pair as `midpoint +/- half_difference`; the exact upper
+envelope along that line gives the nearest owner-changing boundary in units
+where the pair endpoints are at t=-1 and t=+1. All **11 / 11** owner-divergent
+futures have an owner boundary at |t|<=1 on the actual divergence step.
+
+For the nine delayed divergences, the previous-step owner-boundary distance is
+usually not small (median **21.31**, range **1.12-167.77**). A decomposition of
+the transition into the divergence step is decisive:
+
+- updating the shared midpoint while freezing the prior residual puts the
+  owner boundary inside the endpoints in **9 / 9** cases;
+- updating only the residual while freezing the prior midpoint does so in
+  **0 / 9** cases;
+- the residual norm ratio and direction cosine both have medians ~**1.000**
+  over those transitions (minimum ~0.9943).
+
+Control: across **3127** owner-stable transitions, midpoint-only boundary entry
+occurs **0 / 3127** times.
+
+Current mechanism: the broad local score landscape fixes most behavior; the
+remaining one-dimensional slow difference acts as a narrow persistent
+susceptibility direction. Shared future dynamics move the common full-state
+midpoint through the piecewise owner-decision envelope. Rare divergence occurs
+when a common midpoint update sweeps an owner boundary inside that residual
+half-width. Only 4 / 11 owner divergences alter capture, so later amplification
+remains a separate question.
+
+This favors a **hybrid dynamical** description over a single global scalar
+reaction coordinate. The contemporaneous |t|<=1 boundary condition is
+retrospectively exact here, but previous-step clearance is not a clean
+prospective predictor. Do not turn it into a fresh formal threshold from these
+spent outcomes.
+
+Next high-information question: characterize the post-split amplification of
+the 11 owner-divergent futures, especially why only 4 alter capture, before
+considering any fresh prospective contract.
 
 ---
 
