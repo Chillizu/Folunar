@@ -3,7 +3,7 @@
 Updated: 2026-09-24
 Working directory: `/home/data/Projects/Folunar`
 Branch: `main`
-Current HEAD: `6e49458 Record EI-BASIN-003 local-equivalence no-go`
+Latest research-result commit: `667cfe6 Record EI-BASIN-003 boundary discontinuity probe`
 
 This is the short execution handoff for the next conversation.
 `CURRENT_STATUS.md` remains the long evidence history.
@@ -498,11 +498,52 @@ This closes the spent-root coverage diagnosis: the failed fixed-scale formal
 coverage is exactly explained by max-identity cell boundaries. It does **not**
 rescue the formal 38/40 NO-GO.
 
-The next high-information question is no longer "try a smaller fixed shift".
-Before any fresh namespace is opened, design on spent roots a falsifiable
-**adaptive within-chart vs deliberate boundary-crossing** contract. The goal is
-to test whether chart membership itself predicts H=8 trajectory equivalence,
-rather than merely showing that sufficiently small perturbations are harmless.
+A direct spent-root **boundary-discontinuity** probe has now also been run:
+
+- script:
+  `experiments/ei_basin003_boundary_discontinuity.py`;
+- result:
+  `docs/experiments/EI-BASIN-003-boundary-discontinuity-spent-v1.md`;
+- raw:
+  `runs/ei-basin003-boundary-discontinuity-spent-v1/`.
+
+Design:
+
+`0.85r -> 0.95r | first exact chart boundary | 1.05r -> 1.15r`
+
+along the same limiting branch, where all three adjacent intervals have equal
+width `0.10r`.
+
+All 114 d-norm-eligible worlds satisfy the endpoint identity guard.
+
+The boundary-crossing interval does **not** show a reliable additional H=8
+jump relative to the two same-chart intervals:
+
+- capture cross-minus-side mean **+0.02193**,
+  95% bootstrap **[-0.05702,+0.10307]**;
+- occupancy **+0.03399**,
+  95% **[-0.01645,+0.09430]**;
+- first-owner **+0.01316**,
+  95% **[-0.00658,+0.03509]**;
+- next-same **0.00000**,
+  95% **[-0.01096,+0.01096]**.
+
+Post-hoc locality caps down to maximum perturbation/slow <=10% do not reveal a
+hidden stable positive boundary jump.
+
+Interpretation update:
+
+`G(s)=max(selected-owner scores)-max(other-owner scores)` is continuous and
+piecewise affine. Max-identity boundaries are **gradient kinks / local-chart
+changes**, not established dynamical discontinuities.
+
+Therefore do **not** open a fresh boundary-discontinuity contract.
+
+The next high-information spent-root question is instead **cross-chart
+actual-G matching**: find states from different max-identity charts with the
+same actual piecewise owner gap `G(s)`, then test whether H=8 trajectories
+remain equivalent. Only if that is feasible and falsifiable should a new fresh
+namespace be preregistered.
 
 ---
 
