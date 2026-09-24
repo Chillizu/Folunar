@@ -3,7 +3,7 @@
 Updated: 2026-09-24
 Working directory: `/home/data/Projects/Folunar`
 Branch: `main`
-Latest research-result commit: `d80f4b8 Trace EI-BASIN-003 chapter-write geometry`
+Latest research-result commit: `e248837 Audit EI-BASIN-003 silent-memory regime`
 
 This is the short execution handoff for the next conversation.
 `CURRENT_STATUS.md` remains the long evidence history.
@@ -813,11 +813,55 @@ consolidated into a much larger slow-state re-encoding through coupled common
 and differential writes. From there, accumulated state history supports later
 persistence, behavioral silence, or re-expression.
 
-Next high-information direction: characterize the **silent-memory regime** —
-how much amplified slow difference survives behavioral reconvergence, how it
-aligns with future decision normals, and which shared future inputs make it
-behaviorally visible again. Keep this spent-root/descriptive until a compact
-pre-outcome variable can be stated independently.
+The silent-memory audit is now complete.
+
+Files:
+
+- audit: `experiments/ei_basin003_silent_memory.py`;
+- result: `docs/experiments/EI-BASIN-003-silent-memory-spent-v1.md`;
+- raw: `runs/ei-basin003-silent-memory-spent-v1/`.
+
+Across the 11 residual futures there are **17** post-first-split transitions
+whose current owner decisions have reconverged. Their latent slow separation is
+usually substantial: median **0.54010**, range **0.03872-0.89335**.
+Behavioral equality therefore does not imply state equality.
+
+The shared same-owner chapter usually preserves this memory: median
+post/pre slow-separation ratio **0.999993**, with 14 / 17 retaining >=90% and
+12 / 17 retaining >=99%. The matched wash changes slow separation by numerical
+zero in **17 / 17** silent transitions.
+
+There is one direct re-expression event (root 242023899, environment 1,
+step 4 -> 5). Slow separation remains exactly **0.3460408** before chapter,
+after chapter, and after wash; chapter write difference is exactly zero. The
+owner-boundary distance moves **1.097 -> 1.610** under the shared chapter, then
+**1.610 -> 0.848** under the matched wash. The next decision becomes [7,3].
+Equalizing the two fast branches to their shared fast midpoint still gives
+[7,3], so branch-specific fast difference is not required. The re-expression
+is best described as shared fast-midpoint/context motion exposing an already
+preserved slow difference.
+
+A second silent case (root 243003907, env 2, step 6) shows **fast masking**:
+actual owners are [4,4], but replacing the branch-specific fast states by their
+shared midpoint with the same slow states gives [2,4]. Thus a latent slow
+difference can already be decision-relevant yet remain behaviorally hidden by
+transient fast state.
+
+Current descriptive silent-memory modes are therefore:
+
+1. geometric dormancy — slow difference survives inside one owner-decision
+   region until shared context moves a boundary across it;
+2. fast masking — slow difference would express under a shared fast midpoint,
+   but branch-specific fast state makes actual behavior coincide.
+
+Only one direct re-expression event exists, so this is mechanistic evidence,
+not a frequency estimate or prospective rule.
+
+Next high-information direction: define a state-only **context sensitivity**
+quantity for owner-equal pairs — how much shared fast-midpoint motion is needed
+to reach a different-owner endpoint configuration while slow separation is
+held fixed — then test it retrospectively across all silent transitions before
+considering fresh formal roots.
 
 ---
 
