@@ -1,9 +1,9 @@
 # HANDOFF.md — Folunar active research handoff
 
-Updated: 2026-09-22
+Updated: 2026-09-24
 Working directory: `/home/data/Projects/Folunar`
 Branch: `main`
-Current implementation HEAD before EI-BASIN-003 result commit: `8a5a0b2 Implement frozen EI-BASIN-003 equivalence audit`
+Current HEAD: `6e49458 Record EI-BASIN-003 local-equivalence no-go`
 
 This is the short execution handoff for the next conversation.
 `CURRENT_STATUS.md` remains the long evidence history.
@@ -433,9 +433,113 @@ spent formal roots:
 Only if that spent-root feasibility supports a new falsifiable claim should a
 new formal namespace be preregistered.
 
+### Piecewise reaction-chart audit — active exploratory frontier
+
+Two exploratory scripts now exist on the spent 240M–243M formal roots:
+
+- `experiments/ei_basin003_chart_sweep.py`
+  — geometry-only chart coverage versus target-gap shift;
+- `experiments/ei_basin003_chart_trajectory_sweep.py`
+  — full H=8 trajectory equivalence versus target-gap shift.
+
+Geometry-only sweep completed at orthogonal scale 5:
+
+| target-gap shift | chart coverage | coverage after d-norm gate | ok worlds |
+| --- | ---: | ---: | ---: |
+| 0.005 | 82.81% | 92.98% | 106 |
+| 0.010 | 73.44% | 82.46% | 94 |
+| 0.015 | 68.75% | 77.19% | 88 |
+| 0.020 | 58.59% | 65.79% | 75 |
+| 0.025 | 51.56% | 57.89% | 66 |
+| 0.030 | 44.53% | 50.00% | 57 |
+
+The coverage trend is monotonic: reducing the local target-gap shift sharply
+increases same-chart coverage while keeping EI-008 unchanged.
+
+Completed corrected H=8 spent-root trajectory points:
+
+| shift | eligible | coverage | mean matched ± capture abs diff / 8 |
+| ---: | ---: | ---: | ---: |
+| 0.005 | 106 | 82.81% | 0.014151 |
+| 0.010 | 94 | 73.44% | 0.017730 |
+| 0.015 | 88 | 68.75% | 0.053504 |
+| 0.020 | 75 | 58.59% | 0.035556 |
+| 0.030 | 57 | 44.53% | 0.049710 |
+
+The 0.005 / 0.010 / 0.015 / 0.020 runs now all use the corrected exploratory
+trajectory script, which synchronizes the target-gap shift in both the formal
+module and the reporting-only equal-gap module. Corrected 0.010 / 0.020 reruns
+reproduce the old trajectory numbers while restoring exact orthogonality checks.
+
+The within-chart trajectory difference stays small, but is **not strictly
+monotonic** in radius: 0.015 is looser than 0.020. Therefore the evidence
+supports a piecewise local-chart interpretation, not a simple law that smaller
+radius always implies tighter trajectory equivalence.
+
+An exact affine chart-radius audit now also exists:
+
+- `experiments/ei_basin003_chart_radius.py`;
+- result:
+  `docs/experiments/EI-BASIN-003-piecewise-reaction-chart-spent-v1.md`;
+- raw:
+  `runs/ei-basin003-chart-radius-spent-v1/`.
+
+On the 114 d-norm-eligible spent worlds:
+
+- all 114 have a finite chart radius;
+- mean radius **0.0379967**, median **0.0304819**;
+- limiting crossing comes from the competing-owner pool in **105/114** worlds;
+- the analytic first-crossing radius predicts the observed
+  `ok / along_cell_cross / orth_cell_cross / d_norm_gate` reason on
+  **768/768** world×shift comparisons;
+- observed reason accuracy is **1.000**, with zero mismatch examples.
+
+This closes the spent-root coverage diagnosis: the failed fixed-scale formal
+coverage is exactly explained by max-identity cell boundaries. It does **not**
+rescue the formal 38/40 NO-GO.
+
+The next high-information question is no longer "try a smaller fixed shift".
+Before any fresh namespace is opened, design on spent roots a falsifiable
+**adaptive within-chart vs deliberate boundary-crossing** contract. The goal is
+to test whether chart membership itself predicts H=8 trajectory equivalence,
+rather than merely showing that sufficiently small perturbations are harmless.
+
 ---
 
-## 9. Repository checks
+## 9. Miodesk connector/schema snapshot
+
+Snapshot updated from this active ChatGPT conversation on **2026-09-24**.
+
+Miodesk status:
+
+- version: `0.2.1-dev`;
+- platform: `linux/amd64`;
+- workspace: `/home`;
+- endpoint: `http://127.0.0.1:8787/mcp`;
+- remote mode: `local`;
+- tunnel: `openai`.
+
+The model-facing schema in this conversation now exposes the unified interface:
+
+- `exec_command`
+- `write_stdin`
+- `read`
+- `search`
+- `list`
+- `write`
+- `edit`
+- `delete`
+- `context`
+- `status`
+
+The legacy `command / command_start / command_poll / command_cancel` surface
+is no longer the model-facing schema here. This is the first direct
+post-maintenance confirmation in a fresh conversation that the latest Miodesk
+schema propagated through the ChatGPT connector.
+
+---
+
+## 10. Repository checks
 
 Use:
 
@@ -455,7 +559,7 @@ Current deterministic regression baseline before the EI-BASIN-003 formal run:
 
 ---
 
-## 10. Interpretation boundary
+## 11. Interpretation boundary
 
 The strongest defensible controlled story is:
 
