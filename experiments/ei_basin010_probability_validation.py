@@ -271,19 +271,43 @@ def _calibration_fit(counts, probabilities):
             FUTURE_ENVIRONMENTS * pred - counts
         )
 
+    start = np.array([0.0, 1.0], dtype=float)
     result = minimize(
         objective,
-        np.array([0.0, 1.0], dtype=float),
+        start,
         jac=gradient,
         method="BFGS",
         options={"gtol": 1e-10, "maxiter": 1000},
     )
-    if not result.success and np.linalg.norm(result.jac) > 1e-7:
-        raise RuntimeError(f"calibration fit failed: {result.message}")
+
+    method = "BFGS"
+    if not result.success or not np.all(np.isfinite(result.x)):
+        fallback = minimize(
+            objective,
+            np.asarray(result.x if np.all(np.isfinite(result.x)) else start),
+            jac=gradient,
+            method="L-BFGS-B",
+            options={"maxiter": 2000, "ftol": 1e-15, "gtol": 1e-10},
+        )
+        if fallback.success and np.all(np.isfinite(fallback.x)):
+            result = fallback
+            method = "L-BFGS-B"
+
+    if not np.all(np.isfinite(result.x)):
+        return {
+            "fit_status": "failed",
+            "method": method,
+            "intercept": None,
+            "slope": None,
+            "message": str(result.message),
+        }
 
     return {
+        "fit_status": "ok" if result.success else "approximate",
+        "method": method,
         "intercept": float(result.x[0]),
         "slope": float(result.x[1]),
+        "message": str(result.message),
     }
 
 
