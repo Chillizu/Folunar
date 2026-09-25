@@ -1,9 +1,10 @@
 # HANDOFF.md — Folunar active research handoff
 
-Updated: 2026-09-25
+Updated: 2026-09-26
 Working directory: `/home/data/Projects/Folunar`
 Branch: `main`
 Latest research-result commit: `5e92ebc Record EI-BASIN-015 boundary-coordinate support`
+Latest scope/model-freeze commit: `69be9c7 Develop natural boundary observational models`
 
 This is the short execution handoff for the next conversation.
 `CURRENT_STATUS.md` remains the long evidence history.
@@ -1842,21 +1843,115 @@ causal outcome bank. It is therefore no longer merely a spent/post-hoc
 candidate; it is a **prospectively validated reaction-coordinate candidate**
 for this frozen architecture/process.
 
-Next high-information phase: test **scope and sufficiency**, not another
-same-family threshold/angle replication. Candidate directions are:
+Scope / sufficiency spent diagnostic then completed in:
 
-- fresh observational prediction by `R_B` without intervention;
-- whether fewer calibration contexts preserve prospective validity;
-- whether `R_B` transfers across pool sizes / memory-generation regimes;
-- fresh predictive comparison of q50 vs `R_B` vs their combination.
+`69be9c7 Develop natural boundary observational models`
 
-Any such phase must be separately developed and preregistered.
+Files:
+
+- `experiments/ei_basin015_natural_observational_scope.py`
+- `docs/experiments/EI-BASIN-015-natural-observational-scope-v1.md`
+- `docs/experiments/EI-BASIN-016-fixed-observational-models-v1.json`
+- raw: `runs/ei-basin015-boundary-coordinate-heldout-v1/natural_observational_scope_v1.json`
+
+Population:
+
+- frozen EI-BASIN-015 Stage-1 population: **256 worlds**;
+- untreated natural dormant states: **192**;
+- q50-eligible: **192 / 192**;
+- block counts: **46 / 52 / 48 / 46**.
+
+Untreated natural boundary coordinate:
+
+    B_nat = mean across the frozen 16 EI-BASIN-015 calibration contexts
+            of the dormant pair's weaker-branch signed distance to the
+            strongest different-owner decision boundary
+
+No slow rotation/intervention is applied.
+
+Untreated future uses the frozen EI-BASIN-015 outcome namespace:
+
+- 16 matched natural environments;
+- H=4;
+- shared washes within the dormant pair;
+- ordinary same-owner chapters;
+- first owner divergence = re-expression.
+
+Rank associations on the 192 spent natural states:
+
+- `B_nat` mean vs future re-expression: **rho = -0.65798**;
+- `B_nat` minimum vs future re-expression: **rho = -0.54998**;
+- canonical q50 vs future re-expression: **rho = -0.40449**.
+
+Fixed model family uses inherited baseline controls:
+
+- `log(slow_separation)`;
+- discovery step;
+- prior owner-divergent step count.
+
+Leave-one-block-out proper scoring:
+
+- baseline log loss **0.60376**, Brier **0.21124**;
+- baseline + q50: log loss **0.56411**, Brier **0.19047**;
+- baseline + `B_nat`: log loss **0.47546**, Brier **0.15691**;
+- baseline + q50 + `B_nat`: log loss **0.47654**, Brier **0.15697**.
+
+Paired CV improvements:
+
+- q50 over baseline: log-loss **+0.03965**, bootstrap95
+  **[+0.00816, +0.07110]**;
+- `B_nat` over baseline: log-loss **+0.12830**, bootstrap95
+  **[+0.08254, +0.17328]**;
+- combo over q50: log-loss **+0.08757**, bootstrap95
+  **[+0.04940, +0.12365]**;
+- combo over boundary-only: log-loss **-0.00108**, bootstrap95
+  **[-0.00587, +0.00362]**.
+
+Therefore the strongest spent/CV scope reading is:
+
+> owner-boundary placement is useful on the original untreated dormant pair,
+> not only as an artificial intervention-selection coordinate. Under this
+> tested linear-logistic family, `B_nat` contains substantial information
+> beyond q50, while no detectable incremental q50 value remains once
+> `B_nat` is present.
+
+This is **not yet fresh sufficiency validation**. The model family and fixed
+coefficients were developed after observing EI-BASIN-015 data.
+
+EI-BASIN-016 candidate models are now frozen in:
+
+`docs/experiments/EI-BASIN-016-fixed-observational-models-v1.json`
+
+They contain four serialized models:
+
+- baseline;
+- baseline + log(q50);
+- baseline + `B_nat`;
+- baseline + log(q50) + `B_nat`.
+
+**Do not refit these models on EI-BASIN-016 fresh validation data.**
+
+Immediate continuation point:
+
+1. develop/preregister a fresh **observational** EI-BASIN-016 population;
+2. freeze new roots + discovery/calibration/outcome namespaces before opening
+   outcomes;
+3. compute untreated natural q50 and `B_nat` using the same definitions;
+4. apply the serialized EI-BASIN-016 models without refitting;
+5. primary questions:
+   - boundary-model proper scoring versus q50-model proper scoring;
+   - combo-model proper scoring versus boundary-only;
+6. interpret failure of combo improvement conservatively as no detected
+   incremental q50 value under this fixed model family, not universal
+   mathematical sufficiency.
+
+Do not reopen EI-BASIN-015 or tune the frozen observational model coefficients.
 
 ---
 
 ## 9. Miodesk connector/schema snapshot
 
-Snapshot updated from this active ChatGPT conversation on **2026-09-24**.
+Snapshot updated from this active ChatGPT conversation on **2026-09-26**.
 
 Miodesk status:
 
