@@ -3,7 +3,7 @@
 Updated: 2026-09-25
 Working directory: `/home/data/Projects/Folunar`
 Branch: `main`
-Latest research-result commit: `f1df300 Record EI-BASIN-011 causal no-support`
+Latest research-result commit: `a6b11ce Record EI-BASIN-012 causal no-support`
 
 This is the short execution handoff for the next conversation.
 `CURRENT_STATUS.md` remains the long evidence history.
@@ -1513,12 +1513,112 @@ but does not prove q50 is a causal mediator.
 File:
 `docs/experiments/EI-BASIN-011-first-wash-washout-diagnostic-v1.md`.
 
-Next high-information causal phase, if pursued: do **not** tune alpha or relax
-EI-BASIN-011. Use a new preregistered design that manipulates or restores
-q50-relevant geometry **after the shared wash and immediately before the
-future decision**, while keeping the latent slow pair fixed and measuring the
-actual decision-time q50 before outcomes. This directly separates washout from
-a genuinely nonmediating/predictive-only q50 interpretation.
+EI-BASIN-012 then executed exactly that stronger **post-wash / decision-time
+causal intervention** without changing the inherited alpha, canonical-ray rule,
+owner-preservation rule or >=5% q50-gap rule.
+
+Development / preregistration / runner:
+
+- `4260b71 Develop EI-BASIN-012 post-wash causal intervention`;
+- `8c30aa5 Preregister EI-BASIN-012 decision-time causal test`;
+- `7e6f715 Implement EI-BASIN-012 decision-time causal runner`.
+
+Frozen design:
+
+- natural dormant-state discovery unchanged;
+- for each state, evaluate 16 candidate future environments;
+- the environment's step-0 shared natural wash happens **before** treatment;
+- only post-wash dormant environments are eligible;
+- apply the inherited symmetric `+/-0.25*q0*d` q50-targeted intervention at the
+  actual decision-time context;
+- both arms must retain the same post-wash owner, bracket q0 and differ by at
+  least 5% q50;
+- state must have >=4 eligible environments;
+- primary uses exactly the first four eligible environment indices;
+- execute the common step-0 owner chapter normally in each arm;
+- follow matched downstream steps 1..3;
+- primary state contrast = `rate_low_q50 - rate_high_q50`;
+- 100,000 one-sided state-level sign-flips.
+
+Geometry-only spent development used all 102 EI-BASIN-011 natural states, not
+only the old pre-wash causal subset:
+
+- 665 / 1632 post-wash environments eligible (**40.75%**);
+- eligible environments/state median **7**;
+- >=4 eligible environments: **72 / 102**;
+- block counts at >=4: **17 / 19 / 14 / 22**;
+- eligible-environment median relative q50 gap **0.242**.
+
+EI-BASIN-012 completed with **NO-SUPPORT**:
+
+- fresh worlds: 128;
+- naturally arising dormant states: **98**;
+- primary causal states: **67**;
+- block counts **17 / 14 / 16 / 20**;
+- frozen gate required >=48 total and >=10/block, so it passed;
+- exclusions: 30 no natural dormant state, 31 fewer than four eligible
+  post-wash intervention environments;
+- selected intervention q50-gap median **0.24220**;
+- low-q50 downstream re-expression mean **0.18657**;
+- high-q50 downstream re-expression mean **0.17164**;
+- mean `low - high` = **+0.0149254**;
+- 100,000 sign-flips;
+- extreme permutations = **20,260**;
+- corrected one-sided p = **0.202608**;
+- frozen verdict = **NO-SUPPORT**.
+
+State-level signs: **4 positive / 61 zero / 2 negative**. Matched selected
+environment discordance was **7 low-only vs 3 high-only**. Those secondary
+counts are directionally positive but cannot rescue the preregistered
+state-level result.
+
+Integrity: EI-008 candidate unchanged; canonical probe contract and
+EI-BASIN-012 preregistration unchanged; fresh discovery/future spaces checked
+disjoint from spent EI-BASIN-004 through EI-BASIN-011; tracked regression suite
+**294 / 294 PASS**. The shared workspace also had **303 / 303** discoverable
+tests passing because an unrelated untracked PTY test file added 9 tests; those
+are not part of the historical tracked baseline.
+
+Files:
+
+- result: `docs/experiments/EI-BASIN-012-postwash-causal-result-v1.md`;
+- raw: `runs/ei-basin012-postwash-causal-heldout-v1/`;
+- result commit: `a6b11ce Record EI-BASIN-012 causal no-support`.
+
+A spent-state step-0 slow-imprint diagnostic was then completed after the
+formal NO-SUPPORT verdict; it is explanatory only:
+
+- commit: `89bb3e3 Diagnose EI-BASIN-012 slow-state imprint`;
+- 67 states x 4 selected environments = **268** treatment comparisons;
+- median corresponding fast-arm distance after the common-owner chapter:
+  **0.3661**;
+- median joint slow-pair low/high arm distance after that chapter:
+  **0.023995**;
+- joint slow-pair arm-distance q90: **0.09598**;
+- exact-zero slow imprint: **41 / 268** environments.
+
+Thus the post-wash treatment remains strong on the fast side but usually writes
+only a small / heterogeneous persistent difference into slow state. This is
+consistent with the weak downstream causal contrast.
+
+Current strongest synthesis: q50 remains a robust **predictive observability
+coordinate** and improves frozen out-of-training probability prediction, but
+two preregistered q50-targeted **fast-context causal interventions** now both
+return NO-SUPPORT. EI-BASIN-011 was confounded by severe first-wash treatment
+washout; EI-BASIN-012 removed that mechanism and still did not support the
+causal claim. The evidence therefore increasingly favors q50 as a readout of
+latent slow-pair / broader decision-landscape geometry rather than a simple
+fast-context scalar mediator.
+
+Next high-information causal phase, if pursued: stop making nearby q50-only
+fast-context treatments. Develop a **slow-geometry intervention** that holds
+slow-separation magnitude approximately fixed while changing the orientation /
+placement of the latent slow pair relative to the frozen decision landscape,
+then prospectively verify q50 change and downstream behavior. Direct slow-state
+intervention carries substantially stronger assumptions and must first undergo
+spent-state feasibility/falsification development before any fresh
+preregistration. It must not be presented as rescuing EI-BASIN-011 or
+EI-BASIN-012.
 
 ---
 
