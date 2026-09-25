@@ -3,7 +3,7 @@
 Updated: 2026-09-25
 Working directory: `/home/data/Projects/Folunar`
 Branch: `main`
-Latest research-result commit: `85bd777 Record EI-BASIN-008 naturalistic support`
+Latest research-result commit: `7f4b513 Record EI-BASIN-009 incremental support`
 
 This is the short execution handoff for the next conversation.
 `CURRENT_STATUS.md` remains the long evidence history.
@@ -1267,13 +1267,99 @@ naturalistic process where differential experience and dormant-state occurrence
 arise from untargeted dynamics. The 102/128 occurrence rate is operational for
 this frozen sampling process only, not a universal natural frequency.
 
-Next high-information phase: test **incremental validity** rather than another
-transfer. Slow-separation magnitude is also predictive in EI-BASIN-008, so a
-new fresh-root preregistration should freeze a small baseline model using simple
-state/history covariates and ask whether adding q50 yields prospective predictive
-improvement. Do not fit or select that baseline post hoc on the 102 spent
-EI-BASIN-008 states; use them only for development and freeze the next model
-before fresh data.
+EI-BASIN-009 then tested **incremental q50 validity** on a new fresh-root
+naturalistic population, asking whether q50 adds information beyond a frozen
+simple baseline rather than merely correlating with slow-state magnitude.
+
+Development:
+
+- `a166b07 Develop EI-BASIN-009 incremental validity test`;
+- frozen reduced baseline: ranked slow separation + ranked discovery step +
+  ranked owner-divergent discovery-step count + block fixed effects;
+- primary statistic: correlation between residualized rank(q50) and residualized
+  rank(Y), i.e. a block-adjusted partial-Spearman-style incremental statistic;
+- one-sided Freedman-Lane residual permutation within block;
+- spent EI-BASIN-008 diagnostic was used only to verify full rank / numerical
+  viability and did not change the baseline after seeing the incremental result.
+
+Preregistration / runner:
+
+- `e6abc61 Preregister EI-BASIN-009 incremental validity`;
+- `5b94c35 Implement EI-BASIN-009 incremental validity runner`.
+
+EI-BASIN-009 has now been run exactly once under the frozen contract.
+**Held-out result: SUPPORT.**
+
+Fresh population:
+
+- 128 worlds total;
+- naturally arising dormant states: **96 / 128**;
+- operational occurrence under the exact 4-pair/16-step process: **0.75**;
+- primary states: **96**;
+- block counts **20 / 27 / 23 / 26**;
+- frozen gate required >=80 total and >=18/block, so it passed;
+- exclusions: 32 `no_natural_dormant_state`; no finite-ray exclusions.
+
+Statistical viability:
+
+- reduced design rank: **7 / 7**;
+- q50 residual norm: **9.4957**;
+- Y residual norm: **7.2702**;
+- q50 retains **0.96915** of its ranked variation after baseline
+  residualization;
+- all frozen viability guards passed.
+
+Primary preregistered result:
+
+- incremental partial rank correlation = **-0.3195291925**;
+- 100,000 within-block Freedman-Lane permutations;
+- extreme permutations = **72**;
+- corrected one-sided p = **0.0007299927**;
+- frozen verdict = **SUPPORT**.
+
+Descriptive nested-model geometry on ranked Y:
+
+- reduced baseline R^2 = **0.44942**;
+- full baseline + q50 R^2 = **0.50563**;
+- incremental R^2 = **+0.05621**.
+
+Raw secondary associations:
+
+- q50 vs future re-expression: rho **-0.31067**;
+- slow separation vs future re-expression: rho **+0.61817**.
+
+Therefore the result is not that q50 dominates slow separation; it is that q50
+still carries significant prospective information after slow separation,
+discovery timing, divergence-history count, and block effects are removed.
+This materially weakens the interpretation that q50 is merely a complicated
+proxy for latent-difference magnitude.
+
+Integrity after completion: EI-008 candidate unchanged; canonical probe
+contract and EI-BASIN-009 preregistration unchanged; fresh roots and discovery /
+future seed spaces disjoint from checked prior namespaces; frozen baseline
+implemented exactly; **294 / 294** tests pass.
+
+Files:
+
+- result: `docs/experiments/EI-BASIN-009-incremental-result-v1.md`;
+- raw: `runs/ei-basin009-incremental-heldout-v1/`;
+- result commit: `7f4b513 Record EI-BASIN-009 incremental support`.
+
+Current strongest claim: in a fresh preregistered naturalistic process, q50 is
+not only prospectively associated with re-expression but adds predictive
+information beyond slow-separation magnitude and simple discovery-history
+covariates. The incremental effect is moderate rather than dominant and should
+not be interpreted as causal mediation or as an optimal predictive model.
+
+Next high-information phase: **fixed-score calibration / proper scoring**.
+Use spent naturalistic populations only for development/training of a compact,
+predeclared probabilistic score; freeze all transforms, coefficients and
+calibration rules before new fresh roots; then evaluate quantitative probability
+quality (for example held-out log loss / Brier score and calibration) rather
+than another rank-correlation test. An alternative later phase is a stronger
+causal intervention that perturbs q50-relevant geometry while approximately
+holding slow-separation magnitude fixed, but that requires a separate causal
+contract.
 
 ---
 
