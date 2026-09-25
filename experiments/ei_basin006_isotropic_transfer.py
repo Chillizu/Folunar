@@ -15,6 +15,7 @@ import time
 import numpy as np
 
 import ei_basin003_context_observability as observability
+import ei_basin003_context_sensitivity as ctxsens
 import ei_basin005_controlled_observability as e5
 from folunar.ei008 import IntrinsicOperatorConsolidation
 from folunar.ei_geom002 import _cached_wash, _cached_wash_vectors
@@ -81,6 +82,78 @@ def _select_dormant_context(pair,written):
                 "dormant_owner":owners[0],
             },None
     return None,{"reason":"no_dormant_context"}
+
+
+def _transfer_observability_profile(pair,written,dormant):
+    life=pair["life"]
+    fast=dormant["fast"]
+    s_old=written["old"].s
+    s_new=written["new"].s
+
+    rdata=ctxsens.radius(fast,s_old,s_new,life)
+    raw_r_ctx=float(rdata["radius"])
+    r_ctx=raw_r_ctx if math.isfinite(raw_r_ctx) and raw_r_ctx>0 else None
+
+    basis,singular,all_singular=observability._canonical_basis(life)
+    ray_rows=[]
+    for axis,vector in enumerate(basis):
+        for sign in (+1,-1):
+            rho=observability._first_ray_exposure(
+                fast,s_old,s_new,float(sign)*vector,life
+            )
+            ray_rows.append({"axis":axis,"sign":sign,"rho":rho})
+
+    finite=[row["rho"] for row in ray_rows if math.isfinite(row["rho"])]
+    r_axis=min(finite) if finite else math.inf
+    quantiles=observability._quantiles(finite)
+
+    shells=None
+    if r_ctx is not None:
+        shells={}
+        for multiplier in observability.SHELL_MULTIPLIERS:
+            radius=multiplier*r_ctx
+            pairs=[]
+            for row in ray_rows:
+                direction=row["sign"]*basis[row["axis"]]
+                pairs.append(observability._decision_pair(
+                    fast+radius*direction,s_old,s_new,life
+                ))
+            exposed=[pair for pair in pairs if pair[0]!=pair[1]]
+            shells[str(multiplier)]={
+                "radius":radius,
+                "exposure_fraction":len(exposed)/len(pairs),
+                "exposed_ray_count":len(exposed),
+                "distinct_ordered_owner_pairs":len(set(pairs)),
+                "distinct_exposed_ordered_owner_pairs":len(set(exposed)),
+            }
+
+    finite_fraction=len(finite)/len(ray_rows)
+    q50=quantiles.get("0.5")
+    return {
+        "R_ctx":r_ctx,
+        "R_ctx_raw":raw_r_ctx,
+        "R_ctx_valid":r_ctx is not None,
+        "profile":{
+            "decision_relevant_rank":int(len(basis)),
+            "singular_values":[float(x) for x in singular],
+            "null_singular_values":[float(x) for x in all_singular[len(basis):]],
+            "ray_count":len(ray_rows),
+            "finite_ray_count":len(finite),
+            "finite_ray_fraction":finite_fraction,
+            "R_axis":r_axis,
+            "R_axis_over_R_ctx":(
+                r_axis/r_ctx if r_ctx is not None and math.isfinite(r_axis) else None
+            ),
+            "rho_quantiles":quantiles,
+            "shells":shells,
+        },
+        "primary_X_q50":float(q50) if q50 is not None else None,
+        "primary_eligible":(
+            finite_fraction>=FINITE_RAY_FRACTION_MIN
+            and q50 is not None
+            and math.isfinite(float(q50))
+        ),
+    }
 
 
 def _isotropic_pulses(pair,written,dormant):
@@ -172,7 +245,7 @@ def _run_world(job):
             },
         }
 
-    obs=e5._observability_profile(pair,written,dormant)
+    obs=_transfer_observability_profile(pair,written,dormant)
     public_profile={k:v for k,v in obs["profile"].items() if k!="rays"}
 
     state={
@@ -186,6 +259,8 @@ def _run_world(job):
         "conditioning_index":dormant["conditioning_index"],
         "dormant_owner":dormant["dormant_owner"],
         "R_ctx":obs["R_ctx"],
+        "R_ctx_raw":obs["R_ctx_raw"],
+        "R_ctx_valid":obs["R_ctx_valid"],
         "observability":public_profile,
         "primary_X_q50":obs["primary_X_q50"],
         "primary_eligible":obs["primary_eligible"],
@@ -268,7 +343,6 @@ def _stratified_permutation(primary_rows):
 
 
 def _secondary(primary_rows):
-    y=[r["primary_state"]["primary_Y_reexpression_rate"] for r in primary_rows]
     metrics={
         "R_ctx":lambda s:s["R_ctx"],
         "R_axis":lambda s:s["observability"]["R_axis"],
@@ -284,10 +358,25 @@ def _secondary(primary_rows):
     }
     out={}
     for name,fn in metrics.items():
-        out[name]={"spearman_rho":_spearman([fn(r["primary_state"]) for r in primary_rows],y)}
+        pairs=[]
+        for row in primary_rows:
+            value=fn(row["primary_state"])
+            if value is not None and math.isfinite(float(value)):
+                pairs.append((float(value),row["primary_state"]["primary_Y_reexpression_rate"]))
+        out[name]={
+            "n":len(pairs),
+            "spearman_rho":(_spearman([x for x,_ in pairs],[y for _,y in pairs]) if len(pairs)>=2 else math.nan),
+        }
     for m in ("1.0","2.0","4.0","8.0","16.0"):
-        x=[r["primary_state"]["observability"]["shells"][m]["exposure_fraction"] for r in primary_rows]
-        out[f"shell_exposure_{m}x"]={"spearman_rho":_spearman(x,y)}
+        pairs=[]
+        for row in primary_rows:
+            shells=row["primary_state"]["observability"]["shells"]
+            if shells is not None:
+                pairs.append((shells[m]["exposure_fraction"],row["primary_state"]["primary_Y_reexpression_rate"]))
+        out[f"shell_exposure_{m}x"]={
+            "n":len(pairs),
+            "spearman_rho":(_spearman([x for x,_ in pairs],[y for _,y in pairs]) if len(pairs)>=2 else math.nan),
+        }
     return out
 
 
@@ -425,7 +514,7 @@ def main():
         dormant,fail=_select_dormant_context(pair,written)
         if dormant is None:
             print(json.dumps(fail,indent=2,sort_keys=True)); raise SystemExit(1)
-        obs=e5._observability_profile(pair,written,dormant)
+        obs=_transfer_observability_profile(pair,written,dormant)
         pulse=_isotropic_pulses(pair,written,dormant)
         print(json.dumps({
             "root":a.smoke_root,
