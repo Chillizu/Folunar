@@ -1,9 +1,9 @@
 # HANDOFF.md — Folunar active research handoff
 
-Updated: 2026-09-24
+Updated: 2026-09-25
 Working directory: `/home/data/Projects/Folunar`
 Branch: `main`
-Latest research-result commit: `9b8c764 Record EI-BASIN-006 transfer support`
+Latest research-result commit: `b8be3fe Record EI-BASIN-007 memory-generation support`
 
 This is the short execution handoff for the next conversation.
 `CURRENT_STATUS.md` remains the long evidence history.
@@ -1107,10 +1107,91 @@ mechanism-level generalization of **context-dependent latent-memory
 observability**, while still not estimating natural state frequency or
 supporting anthropomorphic interpretations.
 
-Next high-information direction: test **memory-generation transfer**, not a
-third similar context family. Keep observability measurement/outcome intervention
-fixed while changing how the latent slow-state difference itself is created,
-under a new preregistration and fresh namespace.
+EI-BASIN-007 then tested **memory-generation transfer** while keeping the
+canonical q50 measurement and the EI-BASIN-006 isotropic-pulse outcome family
+fixed.
+
+Development:
+
+- `6f712ac Develop exogenous paired-chapter memory generator`;
+- both branches start from the exact same serialized lifetime state, with
+  pre-write slow separation = 0;
+- two distinct owners are assigned only by a root-hash rule;
+- each branch receives exactly one different real owner-specific chapter;
+- no k45 pair, d-norm gate, chart-boundary induction, or controlled first split
+  participates in memory generation;
+- on spent EI-BASIN-006 roots: 95 dormant states, block counts 21/24/24/26,
+  and 95/95 canonical primary-profile eligible.
+
+Preregistration / runner:
+
+- `6d4ca9c Preregister EI-BASIN-007 memory-generation transfer`;
+- `4e21d75 Implement EI-BASIN-007 memory-generation transfer runner`.
+
+EI-BASIN-007 has now been run exactly once under the frozen contract.
+**Held-out result: SUPPORT.**
+
+Fresh population:
+
+- 128 worlds total;
+- exclusions: 12 `slow_difference_collapsed`, 24 `no_dormant_context`;
+- 92 primary-eligible dormant states;
+- block counts **24 / 18 / 24 / 26**;
+- frozen population gate required >=64 total and >=12/block, so it passed;
+- 48 unique ordered exogenous owner pairs observed.
+
+Primary preregistered result:
+
+- X: canonical finite-ray q50;
+- Y: 64-pulse fixed-norm isotropic shared-fast re-expression rate;
+- Spearman rho = **-0.5873209779**;
+- 100,000 block-stratified permutations;
+- extreme permutations = **0**;
+- corrected one-sided p = **9.9999e-06**;
+- frozen verdict = **SUPPORT**.
+
+Outcome rate range **0..0.765625**, median **0.2421875**, mean **0.27853**.
+Among primary states, post-write slow separation ranges **0.00509..1.73212**,
+median **0.90933**; because branches are identical before the chapters, this
+latent difference is generated entirely by the different owner-specific
+experiences.
+
+Secondary radial observability quantities remain negative (R_ctx ~-0.603,
+R_axis ~-0.589, q10/q25/q75/q90 all negative). Post-write slow separation is
+positively associated with pulse re-expression (~+0.605), and pulse owner-pair
+diversity is also positive (~+0.744). These secondary metrics do not alter the
+primary verdict.
+
+Integrity after completion: EI-008 unchanged; canonical probe contract and
+EI-BASIN-007 preregistration unchanged; fresh roots and conditioning/pulse seed
+spaces disjoint from prior checked families; branch payloads identical before
+write; **294 / 294** tests pass.
+
+Files:
+
+- result: `docs/experiments/EI-BASIN-007-exogenous-memory-transfer-result-v1.md`;
+- raw: `runs/ei-basin007-exogenous-memory-transfer-heldout-v1/`;
+- result commit: `b8be3fe Record EI-BASIN-007 memory-generation support`.
+
+Current strongest controlled claim: q50 observability geometry has now
+transferred across **two context-intervention families** (cached washes and
+direct isotropic fast pulses) and **two memory-generation mechanisms**
+(boundary-induced k45 memory and exogenous paired chapters from identical base
+states). This is not a complete factorial validation, but it materially weakens
+the possibility that q50 works only because of one wash generator or one
+initial memory-construction trick.
+
+Interpretation boundary remains strict: controlled SUPPORT does not estimate
+natural state frequency, does not rescue EI-BASIN-003, does not change
+EI-BASIN-004 from INCONCLUSIVE, and does not support anthropomorphic claims.
+
+Next high-information phase: revisit **naturalistic occurrence** only now that
+memory generation and observability have been independently validated. Design a
+new preregistered naturalistic process with a longer/fixed sampling horizon and
+population gate, and ask whether naturally arising dormant latent-memory states
+show the same prospective q50 -> future re-expression relationship without
+controlled first-split or exogenous owner assignment. Do not extend or reopen
+EI-BASIN-004.
 
 ---
 
