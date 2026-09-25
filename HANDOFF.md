@@ -3,7 +3,7 @@
 Updated: 2026-09-25
 Working directory: `/home/data/Projects/Folunar`
 Branch: `main`
-Latest research-result commit: `a6b11ce Record EI-BASIN-012 causal no-support`
+Latest research-result commit: `b181ef0 Record EI-BASIN-013 slow-geometry support`
 
 This is the short execution handoff for the next conversation.
 `CURRENT_STATUS.md` remains the long evidence history.
@@ -1601,24 +1601,71 @@ Thus the post-wash treatment remains strong on the fast side but usually writes
 only a small / heterogeneous persistent difference into slow state. This is
 consistent with the weak downstream causal contrast.
 
-Current strongest synthesis: q50 remains a robust **predictive observability
-coordinate** and improves frozen out-of-training probability prediction, but
-two preregistered q50-targeted **fast-context causal interventions** now both
-return NO-SUPPORT. EI-BASIN-011 was confounded by severe first-wash treatment
-washout; EI-BASIN-012 removed that mechanism and still did not support the
-causal claim. The evidence therefore increasingly favors q50 as a readout of
-latent slow-pair / broader decision-landscape geometry rather than a simple
-fast-context scalar mediator.
+EI-BASIN-013 then tested a **q50-targeted slow-geometry causal intervention**
+instead of a third fast-context treatment.
 
-Next high-information causal phase, if pursued: stop making nearby q50-only
-fast-context treatments. Develop a **slow-geometry intervention** that holds
-slow-separation magnitude approximately fixed while changing the orientation /
-placement of the latent slow pair relative to the frozen decision landscape,
-then prospectively verify q50 change and downstream behavior. Direct slow-state
-intervention carries substantially stronger assumptions and must first undergo
-spent-state feasibility/falsification development before any fresh
-preregistration. It must not be presented as rescuing EI-BASIN-011 or
-EI-BASIN-012.
+- development: `74eb088 Develop EI-BASIN-013 slow-geometry intervention`;
+- preregistration: `949e009 Preregister EI-BASIN-013 slow-geometry causal test`;
+- runner: `346ed70 Implement EI-BASIN-013 slow-geometry causal runner`.
+
+Frozen intervention: rotate the latent slow pair by symmetric +/-15 degrees
+inside the frozen canonical decision geometry while preserving, to numerical
+precision, slow midpoint, pair separation magnitude, each branch slow norm,
+shared fast context, baseline owner, and all non-`s` branch state fields.
+Among owner-preserving q50-bracketing canonical axes, choose the axis with
+maximum pre-outcome q50 contrast; require relative q50 gap >=10%.
+
+EI-BASIN-013 completed with **SUPPORT**:
+
+- fresh worlds: **128**;
+- naturally arising dormant states: **102**;
+- primary causal states: **74**;
+- block counts: **21 / 17 / 17 / 19**;
+- chosen relative q50 gap median: **0.47594**;
+- maximum invariant error: **8.88e-16**;
+- low-q50 slow-geometry re-expression mean: **0.73564**;
+- high-q50 slow-geometry mean: **0.55236**;
+- mean state-level `low - high`: **+0.183277**;
+- 100,000 one-sided state-level sign-flips;
+- extreme permutations: **0**;
+- corrected one-sided p: **9.9999e-06**;
+- frozen verdict: **SUPPORT**.
+
+State-level effects were **47 positive / 19 zero / 8 negative**. Across
+74 x 16 matched future environments, discordance was **249 low-only vs 32
+high-only**. The lower-q50 arm was the +15-degree rotation in 34 states and
+the -15-degree rotation in 40 states. Viable bracketing candidate axes/state
+had median **25**, so the result is not tied to one fixed canonical axis.
+
+Integrity: EI-008 candidate unchanged; canonical probe contract and
+EI-BASIN-013 preregistration unchanged; exact post-run audit against 18 checked
+spent EI-BASIN-004..012 seed spaces found **0 discovery collisions / 0 future
+collisions / 0 internal collisions**; tracked regression **294 / 294 PASS**.
+
+Files:
+
+- result: `docs/experiments/EI-BASIN-013-slow-geometry-result-v1.md`;
+- raw: `runs/ei-basin013-slow-geometry-heldout-v1/`;
+- result commit: `b181ef0 Record EI-BASIN-013 slow-geometry support`.
+
+Current strongest synthesis: q50 remains a robust predictive observability
+coordinate, but the causal evidence now localizes the mechanism more sharply.
+Two q50-targeted **fast-context** interventions (EI-BASIN-011/012) returned
+NO-SUPPORT, while an invariant-preserving q50-targeted **slow-pair orientation**
+intervention returned strong SUPPORT. The strongest defensible reading is that
+q50 is a useful readout of causally relevant latent slow-state geometry rather
+than a simple standalone fast-context causal scalar.
+
+This still does **not** establish q50 as the unique mediator: EI-BASIN-013
+selects a high-dimensional slow rotation using q50, so correlated slow-geometry
+features may carry part or all of the causal mechanism.
+
+Next high-information phase: mechanism decomposition inside slow geometry, not
+another angle/threshold replication. On the spent EI-BASIN-013 states,
+descriptively test whether causal effect tracks q50 gap, owner-boundary normals,
+local score-landscape margin changes, or a lower-dimensional frozen reaction
+coordinate. Only after defining a prospective low-dimensional mechanism should
+another fresh causal experiment be opened.
 
 ---
 
@@ -1692,6 +1739,13 @@ The strongest defensible controlled story is:
 → piecewise max-identity chart geometry
 → locally stable reaction coordinate `G` inside a chart
 → cross-chart geometry remains relevant beyond scalar `G`
+→ dormant latent-state observability under shared context
+→ canonical q50 prospectively predicts re-expression
+→ q50 adds information beyond slow-separation/history
+→ frozen q50-augmented scores improve held-out probability prediction
+→ q50-targeted fast-context interventions are not supported as simple causal mediators
+→ invariant-preserving slow-pair orientation intervention causally changes future re-expression in the predicted q50 direction
+→ q50 is best treated as a readout of causally relevant latent slow geometry, not as a unique mediator
 → persistence / turnover.
 
 Current evidence does **not** support:
@@ -1705,6 +1759,9 @@ Current evidence does **not** support:
 - desire;
 - awareness;
 - conscious attention;
-- subjective salience.
+- subjective salience;
+- q50 as a unique causal mediator;
+- a general claim that lowering q50 by any intervention necessarily increases re-expression;
+- transfer of the EI-BASIN-013 slow-state causal effect to unrelated architectures or real-world agents.
 
 §38 remains **OPEN / exploratory**.
