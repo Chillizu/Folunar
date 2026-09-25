@@ -3,7 +3,7 @@
 Updated: 2026-09-25
 Working directory: `/home/data/Projects/Folunar`
 Branch: `main`
-Latest research-result commit: `b8be3fe Record EI-BASIN-007 memory-generation support`
+Latest research-result commit: `85bd777 Record EI-BASIN-008 naturalistic support`
 
 This is the short execution handoff for the next conversation.
 `CURRENT_STATUS.md` remains the long evidence history.
@@ -1185,13 +1185,95 @@ Interpretation boundary remains strict: controlled SUPPORT does not estimate
 natural state frequency, does not rescue EI-BASIN-003, does not change
 EI-BASIN-004 from INCONCLUSIVE, and does not support anthropomorphic claims.
 
-Next high-information phase: revisit **naturalistic occurrence** only now that
-memory generation and observability have been independently validated. Design a
-new preregistered naturalistic process with a longer/fixed sampling horizon and
-population gate, and ask whether naturally arising dormant latent-memory states
-show the same prospective q50 -> future re-expression relationship without
-controlled first-split or exogenous owner assignment. Do not extend or reopen
-EI-BASIN-004.
+EI-BASIN-008 then tested **prospective naturalistic occurrence** without a
+controlled first split or exogenous owner assignment.
+
+Development:
+
+- `3be8836 Develop naturalistic dormant-memory validation`;
+- four independent branch pairs/world, each starting byte-identical;
+- each discovery branch follows untargeted `wash -> decide -> owner chapter`;
+- a candidate is allowed only after the pair has naturally produced at least
+  one owner-decision divergence and later becomes exact owner-equal under its
+  shared fast midpoint;
+- discovery horizons 8/16/24/32 were compared using yield only; H16 froze at
+  94/128 spent states with block counts 24/22/24/24;
+- future windows 4/8/12 were compared using marginal floor/ceiling only; H4
+  retained the largest nondegenerate outcome population.
+
+Preregistration / runner:
+
+- `b357d14 Preregister EI-BASIN-008 naturalistic validation`;
+- `cd02e25 Implement EI-BASIN-008 naturalistic runner`.
+
+Frozen held-out process:
+
+- 4 independent natural branch pairs/world;
+- discovery horizon 16;
+- one earliest dormant candidate maximum/world;
+- X = canonical finite-ray q50 measured before future outcomes;
+- 16 independent shared-natural future rollouts/state;
+- each future begins at the selected shared dormant midpoint;
+- future horizon 4, with shared washes and ordinary same-owner chapters until
+  first owner divergence;
+- Y = fraction of 16 futures that re-express within 4 steps.
+
+EI-BASIN-008 has now been run exactly once under the frozen contract.
+**Held-out result: SUPPORT.**
+
+Fresh population:
+
+- 128 worlds total;
+- naturally arising dormant states: **102 / 128**;
+- operational occurrence under this exact 4-pair/16-step process: **0.796875**;
+- primary states: **102**;
+- block counts **28 / 26 / 22 / 26**;
+- frozen gate required >=80 total and >=18/block, so it passed;
+- exclusions: 26 `no_natural_dormant_state`; no finite-ray exclusions.
+
+Primary preregistered result:
+
+- Spearman rho = **-0.3366737228**;
+- 100,000 block-stratified permutations;
+- extreme permutations = **59**;
+- corrected one-sided p = **0.000599994**;
+- frozen verdict = **SUPPORT**.
+
+Prospective outcome rate range **0..1**, median **0.5625**, mean **0.51777**.
+Selected dormant discovery step has median **1**, mean **2.43**, max **15**.
+Primary-state slow separation has median **0.65904**, range
+**0.00434..2.35429**.
+
+Secondary radial quantities remain negative (R_ctx ~-0.344, R_axis ~-0.364,
+q10/q25/q75/q90 all negative). Slow separation is also positively associated
+with future re-expression (~+0.398), while discovery step and selected pair
+index are weak. Secondary metrics do not alter the primary verdict.
+
+Integrity after completion: EI-008 candidate unchanged; canonical probe
+contract and EI-BASIN-008 preregistration unchanged; fresh roots and discovery /
+future seed spaces disjoint from checked prior families; branch starts are
+byte-identical; selected candidates all contain genuine natural owner-divergent
+history; **294 / 294** tests pass.
+
+Files:
+
+- result: `docs/experiments/EI-BASIN-008-naturalistic-result-v1.md`;
+- raw: `runs/ei-basin008-naturalistic-heldout-v1/`;
+- result commit: `85bd777 Record EI-BASIN-008 naturalistic support`.
+
+Current strongest claim: q50 now predicts re-expression not only under
+controlled transfer settings but also prospectively in a fresh paired-trajectory
+naturalistic process where differential experience and dormant-state occurrence
+arise from untargeted dynamics. The 102/128 occurrence rate is operational for
+this frozen sampling process only, not a universal natural frequency.
+
+Next high-information phase: test **incremental validity** rather than another
+transfer. Slow-separation magnitude is also predictive in EI-BASIN-008, so a
+new fresh-root preregistration should freeze a small baseline model using simple
+state/history covariates and ask whether adding q50 yields prospective predictive
+improvement. Do not fit or select that baseline post hoc on the 102 spent
+EI-BASIN-008 states; use them only for development and freeze the next model
+before fresh data.
 
 ---
 
