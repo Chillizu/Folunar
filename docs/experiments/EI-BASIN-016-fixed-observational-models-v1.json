@@ -1,0 +1,119 @@
+{
+  "artifact": "EI-BASIN-016-fixed-observational-models-v1",
+  "source": "spent EI-BASIN-015 Stage-1 natural dormant states",
+  "states": 192,
+  "future_environments_per_state": 16,
+  "features": {
+    "baseline": [
+      "log(slow_separation)",
+      "discovery_step",
+      "owner_divergent_steps_before_selection"
+    ],
+    "q50": [
+      "log(slow_separation)",
+      "discovery_step",
+      "owner_divergent_steps_before_selection",
+      "log(q50)"
+    ],
+    "boundary": [
+      "log(slow_separation)",
+      "discovery_step",
+      "owner_divergent_steps_before_selection",
+      "boundary_mean"
+    ],
+    "combo": [
+      "log(slow_separation)",
+      "discovery_step",
+      "owner_divergent_steps_before_selection",
+      "log(q50)",
+      "boundary_mean"
+    ]
+  },
+  "boundary_mean_definition": "mean across the frozen 16 EI-BASIN-015 calibration contexts of the untreated dormant pair's weaker-branch signed distance to the strongest different-owner decision boundary",
+  "models": {
+    "baseline": {
+      "means": [
+        -0.8377302779283711,
+        2.7395833333333335,
+        1.4479166666666667
+      ],
+      "scales": [
+        1.476484612248786,
+        2.7885360244619775,
+        1.0980075863682455
+      ],
+      "coefficients": [
+        -0.17040849612304085,
+        1.2181521899168304,
+        -0.282163118519467,
+        -0.057866125134218724
+      ]
+    },
+    "q50": {
+      "means": [
+        -0.8377302779283711,
+        2.7395833333333335,
+        1.4479166666666667,
+        -0.02799077628918992
+      ],
+      "scales": [
+        1.476484612248786,
+        2.7885360244619775,
+        1.0980075863682455,
+        0.6650661626343843
+      ],
+      "coefficients": [
+        -0.1523500987187449,
+        1.2198863388232892,
+        -0.25028432189985056,
+        -0.1732841568705201,
+        -0.7021344034097394
+      ]
+    },
+    "boundary": {
+      "means": [
+        -0.8377302779283711,
+        2.7395833333333335,
+        1.4479166666666667,
+        0.00299933463433592
+      ],
+      "scales": [
+        1.476484612248786,
+        2.7885360244619775,
+        1.0980075863682455,
+        0.05294812070536387
+      ],
+      "coefficients": [
+        -0.18806829993881258,
+        1.4398133452887931,
+        -0.17030146006162453,
+        -0.2653262550357025,
+        -1.4419196723312766
+      ]
+    },
+    "combo": {
+      "means": [
+        -0.8377302779283711,
+        2.7395833333333335,
+        1.4479166666666667,
+        -0.02799077628918992,
+        0.00299933463433592
+      ],
+      "scales": [
+        1.476484612248786,
+        2.7885360244619775,
+        1.0980075863682455,
+        0.6650661626343843,
+        0.05294812070536387
+      ],
+      "coefficients": [
+        -0.18864250238779473,
+        1.4289307684777899,
+        -0.16889650666541786,
+        -0.28274351720209384,
+        -0.11420732629089357,
+        -1.38186796199419
+      ]
+    }
+  }
+}
