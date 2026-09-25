@@ -3,7 +3,7 @@
 Updated: 2026-09-25
 Working directory: `/home/data/Projects/Folunar`
 Branch: `main`
-Latest research-result commit: `7f4b513 Record EI-BASIN-009 incremental support`
+Latest research-result commit: `19fdcf2 Record EI-BASIN-010 probability support`
 
 This is the short execution handoff for the next conversation.
 `CURRENT_STATUS.md` remains the long evidence history.
@@ -1345,21 +1345,98 @@ Files:
 - raw: `runs/ei-basin009-incremental-heldout-v1/`;
 - result commit: `7f4b513 Record EI-BASIN-009 incremental support`.
 
-Current strongest claim: in a fresh preregistered naturalistic process, q50 is
-not only prospectively associated with re-expression but adds predictive
-information beyond slow-separation magnitude and simple discovery-history
-covariates. The incremental effect is moderate rather than dominant and should
-not be interpreted as causal mediation or as an optimal predictive model.
+EI-BASIN-010 then moved from rank/incremental association to **frozen
+probability prediction**.
 
-Next high-information phase: **fixed-score calibration / proper scoring**.
-Use spent naturalistic populations only for development/training of a compact,
-predeclared probabilistic score; freeze all transforms, coefficients and
-calibration rules before new fresh roots; then evaluate quantitative probability
-quality (for example held-out log loss / Brier score and calibration) rather
-than another rank-correlation test. An alternative later phase is a stronger
-causal intervention that perturbs q50-relevant geometry while approximately
-holding slow-separation magnitude fixed, but that requires a separate causal
-contract.
+Development / frozen score:
+
+- `0dd8a6f Freeze EI-BASIN-010 probabilistic scores`;
+- training data: spent EI-BASIN-008 + EI-BASIN-009 primary states, **198 total**;
+- baseline logistic score uses `ln(slow separation) + discovery step +
+  divergence-history count`;
+- full logistic score adds only `ln(q50)`;
+- all transforms, training means/scales, feature order and coefficients are
+  frozen in `docs/experiments/EI-BASIN-010-fixed-score-v1.json`;
+- frozen artifact SHA-256:
+  `5ac48a1ab75f733ddc10c58c1548a5813bbc5153ad2cfbc08b06594b6a232288`.
+
+Preregistration / runner:
+
+- `e380558 Preregister EI-BASIN-010 probability validation`;
+- `0fc7516 Implement EI-BASIN-010 probability runner`;
+- `cad6d34 Harden EI-BASIN-010 calibration diagnostics`.
+
+The first fresh execution completed trajectories in memory but aborted before
+writing any result summary because a secondary-only calibration slope/intercept
+BFGS fit reported precision loss. No primary score/statistic was exposed. The
+runner was corrected so secondary calibration uses BFGS with L-BFGS-B fallback
+and cannot abort the confirmatory primary analysis; the same frozen fresh roots
+were rerun with no change to score artifact, preregistration, roots, future
+seeds or primary scoring.
+
+EI-BASIN-010 completed with **SUPPORT**:
+
+- fresh worlds: 128;
+- naturally arising dormant states / primary states: **97 / 128**;
+- operational occurrence: **0.7578125**;
+- block counts: **25 / 26 / 24 / 22**;
+- frozen gate required >=80 total and >=18/block, so it passed;
+- exclusions: 31 `no_natural_dormant_state`; no finite-ray exclusions.
+
+Frozen held-out probability results:
+
+- baseline mean log loss: **0.5779220646**;
+- full baseline+q50 mean log loss: **0.5384608371**;
+- mean log-loss improvement: **+0.0394612275**;
+- 100,000 paired model-label sign-flip randomizations;
+- extreme permutations: **20**;
+- corrected one-sided p: **0.0002099979**;
+- frozen verdict: **SUPPORT**.
+
+Secondary proper score agrees:
+
+- baseline Brier: **0.1994068203**;
+- full Brier: **0.1820122242**;
+- Brier improvement: **+0.0173945962**.
+
+Fresh observed mean re-expression rate was **0.52771**. Frozen mean
+predictions were **0.51385** baseline and **0.51492** full. Full predictions are
+sharper (range ~0.014..0.948 versus baseline ~0.009..0.753). Secondary
+calibration diagnostics are broadly reasonable but are descriptive only; the
+full calibration slope fit retained a precision-loss warning and is reported as
+approximate.
+
+Raw fresh secondary associations remain consistent with prior work:
+
+- q50 vs future re-expression: rho **-0.46738**;
+- slow separation vs future re-expression: rho **+0.47911**.
+
+Integrity after completion: EI-008 candidate unchanged; canonical probe
+contract unchanged; frozen score artifact hash unchanged; EI-BASIN-010
+preregistration unchanged; predictions were computed before prospective future
+outcomes; **294 / 294** tests pass.
+
+Files:
+
+- result: `docs/experiments/EI-BASIN-010-probability-result-v1.md`;
+- raw: `runs/ei-basin010-probability-heldout-v1/`;
+- result commit: `19fdcf2 Record EI-BASIN-010 probability support`.
+
+Current strongest claim: q50 has progressed from a descriptive/rank
+observability coordinate to a **frozen out-of-training probabilistic predictor**.
+In a fresh preregistered naturalistic population, adding frozen q50 information
+to a frozen slow-separation/history baseline materially improves prospective
+proper scoring. This remains a process-specific predictive result, not a claim
+of causal mediation, universal calibration, architecture transfer or
+anthropomorphic state.
+
+Next high-information phase: **causal geometry intervention**. Rather than
+another nearby predictive replication, construct an intervention that moves
+q50-relevant observability geometry while approximately preserving slow
+separation and the simple baseline variables, freeze matching/tolerance and
+positive/negative geometry-shift rules before outcomes, then ask whether future
+re-expression changes in the predicted direction. This requires a new causal
+contract and fresh namespaces.
 
 ---
 
