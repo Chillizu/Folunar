@@ -3,7 +3,7 @@
 Updated: 2026-09-25
 Working directory: `/home/data/Projects/Folunar`
 Branch: `main`
-Latest research-result commit: `b181ef0 Record EI-BASIN-013 slow-geometry support`
+Latest research-result commit: `a9decb8 Record EI-BASIN-014 inconclusive boundary test`
 
 This is the short execution handoff for the next conversation.
 `CURRENT_STATUS.md` remains the long evidence history.
@@ -1693,19 +1693,82 @@ and for matched treatment arms:
 
 On spent EI-BASIN-013 states, Spearman(R_B, causal Delta) = **+0.3888**.
 
-`R_B` is still post-hoc / spent-state evidence and is **not yet prospectively
-validated**. The 96.96% first-step directional result is also close to the
-deterministic decision geometry and must not be presented as a separate formal
-confirmation.
+`R_B` was then prospectively developed in EI-BASIN-014 using a frozen
+calibration-bank design that does **not** use q50 for axis selection, labels,
+eligibility, or verdict.
 
-Next high-information phase: geometry-only development for a fresh mechanism
-validation in which slow rotations are selected using a frozen calibration
-context bank and the lower-dimensional boundary coordinate `R_B`, while the
-actual causal outcomes use a completely disjoint future-context bank. This
-would test whether owner-boundary geometry can replace q50-targeted
-high-dimensional axis search as the prospective intervention-selection rule.
-Do not open fresh EI-BASIN-014 roots until that calibration-bank design and
-population gate are developed on spent states.
+EI-BASIN-014 development:
+
+- `671d0eb Develop EI-BASIN-014 boundary calibration`;
+- two disjoint 16-context geometry banks on spent EI-BASIN-013 states;
+- Bank A selected the 15-degree owner-preserving slow-rotation axis maximizing
+  mean boundary contrast `R_B`;
+- Bank B never participated in selection and tested geometry generalization;
+- 102 / 102 spent natural states had at least one candidate axis;
+- Bank-A / Bank-B selected-contrast correlation **0.9773**;
+- final proposed geometry gate:
+  `R_B >= 0.030` and at least `14/16` calibration contexts with positive
+  risk/safe boundary contrast;
+- spent yield under that gate: **59 / 102**, blocks **18 / 13 / 14 / 14**;
+- independent Bank-B mean contrast remained positive in **59 / 59**;
+- q50 was secondary only; boundary-risk was also lower-q50 in **51 / 59**.
+
+EI-BASIN-014 preregistration / runner:
+
+- `6017fdf Preregister EI-BASIN-014 boundary-coordinate causal test`;
+- `01b5994 Implement EI-BASIN-014 boundary-coordinate causal runner`.
+
+Fresh EI-BASIN-014 completed as **INCONCLUSIVE**, not NO-SUPPORT:
+
+- fresh worlds: **128**;
+- natural dormant states: **98**;
+- calibration-eligible causal states: **49**;
+- block counts: **9 / 9 / 16 / 15**;
+- frozen gate required >=48 total and >=10/block;
+- total gate passed but blocks 0 and 1 each missed by one state;
+- therefore the primary state-level sign-flip test was **not run**;
+- formal verdict: **INCONCLUSIVE**.
+
+Fresh exclusions:
+
+- 30 no natural dormant state;
+- 46 calibration mean contrast <0.030;
+- 2 calibration direction unstable;
+- 1 no owner-preserving calibration axis.
+
+Secondary fresh outcomes were strongly directional but **cannot rescue the
+formal verdict**:
+
+- risk-arm re-expression mean **0.8750**;
+- safe-arm mean **0.43112**;
+- state deltas **42 positive / 7 zero / 0 negative**;
+- matched environment discordance **349 risk-only / 1 safe-only**;
+- q50 secondary only: boundary-risk also lower-q50 in **45 / 49**.
+
+Integrity:
+
+- EI-008 frozen candidate unchanged;
+- EI-BASIN-014 preregistration unchanged;
+- tracked regression **294 / 294 PASS**;
+- discovery / calibration / outcome fresh spaces mutually disjoint;
+- exact post-run audit against 22 checked spent/development spaces:
+  **0 discovery / 0 calibration / 0 outcome collisions**;
+- max slow-invariant error **1.78e-15**.
+
+Formal result file:
+
+`docs/experiments/EI-BASIN-014-boundary-coordinate-result-v1.md`
+
+Result commit:
+
+`a9decb8 Record EI-BASIN-014 inconclusive boundary test`
+
+Next high-information phase: do **not** add roots to EI-BASIN-014 or relax its
+gate. If a confirmatory follow-up is pursued, keep the intervention mechanism,
+calibration rule, thresholds, 16-context bank, 16x4 outcome bank and
+state-level inference unchanged. Redesign only the **fresh population size /
+block gate**, using observed eligibility yield rather than the observed outcome
+effect size. EI-BASIN-014 itself remains permanently INCONCLUSIVE.
 
 ---
 
