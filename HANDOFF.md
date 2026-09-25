@@ -3,7 +3,7 @@
 Updated: 2026-09-25
 Working directory: `/home/data/Projects/Folunar`
 Branch: `main`
-Latest research-result commit: `19fdcf2 Record EI-BASIN-010 probability support`
+Latest research-result commit: `f1df300 Record EI-BASIN-011 causal no-support`
 
 This is the short execution handoff for the next conversation.
 `CURRENT_STATUS.md` remains the long evidence history.
@@ -1422,21 +1422,80 @@ Files:
 - raw: `runs/ei-basin010-probability-heldout-v1/`;
 - result commit: `19fdcf2 Record EI-BASIN-010 probability support`.
 
-Current strongest claim: q50 has progressed from a descriptive/rank
-observability coordinate to a **frozen out-of-training probabilistic predictor**.
-In a fresh preregistered naturalistic population, adding frozen q50 information
-to a frozen slow-separation/history baseline materially improves prospective
-proper scoring. This remains a process-specific predictive result, not a claim
-of causal mediation, universal calibration, architecture transfer or
-anthropomorphic state.
+EI-BASIN-011 then tested a direct **causal q50-geometry intervention**.
 
-Next high-information phase: **causal geometry intervention**. Rather than
-another nearby predictive replication, construct an intervention that moves
-q50-relevant observability geometry while approximately preserving slow
-separation and the simple baseline variables, freeze matching/tolerance and
-positive/negative geometry-shift rules before outcomes, then ask whether future
-re-expression changes in the predicted direction. This requires a new causal
-contract and fresh namespaces.
+Development / preregistration / runner:
+
+- `2c76b7d Develop EI-BASIN-011 causal geometry intervention`;
+- `fef900f Preregister EI-BASIN-011 causal geometry`;
+- `ade6f80 Implement EI-BASIN-011 causal geometry runner`.
+
+Frozen intervention:
+
+- naturally discovered dormant states as in EI-BASIN-008/009/010;
+- select the canonical ray whose first-exposure radius is closest to baseline
+  q50;
+- symmetric shared-fast-context shift `f0 +/- 0.25*q0*d`;
+- slow states, slow separation and discovery history remain exact;
+- both endpoints must retain the original shared owner;
+- baseline q50 must lie between endpoint q50 values;
+- endpoint q50 relative gap must be >=5%;
+- lower-q50 and higher-q50 arms then receive the exact same 16 matched
+  shared-natural future seed sequences over horizon 4.
+
+EI-BASIN-011 completed with **NO-SUPPORT**:
+
+- fresh worlds: 128;
+- naturally arising dormant states: **102**;
+- causal-eligible states: **68**;
+- block counts: **16 / 19 / 15 / 18**;
+- frozen gate required >=48 total and >=10/block, so it passed;
+- intervention exclusions: 8 owner-changed, 23 non-bracketing, 3 q50-gap too
+  small, 26 no natural dormant state.
+
+The geometry manipulation itself was substantial:
+
+- mean q50 low/baseline/high = **1.022 / 1.227 / 1.345**;
+- median q50 low/baseline/high = **0.914 / 1.114 / 1.238**;
+- median relative endpoint q50 gap = **0.234**.
+
+Primary causal contrast:
+
+- low-q50 arm mean re-expression rate = **0.48621**;
+- high-q50 arm mean re-expression rate = **0.49357**;
+- mean `low - high` = **-0.00735294**;
+- 100,000 state-level sign-flips;
+- extreme permutations = **79,232**;
+- corrected one-sided p = **0.792322**;
+- frozen verdict = **NO-SUPPORT**.
+
+State-level signs were 14 positive / 36 zero / 18 negative. Matched future
+environment discordance was 39 low-only versus 47 high-only, also not in the
+preregistered direction.
+
+Integrity after completion: EI-008 candidate unchanged; canonical probe
+contract and EI-BASIN-011 preregistration unchanged; discovery/future seed
+spaces directly checked against spent EI-BASIN-004 through EI-BASIN-010;
+slow states and symmetric intervention dose preserved; **294 / 294** tests pass.
+
+Files:
+
+- result: `docs/experiments/EI-BASIN-011-causal-geometry-result-v1.md`;
+- raw: `runs/ei-basin011-causal-geometry-heldout-v1/`;
+- result commit: `f1df300 Record EI-BASIN-011 causal no-support`.
+
+Current strongest synthesis: q50 remains a validated **predictive**
+observability coordinate and frozen probability feature, but the first
+preregistered direct shared-fast-context q50 intervention did **not** support a
+simple causal-mediator interpretation. Prediction and intervention must remain
+separate claims.
+
+Next high-information phase: diagnostic only, not a rescue. On the now-spent
+EI-BASIN-011 states, trace how much low/high q50 separation survives the first
+matched future wash before the first decision. This can distinguish immediate
+context-intervention washout from broader nonmediating q50 / slow-geometry
+explanations. Any second causal intervention must be newly preregistered and
+must not alter EI-BASIN-011's NO-SUPPORT verdict.
 
 ---
 
