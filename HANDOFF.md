@@ -1649,23 +1649,63 @@ Files:
 - result commit: `b181ef0 Record EI-BASIN-013 slow-geometry support`.
 
 Current strongest synthesis: q50 remains a robust predictive observability
-coordinate, but the causal evidence now localizes the mechanism more sharply.
+coordinate, but the causal evidence localizes the mechanism more sharply.
 Two q50-targeted **fast-context** interventions (EI-BASIN-011/012) returned
 NO-SUPPORT, while an invariant-preserving q50-targeted **slow-pair orientation**
 intervention returned strong SUPPORT. The strongest defensible reading is that
 q50 is a useful readout of causally relevant latent slow-state geometry rather
 than a simple standalone fast-context causal scalar.
 
-This still does **not** establish q50 as the unique mediator: EI-BASIN-013
-selects a high-dimensional slow rotation using q50, so correlated slow-geometry
-features may carry part or all of the causal mechanism.
+Spent EI-BASIN-013 mechanism decomposition is now complete:
 
-Next high-information phase: mechanism decomposition inside slow geometry, not
-another angle/threshold replication. On the spent EI-BASIN-013 states,
-descriptively test whether causal effect tracks q50 gap, owner-boundary normals,
-local score-landscape margin changes, or a lower-dimensional frozen reaction
-coordinate. Only after defining a prospective low-dimensional mechanism should
-another fresh causal experiment be opened.
+- diagnostic commit: `8bc9708 Decompose EI-BASIN-013 slow-geometry mechanism`;
+- q50 relative-gap vs state causal Delta: rho **-0.0776**, bootstrap95
+  **[-0.292, +0.143]**;
+- assignment-time cross-owner boundary-distance contrast vs Delta:
+  rho **+0.2549**, bootstrap95 **[+0.015, +0.471]**;
+- after the first matched future wash and immediately before decision, the
+  state-level mean cross-owner boundary-distance contrast vs Delta strengthens
+  to rho **+0.3888**, bootstrap95 **[+0.144, +0.592]**;
+- fixed quartile mean causal Delta along this wash-robust coordinate:
+  **0.036 / 0.122 / 0.198 / 0.375**;
+- approximately **85%** of low-only eventual causal excess begins at the first
+  future decision;
+- among 395 environments where exactly one arm diverges at step 0, the sign of
+  the pre-decision boundary contrast identifies the diverging arm in
+  **383 / 395 = 96.96%** cases; AUC **0.940**;
+- all 1184 first-step arm-contexts are locally limited by a **cross-owner**
+  boundary rather than the prominence/None boundary.
+
+This decomposition indicates that EI-BASIN-013 effect magnitude is not carried
+by q50 gap itself. It is better localized to how the slow-pair orientation
+changes placement relative to owner-cell boundaries under shared future
+contexts.
+
+Leading spent-state reaction-coordinate candidate:
+
+    B(S,e) = weaker-branch signed distance from baseline owner0
+             to its strongest different-owner decision boundary
+
+and for matched treatment arms:
+
+    C_B(e) = B(S_high,e) - B(S_low,e)
+    R_B    = mean_e C_B(e)
+
+On spent EI-BASIN-013 states, Spearman(R_B, causal Delta) = **+0.3888**.
+
+`R_B` is still post-hoc / spent-state evidence and is **not yet prospectively
+validated**. The 96.96% first-step directional result is also close to the
+deterministic decision geometry and must not be presented as a separate formal
+confirmation.
+
+Next high-information phase: geometry-only development for a fresh mechanism
+validation in which slow rotations are selected using a frozen calibration
+context bank and the lower-dimensional boundary coordinate `R_B`, while the
+actual causal outcomes use a completely disjoint future-context bank. This
+would test whether owner-boundary geometry can replace q50-targeted
+high-dimensional axis search as the prospective intervention-selection rule.
+Do not open fresh EI-BASIN-014 roots until that calibration-bank design and
+population gate are developed on spent states.
 
 ---
 
