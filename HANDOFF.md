@@ -3,7 +3,7 @@
 Updated: 2026-09-25
 Working directory: `/home/data/Projects/Folunar`
 Branch: `main`
-Latest research-result commit: `a9decb8 Record EI-BASIN-014 inconclusive boundary test`
+Latest research-result commit: `5e92ebc Record EI-BASIN-015 boundary-coordinate support`
 
 This is the short execution handoff for the next conversation.
 `CURRENT_STATUS.md` remains the long evidence history.
@@ -1649,12 +1649,15 @@ Files:
 - result commit: `b181ef0 Record EI-BASIN-013 slow-geometry support`.
 
 Current strongest synthesis: q50 remains a robust predictive observability
-coordinate, but the causal evidence localizes the mechanism more sharply.
+coordinate, but the causal mechanism is now localized more sharply.
 Two q50-targeted **fast-context** interventions (EI-BASIN-011/012) returned
-NO-SUPPORT, while an invariant-preserving q50-targeted **slow-pair orientation**
-intervention returned strong SUPPORT. The strongest defensible reading is that
-q50 is a useful readout of causally relevant latent slow-state geometry rather
-than a simple standalone fast-context causal scalar.
+NO-SUPPORT, EI-BASIN-013 showed strong causal SUPPORT for invariant-preserving
+slow-pair orientation, and EI-BASIN-015 now independently confirms that a
+**q50-independent owner-boundary calibration coordinate** can prospectively
+select slow geometries with strongly different future re-expression risk.
+The strongest defensible reading is that q50 is a broad readout of causally
+relevant latent decision-boundary geometry, while `R_B` is a more local
+prospectively validated reaction-coordinate candidate for this architecture.
 
 Spent EI-BASIN-013 mechanism decomposition is now complete:
 
@@ -1763,12 +1766,91 @@ Result commit:
 
 `a9decb8 Record EI-BASIN-014 inconclusive boundary test`
 
-Next high-information phase: do **not** add roots to EI-BASIN-014 or relax its
-gate. If a confirmatory follow-up is pursued, keep the intervention mechanism,
-calibration rule, thresholds, 16-context bank, 16x4 outcome bank and
-state-level inference unchanged. Redesign only the **fresh population size /
-block gate**, using observed eligibility yield rather than the observed outcome
-effect size. EI-BASIN-014 itself remains permanently INCONCLUSIVE.
+EI-BASIN-015 then performed that independent confirmation without modifying
+EI-BASIN-014.
+
+Population design:
+
+- `656d333 Design EI-BASIN-015 eligibility accrual`;
+- used only EI-BASIN-014 eligibility counts `9 / 9 / 16 / 15`;
+- no EI-BASIN-014 outcome effect size entered sample-size design;
+- Stage 1 frozen at **64 worlds/block**;
+- if Stage 1 failed the unchanged >=48 total / >=10-per-block gate, all four
+  blocks would expand prospectively to **112 worlds/block**;
+- outcome generation was prohibited until the accrued population was frozen.
+
+EI-BASIN-015 preregistration / runner:
+
+- `8d52809 Preregister EI-BASIN-015 boundary confirmation`;
+- `89db82f Implement EI-BASIN-015 staged boundary confirmation`.
+
+Fresh Stage 1 completed with:
+
+- worlds accrued: **256 = 64/block**;
+- natural dormant states: **192**;
+- calibration-eligible causal states: **104**;
+- block counts: **27 / 24 / 25 / 28**;
+- formal population gate passed immediately;
+- Stage 2 was **never opened**;
+- maximum used seed index: **63**;
+- Stage-2 eligibility rows: **0**;
+- Stage-2 outcome rows: **0**.
+
+After population freeze, the independent outcome bank produced:
+
+- boundary-risk re-expression mean: **0.86779**;
+- boundary-safe mean: **0.43630**;
+- mean state-level `risk - safe`: **+0.43149**;
+- state effects: **83 positive / 19 zero / 2 negative**;
+- matched environment discordance: **726 risk-only / 8 safe-only**;
+- 100,000 one-sided state-level sign-flips;
+- extreme permutations: **0**;
+- corrected p = **9.9999e-06**;
+- formal verdict: **SUPPORT**.
+
+q50 remained secondary only:
+
+- boundary-risk was also lower-q50 in **92 / 104 = 88.46%**;
+- median `q_safe - q_risk` = **+0.27250**.
+
+Integrity:
+
+- EI-008 frozen candidate unchanged;
+- EI-BASIN-015 preregistration unchanged;
+- tracked regression **294 / 294 PASS**;
+- actual Stage-1 discovery / calibration / outcome seeds:
+  **32768 / 4096 / 16384**;
+- exact post-run audit against 25 checked spent/development spaces:
+  **0 discovery / 0 calibration / 0 outcome collisions**;
+- fresh spaces mutually disjoint;
+- max slow-invariant error **1.33e-15**.
+
+Formal result:
+
+`docs/experiments/EI-BASIN-015-boundary-coordinate-result-v1.md`
+
+Result commit:
+
+`5e92ebc Record EI-BASIN-015 boundary-coordinate support`
+
+EI-BASIN-014 remains permanently **INCONCLUSIVE**; EI-BASIN-015 is the new
+independent confirmatory SUPPORT.
+
+Current mechanism claim: the owner-boundary calibration coordinate `R_B` has
+now survived independent prospective selection and a seed-disjoint fresh
+causal outcome bank. It is therefore no longer merely a spent/post-hoc
+candidate; it is a **prospectively validated reaction-coordinate candidate**
+for this frozen architecture/process.
+
+Next high-information phase: test **scope and sufficiency**, not another
+same-family threshold/angle replication. Candidate directions are:
+
+- fresh observational prediction by `R_B` without intervention;
+- whether fewer calibration contexts preserve prospective validity;
+- whether `R_B` transfers across pool sizes / memory-generation regimes;
+- fresh predictive comparison of q50 vs `R_B` vs their combination.
+
+Any such phase must be separately developed and preregistered.
 
 ---
 
