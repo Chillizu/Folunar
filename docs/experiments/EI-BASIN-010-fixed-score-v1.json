@@ -1,0 +1,184 @@
+{
+  "baseline": {
+    "coefficients": [
+      -0.13790269308325237,
+      1.1975872016398468,
+      -0.3486431362826295,
+      0.027245658594489318
+    ],
+    "feature_names": [
+      "log_slow_separation",
+      "discovery_step",
+      "divergence_count"
+    ],
+    "means": [
+      -0.9459579511654574,
+      2.601010101010101,
+      1.4393939393939394
+    ],
+    "scales": [
+      1.4527531179515252,
+      2.952040723675981,
+      1.0069774938371672
+    ],
+    "train_brier": 0.20025159090135122,
+    "train_log_loss": 0.5791961037874579
+  },
+  "feature_transform": {
+    "discovery_step": "identity",
+    "divergence_count": "identity",
+    "q50": "natural_log",
+    "slow_separation": "natural_log",
+    "standardization": "training_population_mean_and_population_sd"
+  },
+  "full": {
+    "coefficients": [
+      -0.12120542952524735,
+      1.2251696989970062,
+      -0.28037481004816245,
+      -0.009816664613268798,
+      -0.5501017231371764
+    ],
+    "feature_names": [
+      "log_slow_separation",
+      "discovery_step",
+      "divergence_count",
+      "log_q50"
+    ],
+    "means": [
+      -0.9459579511654574,
+      2.601010101010101,
+      1.4393939393939394,
+      -0.046942013410764545
+    ],
+    "scales": [
+      1.4527531179515252,
+      2.952040723675981,
+      1.0069774938371672,
+      0.7740220133170481
+    ],
+    "train_brier": 0.1901451947186623,
+    "train_log_loss": 0.5570740996462776
+  },
+  "training_descriptive": {
+    "baseline_calibration_bins": [
+      {
+        "mean_prediction": 0.0578587574263675,
+        "n_states": 20,
+        "observed_rate": 0.028125
+      },
+      {
+        "mean_prediction": 0.17099933667092482,
+        "n_states": 20,
+        "observed_rate": 0.203125
+      },
+      {
+        "mean_prediction": 0.35495760725216097,
+        "n_states": 20,
+        "observed_rate": 0.4
+      },
+      {
+        "mean_prediction": 0.47332523367927076,
+        "n_states": 20,
+        "observed_rate": 0.43125
+      },
+      {
+        "mean_prediction": 0.544819516413383,
+        "n_states": 20,
+        "observed_rate": 0.546875
+      },
+      {
+        "mean_prediction": 0.5954777829741216,
+        "n_states": 20,
+        "observed_rate": 0.5625
+      },
+      {
+        "mean_prediction": 0.6406482769403516,
+        "n_states": 20,
+        "observed_rate": 0.646875
+      },
+      {
+        "mean_prediction": 0.6790067465502876,
+        "n_states": 20,
+        "observed_rate": 0.621875
+      },
+      {
+        "mean_prediction": 0.7183267930442567,
+        "n_states": 19,
+        "observed_rate": 0.7960526315789473
+      },
+      {
+        "mean_prediction": 0.7571013564211746,
+        "n_states": 19,
+        "observed_rate": 0.7598684210526315
+      }
+    ],
+    "baseline_prediction_range": [
+      0.01643804444953917,
+      0.8075082473318392
+    ],
+    "full_calibration_bins": [
+      {
+        "mean_prediction": 0.04857247197248726,
+        "n_states": 20,
+        "observed_rate": 0.034375
+      },
+      {
+        "mean_prediction": 0.1565517969916816,
+        "n_states": 20,
+        "observed_rate": 0.1625
+      },
+      {
+        "mean_prediction": 0.3353564510487165,
+        "n_states": 20,
+        "observed_rate": 0.365625
+      },
+      {
+        "mean_prediction": 0.46822088256791156,
+        "n_states": 20,
+        "observed_rate": 0.396875
+      },
+      {
+        "mean_prediction": 0.5203076651458499,
+        "n_states": 20,
+        "observed_rate": 0.509375
+      },
+      {
+        "mean_prediction": 0.5744421388567634,
+        "n_states": 20,
+        "observed_rate": 0.6
+      },
+      {
+        "mean_prediction": 0.623844719755279,
+        "n_states": 20,
+        "observed_rate": 0.609375
+      },
+      {
+        "mean_prediction": 0.6727906905444885,
+        "n_states": 20,
+        "observed_rate": 0.684375
+      },
+      {
+        "mean_prediction": 0.7396219313298159,
+        "n_states": 19,
+        "observed_rate": 0.7730263157894737
+      },
+      {
+        "mean_prediction": 0.858970892816297,
+        "n_states": 19,
+        "observed_rate": 0.8651315789473685
+      }
+    ],
+    "full_prediction_range": [
+      0.015133418786493793,
+      0.9624473316859903
+    ],
+    "observed_rate": 0.49684343434343436
+  },
+  "training_sources": [
+    "runs/ei-basin008-naturalistic-heldout-v1/rows.jsonl",
+    "runs/ei-basin009-incremental-heldout-v1/rows.jsonl"
+  ],
+  "training_states": 198,
+  "trials_per_state": 16
+}
