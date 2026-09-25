@@ -1490,12 +1490,35 @@ preregistered direct shared-fast-context q50 intervention did **not** support a
 simple causal-mediator interpretation. Prediction and intervention must remain
 separate claims.
 
-Next high-information phase: diagnostic only, not a rescue. On the now-spent
-EI-BASIN-011 states, trace how much low/high q50 separation survives the first
-matched future wash before the first decision. This can distinguish immediate
-context-intervention washout from broader nonmediating q50 / slow-geometry
-explanations. Any second causal intervention must be newly preregistered and
-must not alter EI-BASIN-011's NO-SUPPORT verdict.
+Spent-state first-wash diagnostic completed after the frozen NO-SUPPORT
+verdict; it is explanatory only and does not reopen EI-BASIN-011.
+
+- diagnostic commit: `41604ff Diagnose EI-BASIN-011 first-wash geometry washout`;
+- states: **68** causal-eligible spent states;
+- matched environment pairs: **1088**;
+- original low<high q50 ordering survives the first shared future wash in only
+  **386 / 1088 = 35.48%** of matched environments;
+- per-state ordering-preservation median = **0.34375**;
+- signed q50-gap retention median = approximately **0**
+  (q10 **-0.751**, q90 **+0.774**);
+- absolute q50-gap retention median = **0.147**;
+- raw fast-context low/high arm distance retention median = **0.296**.
+
+Therefore the EI-BASIN-011 treatment is highly unstable under the first shared
+future wash: the wash usually contracts, destroys, or reverses the imposed q50
+ordering before the first prospective decision. This provides a strong
+washout/coordinate-instability explanation for the causal NO-SUPPORT result,
+but does not prove q50 is a causal mediator.
+
+File:
+`docs/experiments/EI-BASIN-011-first-wash-washout-diagnostic-v1.md`.
+
+Next high-information causal phase, if pursued: do **not** tune alpha or relax
+EI-BASIN-011. Use a new preregistered design that manipulates or restores
+q50-relevant geometry **after the shared wash and immediately before the
+future decision**, while keeping the latent slow pair fixed and measuring the
+actual decision-time q50 before outcomes. This directly separates washout from
+a genuinely nonmediating/predictive-only q50 interpretation.
 
 ---
 
