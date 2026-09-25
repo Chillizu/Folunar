@@ -3,7 +3,7 @@
 Updated: 2026-09-24
 Working directory: `/home/data/Projects/Folunar`
 Branch: `main`
-Latest research-result commit: `cf2dfbb Record EI-BASIN-005 held-out support`
+Latest research-result commit: `9b8c764 Record EI-BASIN-006 transfer support`
 
 This is the short execution handoff for the next conversation.
 `CURRENT_STATUS.md` remains the long evidence history.
@@ -1042,10 +1042,75 @@ shared-context re-expression rate under this controlled mechanism. It does not
 estimate natural frequency, does not rescue EI-BASIN-003, does not change
 EI-BASIN-004 from INCONCLUSIVE, and does not support anthropomorphic claims.
 
-Next high-information direction: do not simply repeat q50 on another similar
-controlled population. Test transfer across a genuinely different context
-intervention family or an independently defined memory-generation regime under
-a new preregistration and fresh namespace.
+EI-BASIN-006 then tested **cross-intervention transfer** using a genuinely
+different outcome family: direct isotropic shared-fast pulses in the derived
+48D decision-relevant subspace, with no cached wash during outcome probing.
+
+Development:
+
+- `a35b1d7 Develop isotropic context pulse family`;
+- pulse norms 0.25/0.5/1.0/2.0 were compared on spent EI-BASIN-005 states using
+  marginal floor/ceiling only, not q50 association;
+- fixed pulse norm **1.0** was selected before fresh data.
+
+Preregistration / runner:
+
+- `b39316f Preregister EI-BASIN-006 isotropic transfer`;
+- `d6226d7 Implement EI-BASIN-006 isotropic transfer runner`.
+
+The first fresh execution crashed before any summary/statistic because the
+runner inherited a secondary-only positive-finite `R_ctx` assertion. The frozen
+primary eligibility rule only depends on finite canonical ray fraction and q50.
+The runner was fixed in `0bb5bfa Handle undefined local R_ctx in EI-BASIN-006`
+so primary q50 remains computable while R_ctx-dependent secondary shells are
+null when unavailable. This was validated on spent/artificial smoke before the
+same frozen roots were rerun; the preregistration was not changed.
+
+EI-BASIN-006 completed with **SUPPORT**:
+
+- fresh worlds: 128;
+- k=45 geometry-valid: 113; d-norm gated: 15;
+- primary states: **90**;
+- block counts: **22 / 24 / 21 / 23**;
+- population gate required >=48 total and >=8/block, so it passed;
+- X: canonical finite-ray q50;
+- Y: 64-pulse fixed-norm isotropic shared-fast re-expression rate;
+- Spearman rho = **-0.6540325079**;
+- 100,000 block-stratified permutations;
+- extreme permutations = **0**;
+- corrected one-sided p = **9.9999e-06**;
+- frozen verdict = **SUPPORT**.
+
+Outcome rate range **0..0.6875**, median **0.296875**, mean **0.29913**.
+Secondary radial quantities are also negative (R_ctx ~-0.554, R_axis ~-0.569,
+q10/q25/q75/q90 all negative), while pulse endpoint-pair diversity is positive
+(~+0.653). Secondary metrics do not affect the verdict.
+
+One selected fresh state had invalid local R_ctx and finite-ray fraction 0.34375;
+it was excluded exactly by the frozen `insufficient_finite_probe_rays` rule and
+did not enter the 90-state primary analysis.
+
+Integrity after completion: EI-008 unchanged; canonical probe contract and
+EI-BASIN-006 preregistration unchanged; fresh roots/seed spaces disjoint from
+prior families; **294 / 294** tests pass.
+
+Files:
+
+- result: `docs/experiments/EI-BASIN-006-isotropic-transfer-result-v1.md`;
+- raw: `runs/ei-basin006-isotropic-transfer-heldout-v1/`;
+- result commit: `9b8c764 Record EI-BASIN-006 transfer support`.
+
+Current strongest controlled claim: q50 observability geometry now validates
+across two materially different shared-context outcome families — cached washes
+(EI-BASIN-005) and direct isotropic fast pulses (EI-BASIN-006). This strengthens
+mechanism-level generalization of **context-dependent latent-memory
+observability**, while still not estimating natural state frequency or
+supporting anthropomorphic interpretations.
+
+Next high-information direction: test **memory-generation transfer**, not a
+third similar context family. Keep observability measurement/outcome intervention
+fixed while changing how the latent slow-state difference itself is created,
+under a new preregistration and fresh namespace.
 
 ---
 
