@@ -3,7 +3,7 @@
 Updated: 2026-09-26
 Working directory: `/home/data/Projects/Folunar`
 Branch: `main`
-Latest research-result commit: `5e92ebc Record EI-BASIN-015 boundary-coordinate support`
+Latest research-result commit: `c7395cc Record EI-BASIN-016 observational support`
 Latest scope/model-freeze commit: `69be9c7 Develop natural boundary observational models`
 
 This is the short execution handoff for the next conversation.
@@ -1915,37 +1915,132 @@ Therefore the strongest spent/CV scope reading is:
 > beyond q50, while no detectable incremental q50 value remains once
 > `B_nat` is present.
 
-This is **not yet fresh sufficiency validation**. The model family and fixed
-coefficients were developed after observing EI-BASIN-015 data.
+The above spent/CV result was then tested prospectively in **EI-BASIN-016**
+without refitting the frozen observational models.
 
-EI-BASIN-016 candidate models are now frozen in:
+Population / scoring design:
 
-`docs/experiments/EI-BASIN-016-fixed-observational-models-v1.json`
+- `a96d007 Design EI-BASIN-016 observational validation`;
+- fixed fresh population: **64 worlds/block = 256 worlds**;
+- primary common-subset gate: **>=144 total and >=30/block**;
+- sample size used only prior natural-state observability yield, not predictive
+  effect size.
 
-They contain four serialized models:
+Preregistration / validator:
 
-- baseline;
-- baseline + log(q50);
-- baseline + `B_nat`;
-- baseline + log(q50) + `B_nat`.
+- `082e49e Preregister EI-BASIN-016 observational validation`;
+- `91a1b86 Implement EI-BASIN-016 fixed observational validator`;
+- frozen model artifact SHA-256 remained
+  `eb475c77f6bc0acd5c7cb93e84c43a4ba4d12014914c4c507fa46ae70ca69d20`;
+- no coefficient, feature scaling, transform, feature order or intercept was
+  refit on fresh data.
 
-**Do not refit these models on EI-BASIN-016 fresh validation data.**
+Fresh EI-BASIN-016 population:
 
-Immediate continuation point:
+- fresh worlds: **256**;
+- natural dormant states: **195**;
+- primary common subset: **195**;
+- block counts: **51 / 45 / 45 / 54**;
+- q50-ineligible natural states: **0**;
+- nonfinite `B_nat` states: **0**;
+- population gate passed.
 
-1. develop/preregister a fresh **observational** EI-BASIN-016 population;
-2. freeze new roots + discovery/calibration/outcome namespaces before opening
-   outcomes;
-3. compute untreated natural q50 and `B_nat` using the same definitions;
-4. apply the serialized EI-BASIN-016 models without refitting;
-5. primary questions:
-   - boundary-model proper scoring versus q50-model proper scoring;
-   - combo-model proper scoring versus boundary-only;
-6. interpret failure of combo improvement conservatively as no detected
-   incremental q50 value under this fixed model family, not universal
-   mathematical sufficiency.
+Fresh frozen-model mean log loss:
 
-Do not reopen EI-BASIN-015 or tune the frozen observational model coefficients.
+- baseline: **0.534489**;
+- q50: **0.512039**;
+- boundary: **0.438778**;
+- combo: **0.438723**.
+
+Primary preregistered contrast:
+
+    D_BQ = logloss(q50) - logloss(boundary)
+
+Observed mean:
+
+    **+0.073261**
+
+Block-stratified paired bootstrap:
+
+- **100000** replicates;
+- frozen seed **3577143160**;
+- one-sided 95% lower bound: **+0.026935**;
+- two-sided95: **[+0.016920, +0.118885]**.
+
+Therefore formal EI-BASIN-016 verdict:
+
+    **SUPPORT**
+
+The frozen local owner-boundary model prospectively outperforms the frozen q50
+model on fresh untreated natural dormant states.
+
+Fresh Brier means agree:
+
+- q50: **0.171152**;
+- boundary: **0.136470**;
+- boundary-over-q50 Brier improvement **+0.034681**;
+- one-sided lower95 **+0.023154**.
+
+Fresh rank associations:
+
+- `B_nat` vs re-expression: **rho = -0.69728**;
+- q50 vs re-expression: **rho = -0.46652**.
+
+q50 incremental-value analysis after `B_nat`:
+
+    D_CB = logloss(boundary) - logloss(combo)
+
+- observed mean **+0.0000546**;
+- one-sided lower95 **-0.002648**;
+- two-sided95 **[-0.003179, +0.003189]**;
+- status: **NO-DETECTED-INCREMENT**.
+
+This does **not** prove universal or mathematical sufficiency of `B_nat`;
+it means only that no fresh incremental q50 value was detected under the
+pre-frozen linear-logistic model family.
+
+Formal result:
+
+`docs/experiments/EI-BASIN-016-observational-result-v1.md`
+
+Result commit:
+
+`c7395cc Record EI-BASIN-016 observational support`
+
+Integrity:
+
+- EI-008 frozen candidate unchanged;
+- EI-BASIN-016 preregistration unchanged;
+- frozen model artifact hash unchanged;
+- tracked regression **294 / 294 PASS**;
+- fresh discovery / calibration / outcome seeds:
+  **32768 / 4096 / 16384**;
+- exact post-run audit against **28** checked spent/development spaces:
+  **0 discovery / 0 calibration / 0 outcome collisions**;
+- fresh seed spaces mutually disjoint.
+
+Current strongest predictive claim:
+
+> on this frozen architecture/process, local untreated owner-boundary geometry
+> (`B_nat`) is prospectively more informative for future re-expression than
+> canonical q50 under the tested frozen observational model family.
+
+Current strongest sufficiency boundary:
+
+> no incremental q50 value after `B_nat` was detected in fresh EI-BASIN-016,
+> but this is **not** a proof of universal sufficiency or conditional
+> independence.
+
+Immediate continuation point should now move to **compression / scope**, not
+refitting EI-BASIN-016:
+
+- test whether 16 calibration contexts can be reduced to 8 / 4 / 1 while
+  preserving fresh predictive value;
+- or test transfer of `B_nat` across pool size / memory-generation regimes;
+- or preregister a richer nonlinear residual-q50 test if the goal is stronger
+  sufficiency evidence.
+
+Do not reopen EI-BASIN-015/016 or tune their frozen model coefficients.
 
 ---
 
