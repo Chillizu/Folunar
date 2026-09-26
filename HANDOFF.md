@@ -3,7 +3,7 @@
 Updated: 2026-09-26
 Working directory: `/home/data/Projects/Folunar`
 Branch: `main`
-Latest research-result commit: `c7395cc Record EI-BASIN-016 observational support`
+Latest research-result commit: `d544011 Record EI-BASIN-017 four-context no-support`
 Latest scope/model-freeze commit: `69be9c7 Develop natural boundary observational models`
 
 This is the short execution handoff for the next conversation.
@@ -2031,16 +2031,108 @@ Current strongest sufficiency boundary:
 > but this is **not** a proof of universal sufficiency or conditional
 > independence.
 
-Immediate continuation point should now move to **compression / scope**, not
-refitting EI-BASIN-016:
+Compression development then fixed an outcome-independent nested context order:
 
-- test whether 16 calibration contexts can be reduced to 8 / 4 / 1 while
-  preserving fresh predictive value;
-- or test transfer of `B_nat` across pool size / memory-generation regimes;
-- or preregister a richer nonlinear residual-q50 test if the goal is stronger
-  sufficiency evidence.
+    [15,10,2,0,13,1,4,12,6,3,14,8,7,9,5,11]
 
-Do not reopen EI-BASIN-015/016 or tune their frozen model coefficients.
+Only nested subsets k=1/4/8/16 were evaluated on spent EI-BASIN-016 data.
+
+Predeclared compression gate:
+
+- Spearman(B_k,B16) >=0.90;
+- mean frozen-model log-loss degradation vs B16 <=0.01;
+- frozen B_k model still beats q50 with one-sided block-bootstrap lower95 >0.
+
+Spent development commit:
+
+`b5b2530 Develop EI-BASIN-017 four-context compression`
+
+Development results:
+
+- k=1: FAIL; rho **0.8764**, log-loss degradation **+0.04231**, q50 advantage
+  lower95 **-0.00965**;
+- k=4 `[15,10,2,0]`: PASS; rho **0.9702**, degradation **+0.00280**,
+  q50 advantage lower95 **+0.02751**;
+- k=8 `[15,10,2,0,13,1,4,12]`: PASS; rho **0.98579**, degradation
+  **+0.00153**, q50 advantage lower95 **+0.02806**;
+- k=16: reference.
+
+The smallest spent-development candidate was therefore k=4.
+
+EI-BASIN-017 then prospectively tested the fixed four-context candidate on new
+roots, without changing the subset, frozen boundary model, or 0.01
+non-inferiority margin.
+
+EI-BASIN-017 commits:
+
+- `ad3a2ed Design EI-BASIN-017 four-context validation`;
+- `be3bc7c Preregister EI-BASIN-017 four-context validation`;
+- `9095ea4 Implement EI-BASIN-017 four-context validator`;
+- `d544011 Record EI-BASIN-017 four-context no-support`.
+
+Fresh EI-BASIN-017 population:
+
+- worlds: **256**;
+- primary natural states: **196**;
+- blocks: **52 / 43 / 55 / 46**;
+- population gate passed.
+
+Fresh mean log loss:
+
+- q50: **0.550419**;
+- B4: **0.526041**;
+- B16: **0.505758**.
+
+Formal primary A, B4 superiority over q50:
+
+- mean advantage **+0.024377**;
+- one-sided lower95 **-0.011597**;
+- result: **FAIL**.
+
+Formal primary B, B4 non-inferiority vs B16:
+
+- mean B4 degradation **+0.020283**;
+- frozen margin **0.01**;
+- one-sided upper95 **+0.031713**;
+- result: **FAIL**.
+
+Formal EI-BASIN-017 verdict:
+
+    **NO-SUPPORT**
+
+Fresh coordinate fidelity remained fairly high:
+
+- Spearman(B4,B16) **0.93410**;
+- B4 outcome rho **-0.58879** vs q50 **-0.44275**.
+
+Interpretation:
+
+> four contexts retain much of the ordinal risk ranking but lose enough
+> boundary-magnitude precision to damage calibrated probability prediction.
+
+Thus 4-context compression is too aggressive under the frozen model.
+
+Integrity:
+
+- EI-008 freeze unchanged;
+- EI-BASIN-017 preregistration unchanged;
+- frozen model artifact hash unchanged;
+- tracked regression **294 / 294 PASS**;
+- fresh discovery / calibration / outcome seeds **32768 / 4096 / 16384**;
+- exact post-run audit against **31** checked prior/development spaces:
+  **0 / 0 / 0 collisions**.
+
+Immediate continuation point:
+
+- do **not** repair EI-BASIN-017;
+- the next larger subset was already fixed before EI-BASIN-017 outcome:
+  `B8 = [15,10,2,0,13,1,4,12]`;
+- B8 had already passed the same spent-development gate;
+- a separate fresh experiment may validate B8 on new roots with the same
+  q50 superiority + B16 non-inferiority structure.
+
+Do not use EI-BASIN-017 outcomes to change the B8 subset, frozen model, or
+non-inferiority margin.
 
 ---
 
