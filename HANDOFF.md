@@ -3,7 +3,7 @@
 Updated: 2026-09-27
 Working directory: `/home/data/Projects/Folunar`
 Branch: `main`
-Latest research-result commit: `8671443 Record EI-BASIN-018 eight-context support`
+Latest research-result commit: `1665955 Record EI-BASIN-019 asymmetric transfer no-support`
 Latest scope/model-freeze commit: `69be9c7 Develop natural boundary observational models`
 
 This is the short execution handoff for the next conversation.
@@ -2200,19 +2200,103 @@ Integrity:
   **0 / 0 / 0 collisions**;
 - fresh seed spaces mutually disjoint.
 
+EI-BASIN-019 then tested regime transfer of the already-frozen B8
+coordinate/model away from the historical 8-owner / 64-handle pool.
+
+Spent transfer development:
+
+- `49b3670 Develop EI-BASIN-019 pool-size transfer`;
+- development reused spent EI-BASIN-016 roots only;
+- N6 = 6 owners / 48 handles;
+- N10 = 10 owners / 80 handles;
+- frozen EI-008 candidate, B8 subset, q50 definition, calibration contexts,
+  frozen prediction coefficients and future semantics were unchanged.
+
+Fresh contract / validator:
+
+- `acb0555 Preregister EI-BASIN-019 pool-size transfer`;
+- `e4c5b4e Implement EI-BASIN-019 pool-size transfer validator`;
+- each regime used **64 worlds/block = 256 worlds**;
+- overall SUPPORT required both regimes to be TRANSFER-SUPPORT;
+- each regime required population gate + B8 superiority over q50 + B8
+  non-inferiority to B16 under the frozen **0.01** log-loss margin.
+
+N6 fresh result:
+
+- primary states: **172 / 256**;
+- blocks: **46 / 42 / 43 / 41**;
+- q50 log loss **0.564303**;
+- B8 log loss **0.489552**;
+- B16 log loss **0.488375**;
+- B8-over-q50 mean **+0.074751**, lower95 **+0.038692** -> PASS;
+- B8-minus-B16 mean **+0.001177**, upper95 **+0.007923 < 0.01** -> PASS;
+- Spearman(B8,B16) **0.980671**;
+- regime verdict: **TRANSFER-SUPPORT**.
+
+N10 fresh result:
+
+- primary states: **203 / 256**;
+- blocks: **50 / 55 / 46 / 52**;
+- q50 log loss **0.527217**;
+- B8 log loss **0.490864**;
+- B16 log loss **0.477445**;
+- B8-over-q50 mean **+0.036353**, lower95 **-0.017060** -> FAIL;
+- B8-minus-B16 mean **+0.013419**, upper95 **+0.021022 > 0.01** -> FAIL;
+- Spearman(B8,B16) **0.977101**;
+- regime verdict: **TRANSFER-NO-SUPPORT**.
+
+Overall EI-BASIN-019 verdict:
+
+    **NO-SUPPORT**
+
+because both population gates passed but N10 failed both frozen predictive
+conditions. N6 cannot rescue N10.
+
+Interpretation:
+
+> pool-size transfer is asymmetric. The frozen B8 coordinate/model transfers
+> from 8 owners down to 6 owners, but not from 8 owners up to 10 owners under
+> the same predictive contract.
+
+The N10 failure occurs despite high B8/B16 rank fidelity, so the strongest
+current hypothesis is not loss of ordinal boundary geometry. Instead, larger
+pool complexity appears to increase the calibration precision/context budget
+needed for fixed-probability prediction.
+
+Integrity:
+
+- EI-008 freeze unchanged;
+- EI-BASIN-019 preregistration unchanged;
+- frozen EI-BASIN-016 model hash unchanged;
+- tracked regression **294 / 294 PASS**;
+- each fresh regime used discovery / calibration / outcome seeds
+  **32768 / 4096 / 16384**;
+- all six N6/N10 fresh spaces were preregistered mutually disjoint;
+- exact preregistration audit against **37** checked EI-BASIN-004..018
+  historical/development spaces found **0 / 0 / 0 collisions** for both
+  regimes.
+
+Formal EI-BASIN-019 result:
+
+`docs/experiments/EI-BASIN-019-poolsize-transfer-result-v1.md`
+
+Result commit:
+
+`1665955 Record EI-BASIN-019 asymmetric transfer no-support`
+
 Immediate continuation point:
 
-- do **not** repair or reinterpret EI-BASIN-017;
-- do **not** retune EI-BASIN-018;
-- if minimum calibration budget matters, use a separately frozen intermediate
-  candidate (for example k=6) and explicitly treat it as adaptive follow-up
-  after the 4-fail / 8-pass evidence;
-- otherwise higher-information work is regime transfer of the fixed B8
-  coordinate across pool size / memory-generation regimes.
-
-Formal EI-BASIN-018 result:
-
-`docs/experiments/EI-BASIN-018-eight-context-result-v1.md`
+- do **not** tune B8 or the 0.01 margin to rescue N10;
+- use spent N10/N6/N8 data to decompose why B8 calibration degrades while
+  B8/B16 ordinal fidelity remains high;
+- highest-value diagnostics are:
+  1. calibration-context variance / boundary-density versus pool size;
+  2. decision-relevant basis rank / owner-boundary crowding across N6/N8/N10;
+  3. whether B16 itself is stable across regimes;
+  4. whether frozen-model covariate shift, rather than context compression
+     alone, explains the N10 loss;
+- only after that decomposition should any new fresh rescue/transfer contract
+  be designed.
 
 ---
 
