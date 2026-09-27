@@ -4,7 +4,7 @@ Updated: 2026-09-27
 Working directory: `/home/data/Projects/Folunar`
 Branch: `main`
 Latest research-result commit: `1665955 Record EI-BASIN-019 asymmetric transfer no-support`
-Latest scope/model-freeze commit: `69be9c7 Develop natural boundary observational models`
+Latest scope/model-freeze commit: `69be9c7 Develop natural boundary observational models`\nLatest spent diagnostic commit: `ee57d93 Diagnose EI-BASIN-019 transfer failure`
 
 This is the short execution handoff for the next conversation.
 `CURRENT_STATUS.md` remains the long evidence history.
@@ -2284,19 +2284,82 @@ Result commit:
 
 `1665955 Record EI-BASIN-019 asymmetric transfer no-support`
 
+Spent EI-BASIN-019 failure decomposition completed in:
+
+`ee57d93 Diagnose EI-BASIN-019 transfer failure`
+
+Files:
+
+- `experiments/ei_basin019_transfer_failure_diagnostic.py`
+- `docs/experiments/EI-BASIN-019-transfer-failure-diagnostic-v1.md`
+- raw reconstruction:
+  `runs/ei-basin019-poolsize-transfer-diagnostic-v1.json`
+- spent N10 fixed-order budget curve:
+  `runs/ei-basin019-poolsize-transfer-n10-budget-curve-v1.json`
+
+Key spent findings:
+
+- canonical basis rank: N6 **47**, N8/N10 **48**; rank does not explain N10;
+- mean 16-context boundary SD:
+  N6 **0.02890**, N8 **0.02867**, N10 **0.03145**;
+- mean |B8-B16|:
+  N6 **0.00690**, N8 **0.00628**, N10 **0.00676**;
+- mean |p(B8)-p(B16)|:
+  N6 **0.02723**, N8 **0.02573**, N10 **0.02472**;
+- therefore N10 does not fail because average coordinate approximation error
+  suddenly becomes much larger.
+
+The important difference is conditional error alignment:
+
+- Spearman(dp, B16 residual):
+  N6 **+0.0418**, N8 **-0.0419**, N10 **-0.1702**;
+- mean dp*residual:
+  N6 **+0.000471**, N8 **+0.000264**, N10 **-0.001479**;
+- N10 median B8-minus-B16 loss is already positive (**+0.00146**);
+- the ten largest positive N10 penalties contribute about **81.7%** of the net
+  compression loss.
+
+Spent block-held-out intercept+slope recalibration:
+
+- N6 recalibrated B8/B16 gap **+0.00071**;
+- N8 gap **+0.00098**;
+- N10 gap remains **+0.01001**.
+
+Thus simple global probability recalibration explains only part of N10.
+
+The fixed, outcome-independent context-order budget curve is non-monotonic on
+spent N10 outcomes:
+
+- k4 degradation **+0.01353**;
+- k5 **+0.00938**;
+- k6 **+0.00940**;
+- k7 **+0.01073**;
+- k8 **+0.01342**;
+- k10 **+0.00822**;
+- k12 **+0.00500**;
+- k14 **+0.00159**;
+- k16 **0**.
+
+Therefore do **not** summarize the failure as simply "N10 needs more contexts."
+
+Current strongest spent interpretation:
+
+> context **composition** becomes regime-sensitive. The fixed B8 subset remains
+> close to B16 geometrically, but its approximation errors become conditionally
+> misaligned with future outcomes under the larger pool.
+
 Immediate continuation point:
 
-- do **not** tune B8 or the 0.01 margin to rescue N10;
-- use spent N10/N6/N8 data to decompose why B8 calibration degrades while
-  B8/B16 ordinal fidelity remains high;
-- highest-value diagnostics are:
-  1. calibration-context variance / boundary-density versus pool size;
-  2. decision-relevant basis rank / owner-boundary crowding across N6/N8/N10;
-  3. whether B16 itself is stable across regimes;
-  4. whether frozen-model covariate shift, rather than context compression
-     alone, explains the N10 loss;
-- only after that decomposition should any new fresh rescue/transfer contract
-  be designed.
+- do **not** choose k5/k6/k10/k12 from the spent N10 outcome curve and promote
+  it directly to fresh testing;
+- do **not** tune B8 or the 0.01 margin to rescue EI-BASIN-019;
+- next develop an **outcome-independent, geometry-only cross-regime context
+  selection rule** using spent N6/N8/N10 states, e.g. minimizing B16
+  reconstruction error across regimes without reading future re-expression;
+- alternatively, formally validate full B16 transfer across pool sizes before
+  revisiting compression;
+- only after a geometry-only rule or full-coordinate transfer target is frozen
+  should a new fresh namespace be opened.
 
 ---
 
