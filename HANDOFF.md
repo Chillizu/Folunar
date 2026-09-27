@@ -1,9 +1,9 @@
 # HANDOFF.md — Folunar active research handoff
 
-Updated: 2026-09-26
+Updated: 2026-09-27
 Working directory: `/home/data/Projects/Folunar`
 Branch: `main`
-Latest research-result commit: `d544011 Record EI-BASIN-017 four-context no-support`
+Latest research-result commit: `8671443 Record EI-BASIN-018 eight-context support`
 Latest scope/model-freeze commit: `69be9c7 Develop natural boundary observational models`
 
 This is the short execution handoff for the next conversation.
@@ -2122,23 +2122,103 @@ Integrity:
 - exact post-run audit against **31** checked prior/development spaces:
   **0 / 0 / 0 collisions**.
 
+EI-BASIN-018 then prospectively tested the already-fixed eight-context
+candidate on new roots. The B8 subset had been fixed before EI-BASIN-017
+outcomes were opened:
+
+    B8 = [15,10,2,0,13,1,4,12]
+
+EI-BASIN-018 commits:
+
+- `b2b5b30 Design EI-BASIN-018 eight-context validation`;
+- `01ec5b3 Preregister EI-BASIN-018 eight-context validation`;
+- `70d78f1 Implement EI-BASIN-018 eight-context validator`;
+- `8671443 Record EI-BASIN-018 eight-context support`.
+
+Fresh EI-BASIN-018 population:
+
+- worlds: **288**;
+- primary natural states: **216**;
+- blocks: **57 / 53 / 53 / 53**;
+- population gate passed.
+
+Fresh mean log loss:
+
+- q50: **0.604269**;
+- B8: **0.503995**;
+- B16: **0.502089**.
+
+Formal primary A, B8 superiority over q50:
+
+- mean advantage **+0.100273**;
+- one-sided lower95 **+0.049236**;
+- result: **PASS**.
+
+Formal primary B, B8 non-inferiority vs B16:
+
+- mean B8 degradation **+0.001906**;
+- frozen non-inferiority margin **0.01**;
+- one-sided upper95 **+0.009151 < 0.01**;
+- result: **PASS**.
+
+Formal EI-BASIN-018 verdict:
+
+    **SUPPORT**
+
+Fresh coordinate fidelity:
+
+- Spearman(B8,B16) **0.982266**;
+- prediction MAE B8 vs B16 **0.025730**;
+- B8 outcome rho **-0.662414**;
+- B16 outcome rho **-0.669731**;
+- q50 outcome rho **-0.394737**.
+
+Therefore the current compression evidence is:
+
+- **16 contexts:** fresh predictive SUPPORT (EI-BASIN-016);
+- **8 contexts:** fresh non-inferior SUPPORT (EI-BASIN-018);
+- **4 contexts:** fresh NO-SUPPORT (EI-BASIN-017).
+
+Interpretation:
+
+> the fixed eight-context coordinate preserves the predictive utility of the
+> sixteen-context coordinate within the preregistered 0.01 log-loss tolerance,
+> while using **50% fewer calibration contexts**.
+
+This does not establish that eight contexts are minimal. The tested evidence
+only places the supported/unsupported boundary somewhere between the fixed
+four- and eight-context candidates.
+
+Integrity:
+
+- EI-008 freeze unchanged;
+- EI-BASIN-018 preregistration unchanged;
+- frozen EI-BASIN-016 model artifact hash unchanged;
+- tracked regression **294 / 294 PASS**;
+- fresh discovery / calibration / outcome seeds **36864 / 4608 / 18432**;
+- preregistered exact audit against **34** checked prior/development spaces:
+  **0 / 0 / 0 collisions**;
+- fresh seed spaces mutually disjoint.
+
 Immediate continuation point:
 
-- do **not** repair EI-BASIN-017;
-- the next larger subset was already fixed before EI-BASIN-017 outcome:
-  `B8 = [15,10,2,0,13,1,4,12]`;
-- B8 had already passed the same spent-development gate;
-- a separate fresh experiment may validate B8 on new roots with the same
-  q50 superiority + B16 non-inferiority structure.
+- do **not** repair or reinterpret EI-BASIN-017;
+- do **not** retune EI-BASIN-018;
+- if minimum calibration budget matters, use a separately frozen intermediate
+  candidate (for example k=6) and explicitly treat it as adaptive follow-up
+  after the 4-fail / 8-pass evidence;
+- otherwise higher-information work is regime transfer of the fixed B8
+  coordinate across pool size / memory-generation regimes.
 
-Do not use EI-BASIN-017 outcomes to change the B8 subset, frozen model, or
-non-inferiority margin.
+Formal EI-BASIN-018 result:
+
+`docs/experiments/EI-BASIN-018-eight-context-result-v1.md`
 
 ---
 
 ## 9. Miodesk connector/schema snapshot
 
-Snapshot updated from this active ChatGPT conversation on **2026-09-26**.
+Snapshot updated from this active ChatGPT conversation on **2026-09-27**.
 
 Miodesk status:
 
