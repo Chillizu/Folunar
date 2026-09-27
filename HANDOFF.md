@@ -3,7 +3,7 @@
 Updated: 2026-09-27
 Working directory: `/home/data/Projects/Folunar`
 Branch: `main`
-Latest research-result commit: `1665955 Record EI-BASIN-019 asymmetric transfer no-support`
+Latest research-result commit: `8595bf8 Record EI-BASIN-021 full-B16 transfer support`
 Latest scope/model-freeze commit: `69be9c7 Develop natural boundary observational models`
 Latest spent diagnostic commit: `ee57d93 Diagnose EI-BASIN-019 transfer failure`
 
@@ -14,63 +14,85 @@ This is the short execution handoff for the next conversation.
 
 ## 0. Immediate continuation point
 
-The active frontier is now **post EI-BASIN-019 asymmetric pool-size transfer**.
+The active frontier is now **post EI-BASIN-021 full-B16 pool-size transfer**.
 
 Current formal edge:
 
-- EI-BASIN-016: frozen full-context `B_nat` observational model **SUPPORT**;
+- EI-BASIN-016: full-context `B_nat` observational model **SUPPORT**;
 - EI-BASIN-017: fixed 4-context compression **NO-SUPPORT**;
-- EI-BASIN-018: fixed 8-context compression **SUPPORT** and non-inferior to B16;
-- EI-BASIN-019 N6 / 48 handles: **TRANSFER-SUPPORT**;
-- EI-BASIN-019 N10 / 80 handles: **TRANSFER-NO-SUPPORT**;
-- EI-BASIN-019 overall: **NO-SUPPORT**.
+- EI-BASIN-018: fixed 8-context compression **SUPPORT** in N8;
+- EI-BASIN-019 N6: compressed B8 **TRANSFER-SUPPORT**;
+- EI-BASIN-019 N10: compressed B8 **TRANSFER-NO-SUPPORT**;
+- EI-BASIN-019 overall: **NO-SUPPORT**;
+- EI-BASIN-021 N6: full B16 **FULL-TRANSFER-SUPPORT**;
+- EI-BASIN-021 N10: full B16 **FULL-TRANSFER-SUPPORT**;
+- EI-BASIN-021 overall: **SUPPORT**.
 
 Latest formal result:
 
-`1665955 Record EI-BASIN-019 asymmetric transfer no-support`
+`8595bf8 Record EI-BASIN-021 full-B16 transfer support`
 
-Latest spent failure decomposition:
+Canonical full-result detail restored by:
 
-`ee57d93 Diagnose EI-BASIN-019 transfer failure`
+`a3542c2 Restore full EI-BASIN-021 result detail`
 
-The N10 failure is not explained by a basis-rank collapse, a large increase in
-mean |B8-B16|, or a simple global intercept/slope calibration shift.
+The key separation is now prospectively established:
 
-Spent evidence instead indicates **regime-sensitive context composition**:
+> the full owner-boundary reaction-coordinate predictor transfers across the
+> tested N6/N8/N10 pool-size range, while the fixed eight-context compression
+> fails at N10.
 
-- B8/B16 rank fidelity remains high at N10;
-- B8 approximation errors become more conditionally misaligned with future
-  outcome residuals;
-- the fixed, pre-existing k=1..16 context-order budget curve is non-monotonic;
-- therefore do not select k or contexts from N10 outcome performance.
+Thus the EI-BASIN-019 N10 failure is **compression-specific under the tested
+contracts**, not a failure of the full B16 predictor.
+
+Fresh EI-BASIN-021 summary:
+
+- N6 primary states: **184 / 256**, blocks **49 / 46 / 44 / 45**;
+- N10 primary states: **213 / 256**, blocks **53 / 51 / 55 / 54**;
+- N6 `logloss(q50)-logloss(B16)` mean **+0.065040**, lower95 **+0.011508**;
+- N10 mean **+0.076015**, lower95 **+0.030159**;
+- N6 B16 outcome rho **-0.65210**;
+- N10 B16 outcome rho **-0.59672**;
+- both regime population gates passed;
+- overall EI-BASIN-021 verdict: **SUPPORT**.
+
+Integrity:
+
+- EI-008 frozen candidate unchanged;
+- EI-BASIN-021 preregistration unchanged from `1484553`;
+- frozen EI-BASIN-016 model hash unchanged;
+- tracked deterministic regression **294 / 294 PASS**;
+- per regime fresh seed counts **32768 / 4096 / 16384**;
+- N6/N10 spaces mutually disjoint;
+- exact pre-prereg audit against **40** historical/development spaces: **0 collisions**.
+
+EI-BASIN-020 compression development remains development-only:
+
+- geometry-only B8G frozen at
+  `[0,1,2,3,4,7,10,11]` in `91865ad`;
+- probability-preserving B8P frozen at
+  `[0,4,6,8,9,12,13,15]` in `ee61e1e`;
+- B8P post-freeze spent sanity recorded in `cb5e9f9`;
+- neither B8G nor B8P produced a compelling spent N10 rescue under the old
+  compressed transfer contract;
+- do not retune either selector from spent N10 outcomes.
 
 Immediate next action:
 
-> develop an **outcome-independent, geometry-only cross-regime context
-> selection rule** using spent N6/N8/N10 geometry only, with B16 reconstruction
-> as the target and no future re-expression values in the objective.
+> develop a **regime-robust compression rule** against the now-validated B16
+> reference, without using future outcome during selector design.
 
-Preferred first development target:
+High-information directions:
 
-- keep the budget fixed at **8 contexts** to isolate **composition** from
-  context count;
-- search all 8-of-16 subsets using only per-state boundary vectors;
-- optimize a robust cross-regime B16-reconstruction objective;
-- freeze deterministic tie-breaking;
-- evaluate geometry-only held-out diagnostics before considering any new fresh
-  outcome namespace.
+1. fixed-budget context sampling/aggregation rather than one fixed subset;
+2. randomized or stratified 8-context estimators of B16;
+3. geometry-derived adaptive acquisition with a fixed expected context budget;
+4. low-rank / quadrature approximation to the 16-context mean;
+5. explicit pre-outcome compression-error guarantees relative to B16.
 
-Alternative path if geometry-only compression remains unstable:
-
-- formally validate full B16 transfer before revisiting compression.
-
-Research discipline remains strict:
-
-- do not repair EI-BASIN-019;
-- do not tune the 0.01 margin;
-- do not use N10 outcome scores to choose a new subset;
-- do not open fresh formal seeds until a new falsifiable contract and runner are
-  separately frozen.
+Do not reopen/refit EI-BASIN-021.
+Do not reinterpret EI-BASIN-019 as SUPPORT.
+Do not select contexts from spent N10 outcome performance.
 
 Tracked deterministic regression baseline remains **294 / 294 PASS**.
 
@@ -2377,16 +2399,14 @@ Current strongest spent interpretation:
 
 Immediate continuation point:
 
-- do **not** choose k5/k6/k10/k12 from the spent N10 outcome curve and promote
-  it directly to fresh testing;
-- do **not** tune B8 or the 0.01 margin to rescue EI-BASIN-019;
-- next develop an **outcome-independent, geometry-only cross-regime context
-  selection rule** using spent N6/N8/N10 states, e.g. minimizing B16
-  reconstruction error across regimes without reading future re-expression;
-- alternatively, formally validate full B16 transfer across pool sizes before
-  revisiting compression;
-- only after a geometry-only rule or full-coordinate transfer target is frozen
-  should a new fresh namespace be opened.
+- EI-BASIN-021 has now prospectively shown that full B16 transfers in both N6
+  and N10;
+- therefore the unresolved problem is compression, not full-coordinate
+  transfer;
+- keep B8G/B8P frozen as development artifacts;
+- do not mine spent N10 outcomes for a replacement subset;
+- next compression work must be outcome-independent and measured against the
+  transferable B16 reference before any new fresh outcome namespace opens.
 
 ---
 
