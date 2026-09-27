@@ -4,7 +4,8 @@ Updated: 2026-09-27
 Working directory: `/home/data/Projects/Folunar`
 Branch: `main`
 Latest research-result commit: `1665955 Record EI-BASIN-019 asymmetric transfer no-support`
-Latest scope/model-freeze commit: `69be9c7 Develop natural boundary observational models`\nLatest spent diagnostic commit: `ee57d93 Diagnose EI-BASIN-019 transfer failure`
+Latest scope/model-freeze commit: `69be9c7 Develop natural boundary observational models`
+Latest spent diagnostic commit: `ee57d93 Diagnose EI-BASIN-019 transfer failure`
 
 This is the short execution handoff for the next conversation.
 `CURRENT_STATUS.md` remains the long evidence history.
@@ -13,41 +14,67 @@ This is the short execution handoff for the next conversation.
 
 ## 0. Immediate continuation point
 
-The active frontier is now **post EI-BASIN-003 formal NO-GO**.
+The active frontier is now **post EI-BASIN-019 asymmetric pool-size transfer**.
 
-Latest chain:
+Current formal edge:
 
-- `944ef95` — freeze EI-CAP-002 preregistration
-- `6ad32d5` — freeze EI-CAP-002 implementation
-- `6fa086d` — record EI-CAP-002 **62/62 PASS**
-- `d3b8a78` — freeze EI-CHOICE-001 preregistration
-- `83b3ce4` — freeze EI-CHOICE-001 implementation
-- `fa56285` — record EI-CHOICE-001 **15/26 NO-GO**
-- `05c77b5` — freeze EI-CHOICE-002 preregistration
-- `975f399` — freeze EI-CHOICE-002 implementation
-- `e623348` — record EI-CHOICE-002 **37/37 PASS**
-- `f6ffa88` — freeze EI-CHOICE-003 preregistration
-- `8d36b2f` — freeze EI-CHOICE-003 implementation
-- `5133f63` — record EI-CHOICE-003 **24/30 NO-GO**
-- `957d05c` — freeze EI-BASIN-001 preregistration
-- `6c57170` — freeze EI-BASIN-001 implementation
-- `829ce28` — freeze EI-BASIN-001 Track-A predictor before holdout
-- `e131877` — record EI-BASIN-001 **39/39 PASS**
-- `50689ab` — freeze EI-BASIN-002 preregistration
-- `488221d` — freeze EI-BASIN-002 implementation
-- `09940e1` — record EI-BASIN-002 **42/42 PASS**
-- `8bfd4b1` — record EI-BASIN-003 spent local-coordinate feasibility (**Band A exploratory**)
-- `ce6708b` — freeze EI-BASIN-003 fresh equivalence preregistration
-- `8a5a0b2` — freeze EI-BASIN-003 formal implementation
-- formal EI-BASIN-003 run — **38/40 NO-GO** (coverage checks 03/04 fail)
+- EI-BASIN-016: frozen full-context `B_nat` observational model **SUPPORT**;
+- EI-BASIN-017: fixed 4-context compression **NO-SUPPORT**;
+- EI-BASIN-018: fixed 8-context compression **SUPPORT** and non-inferior to B16;
+- EI-BASIN-019 N6 / 48 handles: **TRANSFER-SUPPORT**;
+- EI-BASIN-019 N10 / 80 handles: **TRANSFER-NO-SUPPORT**;
+- EI-BASIN-019 overall: **NO-SUPPORT**.
 
-Full deterministic regression before the EI-BASIN-003 formal run:
+Latest formal result:
 
-**294 / 294 tests passing.**
+`1665955 Record EI-BASIN-019 asymmetric transfer no-support`
+
+Latest spent failure decomposition:
+
+`ee57d93 Diagnose EI-BASIN-019 transfer failure`
+
+The N10 failure is not explained by a basis-rank collapse, a large increase in
+mean |B8-B16|, or a simple global intercept/slope calibration shift.
+
+Spent evidence instead indicates **regime-sensitive context composition**:
+
+- B8/B16 rank fidelity remains high at N10;
+- B8 approximation errors become more conditionally misaligned with future
+  outcome residuals;
+- the fixed, pre-existing k=1..16 context-order budget curve is non-monotonic;
+- therefore do not select k or contexts from N10 outcome performance.
+
+Immediate next action:
+
+> develop an **outcome-independent, geometry-only cross-regime context
+> selection rule** using spent N6/N8/N10 geometry only, with B16 reconstruction
+> as the target and no future re-expression values in the objective.
+
+Preferred first development target:
+
+- keep the budget fixed at **8 contexts** to isolate **composition** from
+  context count;
+- search all 8-of-16 subsets using only per-state boundary vectors;
+- optimize a robust cross-regime B16-reconstruction objective;
+- freeze deterministic tie-breaking;
+- evaluate geometry-only held-out diagnostics before considering any new fresh
+  outcome namespace.
+
+Alternative path if geometry-only compression remains unstable:
+
+- formally validate full B16 transfer before revisiting compression.
+
+Research discipline remains strict:
+
+- do not repair EI-BASIN-019;
+- do not tune the 0.01 margin;
+- do not use N10 outcome scores to choose a new subset;
+- do not open fresh formal seeds until a new falsifiable contract and runner are
+  separately frozen.
+
+Tracked deterministic regression baseline remains **294 / 294 PASS**.
 
 FOUNDATION §38 remains **OPEN / exploratory**.
-
-Do not open another fresh formal seed namespace until a new falsifiable contract is preregistered and its implementation is separately frozen.
 
 ---
 
