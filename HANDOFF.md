@@ -4,6 +4,9 @@ Updated: 2026-09-27
 Working directory: `/home/data/Projects/Folunar`
 Branch: `main`
 Latest research-result commit: `8595bf8 Record EI-BASIN-021 full-B16 transfer support`
+Latest result-detail fix: `a3542c2 Restore full EI-BASIN-021 result detail`
+Latest handoff commit before this checkpoint: `401d15f Update handoff after EI-BASIN-021`
+Latest compression-development commit: `cb5e9f9 Record EI-BASIN-020 B8P spent sanity`
 Latest scope/model-freeze commit: `69be9c7 Develop natural boundary observational models`
 Latest spent diagnostic commit: `ee57d93 Diagnose EI-BASIN-019 transfer failure`
 
@@ -2457,9 +2460,9 @@ PYTHONPATH=src python -m unittest discover -s tests
 
 Expected candidate-diff exit code: 0.
 
-Current deterministic regression baseline before the EI-BASIN-003 formal run:
+Current tracked deterministic regression baseline after EI-BASIN-021:
 
-**294 tests passing.**
+**294 / 294 PASS.**
 
 ---
 
