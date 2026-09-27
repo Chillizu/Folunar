@@ -7,42 +7,38 @@ Per-regime statuses:
 - N6 / 6 owners / 48 handles: **FULL-TRANSFER-SUPPORT**
 - N10 / 10 owners / 80 handles: **FULL-TRANSFER-SUPPORT**
 
-EI-BASIN-019 remains formally closed as NO-SUPPORT.
+EI-BASIN-019 remains formally closed as **NO-SUPPORT**.
 
 EI-BASIN-020 remains development-only.
 
 ## Purpose
 
-EI-BASIN-021 prospectively tested whether the already-frozen **full sixteen-
-context owner-boundary predictor** transfers away from the historical
-8-owner / 64-handle regime.
+EI-BASIN-021 removes compression from the transfer question.
 
-Compression is excluded from the formal question.
+It asks whether the already-frozen full sixteen-context owner-boundary
+observational predictor B16 transfers from the historical N8 / 64-handle regime
+to both:
 
-The frozen full B16 predictor is compared against the frozen q50 predictor on
-new fresh N6 and N10 populations.
+- N6 / 48 handles;
+- N10 / 80 handles.
 
-No model parameter is refit.
+No B8, B8G or B8P coordinate enters the formal verdict.
 
 ## Frozen artifacts
 
 Design:
 
-- `docs/experiments/EI-BASIN-021-full-b16-transfer-design-v1.md`
-- commit:
-  `db7afeb Design EI-BASIN-021 full-B16 transfer`
+- `db7afeb Design EI-BASIN-021 full-B16 transfer`
 
 Preregistration:
 
 - `docs/experiments/EI-BASIN-021-full-b16-transfer-preregister-v1.md`
-- commit:
-  `1484553 Preregister EI-BASIN-021 full-B16 transfer`
+- `1484553 Preregister EI-BASIN-021 full-B16 transfer`
 
 Validator:
 
 - `experiments/ei_basin021_full_b16_transfer.py`
-- commit:
-  `e0fdf34 Implement EI-BASIN-021 full-B16 transfer validator`
+- `e0fdf34 Implement EI-BASIN-021 full-B16 transfer validator`
 
 Frozen observational model artifact:
 
@@ -50,101 +46,82 @@ Frozen observational model artifact:
 - SHA-256:
   `eb475c77f6bc0acd5c7cb93e84c43a4ba4d12014914c4c507fa46ae70ca69d20`
 
-## Fresh population
+No model coefficient, scale, feature transform or intercept was refit.
+
+## Fresh populations
 
 Each regime used exactly:
 
-- 64 worlds/block
-- 4 blocks
-- 256 worlds total
+    64 worlds/block x 4 blocks = 256 worlds
 
-Per-regime gate:
+### N6
 
-- >=128 primary states total
-- >=24 primary states in every block
+Primary natural states:
 
-No staged accrual.
-No extra roots.
-
-### N6 population
-
-Natural dormant / primary states:
-
-    **184 / 256**
+- **184 / 256**
 
 Block counts:
 
-- block 0: **49**
-- block 1: **46**
-- block 2: **44**
-- block 3: **45**
+- 49 / 46 / 44 / 45
 
-Population gate: **PASS**
+Population gate:
+
+- required >=128 total and >=24/block
+- **PASS**
 
 Exclusions:
 
 - no natural dormant state: **72**
 - other primary exclusions: **0**
 
-### N10 population
+### N10
 
-Natural dormant / primary states:
+Primary natural states:
 
-    **213 / 256**
+- **213 / 256**
 
 Block counts:
 
-- block 0: **53**
-- block 1: **51**
-- block 2: **55**
-- block 3: **54**
+- 53 / 51 / 55 / 54
 
-Population gate: **PASS**
+Population gate:
+
+- **PASS**
 
 Exclusions:
 
 - no natural dormant state: **43**
 - other primary exclusions: **0**
 
-## Primary scoring rule
+## N6 fresh full-B16 transfer
 
-Per state:
-
-    D_16Q = logloss(q50) - logloss(B16)
-
-Positive means frozen B16 is better.
-
-Inference:
-
-- 100000 paired state-level bootstrap replicates
-- resampling within block
-- observed block sizes preserved
-
-Per-regime SUPPORT requires:
-
-- population gate passes
-- mean D_16Q > 0
-- one-sided 95% lower bootstrap bound > 0
-
-## N6 result
-
-Fresh mean log loss:
+Mean log loss:
 
 - q50: **0.577828**
 - B16: **0.512789**
 
-Observed mean advantage:
+Primary contrast:
+
+    D_16Q = logloss(q50) - logloss(B16)
+
+Observed mean:
 
     **+0.065040**
 
-Bootstrap:
+Preregistered block-stratified paired bootstrap:
 
-- frozen seed: **782793188**
-- one-sided lower95: **+0.011508**
-- two-sided95: **[-0.000235, +0.120871]**
-- one-sided upper95: **+0.112625**
+- 100000 replicates
+- seed **782793188**
 
-The preregistered one-sided superiority condition passes.
+One-sided lower95:
+
+    **+0.011508**
+
+Two-sided95:
+
+    **[-0.000235, +0.120871]**
+
+The preregistered formal rule uses the one-sided lower bound.
 
 Therefore:
 
@@ -154,51 +131,46 @@ Secondary Brier:
 
 - q50: **0.198221**
 - B16: **0.163762**
-- mean B16 improvement: **+0.034460**
+- mean improvement: **+0.034460**
 - one-sided lower95: **+0.019132**
 
-Fresh B16 outcome rank association:
+Fresh B16 vs future re-expression:
 
-- Spearman rho: **-0.65210**
+- Spearman rho: **-0.652098**
 
-Mean observed re-expression rate:
+Block mean log loss:
 
-- **0.46467**
+- block0: q50 0.57825, B16 0.50120
+- block1: q50 0.63329, B16 0.52568
+- block2: q50 0.50109, B16 0.56233
+- block3: q50 0.59571, B16 0.46379
 
-Mean frozen predicted probability:
+Three blocks favor B16 strongly; block2 reverses numerically, but the formal
+block-stratified aggregate passes.
 
-- q50: **0.42773**
-- B16: **0.47333**
+## N10 fresh full-B16 transfer
 
-Block-level mean log loss:
-
-- block 0: q50 0.57825, B16 **0.50120**
-- block 1: q50 0.63329, B16 **0.52568**
-- block 2: q50 **0.50109**, B16 0.56233
-- block 3: q50 0.59571, B16 **0.46379**
-
-Three of four blocks favor B16 numerically; the formal inference is the
-preregistered block-stratified aggregate.
-
-## N10 result
-
-Fresh mean log loss:
+Mean log loss:
 
 - q50: **0.572629**
 - B16: **0.496614**
 
-Observed mean advantage:
+Primary contrast observed mean:
 
     **+0.076015**
 
-Bootstrap:
+Preregistered block-stratified paired bootstrap:
 
-- frozen seed: **1688640528**
-- one-sided lower95: **+0.030159**
-- two-sided95: **[+0.020555, +0.127028]**
-- one-sided upper95: **+0.119271**
+- 100000 replicates
+- seed **1688640528**
 
-The preregistered superiority condition passes clearly.
+One-sided lower95:
+
+    **+0.030159**
+
+Two-sided95:
+
+    **[+0.020555, +0.127028]**
 
 Therefore:
 
@@ -208,43 +180,27 @@ Secondary Brier:
 
 - q50: **0.194363**
 - B16: **0.155151**
-- mean B16 improvement: **+0.039212**
+- mean improvement: **+0.039212**
 - one-sided lower95: **+0.025813**
 
-Fresh B16 outcome rank association:
+Fresh B16 vs future re-expression:
 
-- Spearman rho: **-0.59672**
+- Spearman rho: **-0.596719**
 
-Mean observed re-expression rate:
+Block mean log loss:
 
-- **0.52465**
-
-Mean frozen predicted probability:
-
-- q50: **0.54306**
-- B16: **0.52548**
-
-Block-level mean log loss:
-
-- block 0: q50 0.61152, B16 **0.51447**
-- block 1: q50 0.44787, B16 **0.35473**
-- block 2: q50 0.64383, B16 **0.53587**
-- block 3: q50 0.57977, B16 **0.57312**
+- block0: q50 0.61152, B16 0.51447
+- block1: q50 0.44787, B16 0.35473
+- block2: q50 0.64383, B16 0.53587
+- block3: q50 0.57977, B16 0.57312
 
 All four N10 blocks favor B16 numerically.
 
 ## Overall formal verdict
 
-Preregistered rule:
+The preregistered rule requires both regimes to be FULL-TRANSFER-SUPPORT.
 
-- SUPPORT iff N6 and N10 are both FULL-TRANSFER-SUPPORT
-- NO-SUPPORT iff both gates pass and at least one regime is
-  FULL-TRANSFER-NO-SUPPORT
-- INCONCLUSIVE iff either population gate fails
-
-Both population gates pass.
-
-Both regimes are FULL-TRANSFER-SUPPORT.
+Both pass.
 
 Therefore:
 
@@ -252,156 +208,136 @@ Therefore:
 
 ## Mechanistic interpretation
 
-This result cleanly separates **full-coordinate transfer** from **compressed
-coordinate transfer**.
+This result sharply localizes the EI-BASIN-019 N10 failure.
 
-The frozen full sixteen-context owner-boundary predictor transfers from the
-historical N8 / 64-handle regime to both:
+EI-BASIN-019 showed:
 
-- N6 / 48 handles
-- N10 / 80 handles
+- frozen compressed B8 transfers to N6;
+- frozen compressed B8 fails the transfer contract at N10.
 
-without refitting.
+EI-BASIN-021 now shows:
 
-Therefore the EI-BASIN-019 N10 failure cannot be attributed to disappearance
-of the full owner-boundary predictive mechanism.
+- the full B16 frozen predictor transfers to N6;
+- the full B16 frozen predictor also transfers to N10.
 
-The strongest current interpretation is:
+Therefore the strongest supported interpretation is:
 
-> the local owner-boundary reaction coordinate itself transfers across the
-> tested pool-size range, while the fixed eight-context compression is
-> regime-sensitive.
+> the owner-boundary reaction-coordinate/predictor itself transfers across the
+> tested pool-size range, while the eight-context compression does not preserve
+> that transfer at N10.
 
-In other words:
+In other words, the N10 failure is now localized to **compression**, not to the
+existence or utility of the full local owner-boundary coordinate.
 
-    full B16 geometry/model
-        -> transfers N6 / N8 / N10
-
-    fixed B8 compression
-        -> transfers N6 / N8
-        -> fails N10
-
-This localizes the N10 problem primarily to **compression / representation
-budget**, not to the existence of the full owner-boundary signal.
-
-## Relationship to EI-BASIN-019
-
-EI-BASIN-019 remains NO-SUPPORT.
-
-Nothing in EI-BASIN-021 repairs or reinterprets its formal verdict.
-
-Instead, EI-BASIN-021 explains the failure boundary more precisely.
-
-EI-BASIN-019 asked whether a fixed B8 compression transfers.
-
-Answer:
-
-- N6 yes
-- N10 no
-
-EI-BASIN-021 asks whether the full B16 predictor transfers.
-
-Answer:
-
-- N6 yes
-- N10 yes
-
-Thus:
-
-> the larger-pool failure is **compression-specific under the tested
-> contracts**, not a failure of the full reaction-coordinate predictor.
+This is stronger than the spent EI-BASIN-019 diagnostic alone because B16
+transfer has now been demonstrated on new roots and new outcomes under a
+preregistered contract.
 
 ## Relationship to EI-BASIN-020
 
-EI-BASIN-020 developed two outcome-independent candidate eight-context
-selectors:
+EI-BASIN-020 explored outcome-independent eight-context selectors after the
+EI-BASIN-019 failure.
 
-- B8G: geometry reconstruction
-- B8P: frozen-probability reconstruction
+Those developments remain useful for understanding compression, but they do not
+alter EI-BASIN-021.
 
-Both were frozen before spent-outcome inspection.
-
-Neither produced a compelling spent N10 rescue under the old transfer
-contract.
-
-EI-BASIN-021 therefore justifies keeping the next research focus on
-**regime-robust compression**, rather than changing the full coordinate.
-
-Do not refit B16 after this result.
+EI-BASIN-021 shows that any future compression work should be judged against a
+full coordinate that is itself fresh-transfer capable across N6/N10.
 
 ## Execution chronology
 
-The committed frozen runner completed and froze all 512 eligibility rows before
-the outer MioDesk wrapper reached its 600-second execution limit.
+The original frozen EI-BASIN-021 runner completed and froze all **512**
+eligibility rows before the outer MioDesk command wrapper reached its 600-second
+limit during outcome execution.
 
-Frozen population:
+At that point:
 
-- N6 184 primary states
-- N10 213 primary states
+- N6 population was frozen;
+- N10 population was frozen;
+- both population gates had passed;
+- all q50/B16 frozen predictions were already fixed.
 
-Both gates had already passed.
+Outcome phases were then resumed separately from the complete frozen eligibility
+file using the same committed `e0fdf34` functions, roots, namespaces,
+predictions and bootstrap seeds.
 
-Outcome phases were then completed from that exact frozen eligibility file
-using the same committed `e0fdf34` functions, roots, namespaces, predictions,
-thresholds and bootstrap seeds.
+No discovery, eligibility row, model parameter, threshold or population was
+regenerated or altered.
 
-No discovery population, eligibility criterion, model coefficient, threshold,
-or seed contract was regenerated or changed.
+Final outcome rows:
+
+- N6: **184**
+- N10: **213**
+- combined: **397**
 
 ## Integrity
 
 Post-run checks:
 
-- EI-008 frozen candidate diff from `9e8ce7c`: empty
-- EI-BASIN-021 preregistration diff from `1484553`: empty
-- frozen EI-BASIN-016 model SHA-256 unchanged:
-  `eb475c77f6bc0acd5c7cb93e84c43a4ba4d12014914c4c507fa46ae70ca69d20`
-- tracked deterministic regression: **294 / 294 PASS**
+- EI-008 frozen candidate diff from `9e8ce7c`: empty;
+- EI-BASIN-021 preregistration diff from `1484553`: empty;
+- frozen EI-BASIN-016 model hash unchanged;
+- deterministic tracked regression: **294 / 294 PASS**.
 
-Fresh per-regime seed spaces:
+Fresh seeds per regime:
 
-- roots: **256**
 - discovery: **32768**
 - calibration: **4096**
 - outcome: **16384**
-- internal overlap: **0**
 
-N6/N10 fresh spaces are mutually disjoint.
+Within each regime:
 
-Pre-preregistration exact audit against **40** checked prior
-historical/development spaces found:
+- discovery/calibration overlap: 0
+- discovery/outcome overlap: 0
+- calibration/outcome overlap: 0
+
+Across N6/N10:
+
+- all cross-space overlap checks: 0
+
+Pre-preregistration exact audit against **40** checked historical/development
+seed spaces:
 
 - N6 collisions: **0 / 0 / 0**
 - N10 collisions: **0 / 0 / 0**
 
-No compressed coordinate enters the formal primary score.
+## What EI-BASIN-021 establishes
+
+Within the tested architecture/process and pool-size range:
+
+1. full B16 remains prospectively predictive under moderate pool contraction;
+2. full B16 remains prospectively predictive under moderate pool expansion;
+3. full B16 outperforms frozen q50 under the preregistered fresh proper-scoring
+   test in both N6 and N10;
+4. the EI-BASIN-019 N10 failure is therefore not a full-coordinate transfer
+   failure.
+
+## What it does not establish
+
+It does not establish:
+
+- universal transfer to arbitrary pool sizes;
+- that 16 contexts are always necessary;
+- a universal compressed context subset;
+- transfer to arbitrary memory-generation regimes;
+- universal predictive sufficiency;
+- consciousness, awareness, desire, curiosity, selfhood or subjective
+  salience.
+
+## Next research direction
+
+The compression problem is now cleanly separated from reaction-coordinate
+transfer.
+
+The highest-information next target is an **outcome-independent compression
+rule that is stable across pool-size regimes**, evaluated against the now
+validated transferable B16 reference.
+
+Do not reinterpret EI-BASIN-019 as SUPPORT.
+
+A new compressed fresh contract should only be opened after the compression
+selector itself is frozen without using fresh outcomes.
 
 ## Raw result
 
 `runs/ei-basin021-full-b16-transfer-heldout-v1/`
-
-## Next research direction
-
-Do not reopen or refit EI-BASIN-021.
-
-The full coordinate now has fresh transfer evidence across N6/N8/N10.
-
-The unresolved question is therefore:
-
-> how can the full B16 geometry be compressed with a fixed or adaptive
-> measurement budget without losing transfer across regime complexity?
-
-Potential directions must remain outcome-independent during selector design.
-
-High-information options include:
-
-1. regime-robust context sampling/aggregation rules rather than one fixed
-   eight-context subset;
-2. randomized or stratified context designs with a fixed expected budget;
-3. geometry-derived adaptive context acquisition where selection criteria do
-   not inspect future outcomes;
-4. low-rank / quadrature approximations to the sixteen-context mean;
-5. explicit compression-error guarantees relative to B16 before any outcome
-   bank is opened.
-
-Do not select contexts from spent N10 outcome performance.
