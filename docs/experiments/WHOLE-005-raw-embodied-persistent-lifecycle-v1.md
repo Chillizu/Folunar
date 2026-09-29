@@ -269,8 +269,8 @@ operations.
 
 Development advances only if trace/integrity validity holds in 8/8 worlds, no
 prohibited effects or hidden-truth leakage occurs, at least **7/8** worlds
-satisfy every world-level transition condition in §9, and both aggregate causal
-controls in §10 pass.
+satisfy every world-level transition condition in §9, and **all aggregate
+causal criteria in §10 pass**.
 
 If development does not advance, confirmation is not opened.
 
