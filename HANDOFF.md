@@ -1,14 +1,13 @@
 # HANDOFF.md — Folunar active research handoff
 
-Updated: 2026-09-27
+Updated: 2026-09-29
 Working directory: `/home/data/Projects/Folunar`
 Branch: `main`
-Latest research-result commit: `8595bf8 Record EI-BASIN-021 full-B16 transfer support`
-Latest result-detail fix: `a3542c2 Restore full EI-BASIN-021 result detail`
-Latest handoff commit before this checkpoint: `401d15f Update handoff after EI-BASIN-021`
-Latest compression-development commit: `cb5e9f9 Record EI-BASIN-020 B8P spent sanity`
-Latest scope/model-freeze commit: `69be9c7 Develop natural boundary observational models`
-Latest spent diagnostic commit: `ee57d93 Diagnose EI-BASIN-019 transfer failure`
+Latest research-result commit: `13d6d73 Record EI-BASIN-024 weighted adaptive transfer support`
+Latest implementation-freeze commit: `b8b2d7e Implement EI-BASIN-024 weighted adaptive transfer`
+EI-BASIN-024 preregistration: `dd39f86 Preregister EI-BASIN-024 adaptive transfer`
+Adaptive-support development: `7744203 Develop adaptive B8 fast quadrature`
+Weighted-quadrature development: `d835efc Develop weighted adaptive B8 quadrature`
 
 This is the short execution handoff for the next conversation.
 `CURRENT_STATUS.md` remains the long evidence history.
@@ -17,92 +16,153 @@ This is the short execution handoff for the next conversation.
 
 ## 0. Immediate continuation point
 
-The active frontier is now **post EI-BASIN-021 full-B16 pool-size transfer**.
+The active frontier is now **post EI-BASIN-024 weighted adaptive B8 transfer**.
 
 Current formal edge:
 
 - EI-BASIN-016: full-context `B_nat` observational model **SUPPORT**;
 - EI-BASIN-017: fixed 4-context compression **NO-SUPPORT**;
 - EI-BASIN-018: fixed 8-context compression **SUPPORT** in N8;
-- EI-BASIN-019 N6: compressed B8 **TRANSFER-SUPPORT**;
-- EI-BASIN-019 N10: compressed B8 **TRANSFER-NO-SUPPORT**;
-- EI-BASIN-019 overall: **NO-SUPPORT**;
-- EI-BASIN-021 N6: full B16 **FULL-TRANSFER-SUPPORT**;
-- EI-BASIN-021 N10: full B16 **FULL-TRANSFER-SUPPORT**;
-- EI-BASIN-021 overall: **SUPPORT**.
+- EI-BASIN-019: fixed B8 pool-size transfer **NO-SUPPORT** because N10 failed;
+- EI-BASIN-021: full B16 transfer across fresh N6/N10 **SUPPORT**;
+- EI-BASIN-022: state-adaptive 8-context fast-mean quadrature, development only;
+- EI-BASIN-023: geometry-only convex weighted adaptive B8, development only;
+- EI-BASIN-024 N6: weighted adaptive B8 **TRANSFER-SUPPORT**;
+- EI-BASIN-024 N8: weighted adaptive B8 **TRANSFER-SUPPORT**;
+- EI-BASIN-024 N10: weighted adaptive B8 **TRANSFER-SUPPORT**;
+- EI-BASIN-024 overall: **SUPPORT**.
 
 Latest formal result:
 
-`8595bf8 Record EI-BASIN-021 full-B16 transfer support`
+`13d6d73 Record EI-BASIN-024 weighted adaptive transfer support`
 
-Canonical full-result detail restored by:
+Formal result file:
 
-`a3542c2 Restore full EI-BASIN-021 result detail`
+`docs/experiments/EI-BASIN-024-weighted-adaptive-transfer-result-v1.md`
 
-The key separation is now prospectively established:
+The central compression result is now:
 
-> the full owner-boundary reaction-coordinate predictor transfers across the
-> tested N6/N8/N10 pool-size range, while the fixed eight-context compression
-> fails at N10.
+> eight owner-boundary evaluations are sufficient under the tested N6/N8/N10
+> regimes when support and aggregation are chosen per state from pre-outcome
+> calibration-fast geometry; one globally fixed eight-context subset is not.
 
-Thus the EI-BASIN-019 N10 failure is **compression-specific under the tested
-contracts**, not a failure of the full B16 predictor.
+The frozen adaptive rule is:
 
-Fresh EI-BASIN-021 summary:
+1. generate 16 calibration-fast proposals;
+2. choose 8 whose unweighted fast barycenter best approximates the full 16;
+3. solve nonnegative sum-to-one weights minimizing selected-fast barycenter
+   error to the full-16 barycenter;
+4. evaluate owner-boundary distance only on those 8;
+5. use the convex weighted boundary mean `B8w`;
+6. map `B8w` through the unchanged EI-BASIN-016 boundary model.
 
-- N6 primary states: **184 / 256**, blocks **49 / 46 / 44 / 45**;
-- N10 primary states: **213 / 256**, blocks **53 / 51 / 55 / 54**;
-- N6 `logloss(q50)-logloss(B16)` mean **+0.065040**, lower95 **+0.011508**;
-- N10 mean **+0.076015**, lower95 **+0.030159**;
-- N6 B16 outcome rho **-0.65210**;
-- N10 B16 outcome rho **-0.59672**;
-- both regime population gates passed;
-- overall EI-BASIN-021 verdict: **SUPPORT**.
+No outcome enters context selection or weighting.
 
-Integrity:
+Fresh EI-BASIN-024 population:
 
+- N6 primary states: **184 / 256**, blocks **44 / 50 / 43 / 47**;
+- N8 primary states: **182 / 256**, blocks **47 / 44 / 41 / 50**;
+- N10 primary states: **201 / 256**, blocks **50 / 50 / 45 / 56**;
+- all three population gates passed.
+
+Fresh primary A, `logloss(q50)-logloss(B8w)`:
+
+- N6 mean **+0.094435**, lower95 **+0.061889**;
+- N8 mean **+0.079024**, lower95 **+0.044015**;
+- N10 mean **+0.093067**, lower95 **+0.058007**;
+- all **PASS**.
+
+Fresh primary B, `logloss(B8w)-logloss(B16)`, frozen margin 0.01:
+
+- N6 mean **+0.002372**, upper95 **+0.007412**;
+- N8 mean **-0.001443**, upper95 **+0.002465**;
+- N10 mean **+0.002979**, upper95 **+0.006966**;
+- all **PASS**.
+
+Coordinate fidelity:
+
+- N6 Spearman(B8w,B16) **0.990975**;
+- N8 **0.990194**;
+- N10 **0.993177**.
+
+The weights remain non-degenerate:
+
+- mean effective sample size about **7.59–7.65**;
+- maximum observed single weight < **0.284**;
+- selected support is strongly state-dependent:
+  N6 **183 / 184**, N8 **180 / 182**, N10 **201 / 201** unique subsets.
+
+Thus EI-BASIN-019 remains **NO-SUPPORT**, but its failure boundary is now
+resolved more sharply:
+
+```text
+fixed B8
+    -> N10 transfer failure
+
+full B16
+    -> N6 / N8 / N10 transfer
+
+state-adaptive weighted B8
+    -> N6 / N8 / N10 transfer
+```
+
+The tested missing ingredient was therefore **adaptive quadrature**, not an
+intrinsic requirement for all 16 boundary evaluations.
+
+Execution / integrity:
+
+- implementation frozen before fresh roots in `b8b2d7e`;
 - EI-008 frozen candidate unchanged;
-- EI-BASIN-021 preregistration unchanged from `1484553`;
-- frozen EI-BASIN-016 model hash unchanged;
-- tracked deterministic regression **294 / 294 PASS**;
-- per regime fresh seed counts **32768 / 4096 / 16384**;
-- N6/N10 spaces mutually disjoint;
-- exact pre-prereg audit against **40** historical/development spaces: **0 collisions**.
+- EI-BASIN-024 preregistration unchanged from `dd39f86`;
+- EI-BASIN-016 model, EI-BASIN-022 selector and EI-BASIN-023 weight-rule
+  hashes unchanged;
+- fresh seed spaces internally and cross-regime disjoint;
+- canonical eligibility SHA-256:
+  `316a4aec60daa93d4464b70b5d18f670f7899c2a70279490bae06b769875564a`;
+- canonical outcome SHA-256:
+  `a1836a43b2eee77161ef5a0683a9e0d1a271b34fb89c26473efe82bbf7f9e9cb`;
+- unique tracked post-result regression **300 / 300 PASS**.
 
-EI-BASIN-020 compression development remains development-only:
+Execution recovery note:
 
-- geometry-only B8G frozen at
-  `[0,1,2,3,4,7,10,11]` in `91865ad`;
-- probability-preserving B8P frozen at
-  `[0,4,6,8,9,12,13,15]` in `ee61e1e`;
-- B8P post-freeze spent sanity recorded in `cb5e9f9`;
-- neither B8G nor B8P produced a compelling spent N10 rescue under the old
-  compressed transfer contract;
-- do not retune either selector from spent N10 outcomes.
+- two all-regime eligibility invocations hit MioDesk's 600-second wrapper limit
+  before writing output;
+- recovery re-executed the same committed deterministic `_eligibility_world`
+  per regime on the same preregistered roots/namespaces;
+- no outcome had been opened before eligibility was frozen;
+- the stock outcome wrapper also had a JSON int-key/string-key gate-comparison
+  bug after reload;
+- recovery normalized only serialized block-key types and called the same
+  committed `_outcome_world` / `_score_regime` functions;
+- scientific algorithm / threshold / population / seed contract changed:
+  **false**.
 
-Immediate next action:
+Immediate next scientific action:
 
-> develop a **regime-robust compression rule** against the now-validated B16
-> reference, without using future outcome during selector design.
+> map the **compression budget frontier** without using EI-BASIN-024 outcomes
+> to tune the new candidate.
 
-High-information directions:
+Highest-information directions:
 
-1. fixed-budget context sampling/aggregation rather than one fixed subset;
-2. randomized or stratified 8-context estimators of B16;
-3. geometry-derived adaptive acquisition with a fixed expected context budget;
-4. low-rank / quadrature approximation to the 16-context mean;
-5. explicit pre-outcome compression-error guarantees relative to B16.
+1. outcome-independent adaptive weighted **k=6** development against B16;
+2. only if k=6 geometry/reconstruction is credible, preregister fresh k=6
+   transfer; otherwise stop rather than tuning on 024 outcomes;
+3. separately test the **proposal-cost frontier** — reduce the current 16 cheap
+   calibration-fast proposals, not only the expensive boundary evaluations;
+4. replace exhaustive `C(16,8)` subset search with a cheaper deterministic
+   acquisition approximation and quantify reconstruction loss;
+5. later test regime extrapolation beyond N6/N8/N10 under a new preregistration.
 
-Do not reopen/refit EI-BASIN-021.
+Do not retune EI-BASIN-024 from its fresh outcomes.
 Do not reinterpret EI-BASIN-019 as SUPPORT.
-Do not select contexts from spent N10 outcome performance.
+Do not claim that 8 is globally minimal.
+Do not claim that 16 proposal generation is free.
 
-Tracked deterministic regression baseline remains **294 / 294 PASS**.
+Tracked deterministic regression baseline is now **300 / 300 PASS**.
 
 FOUNDATION §38 remains **OPEN / exploratory**.
 
 ---
-
 ## 1. Frozen candidate
 
 Candidate:
