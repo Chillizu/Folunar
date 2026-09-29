@@ -4,10 +4,12 @@ Updated: 2026-09-29
 Working directory: `/home/chillizu/Projects/Folunar`
 Branch: `main`
 Latest formal result commit: `955881d Record EI-BASIN-026 k6 transfer no-support`
-Latest development result: `b85c6b7 Record EI-BASIN-028 nested k7 development no-go`
-Latest mechanism diagnostic: `67ac2a8 Diagnose EI-BASIN-027 k7 nonmonotonicity`
-EI-BASIN-027 status: **DEVELOPMENT-NO-GO**
-EI-BASIN-028 status: **DEVELOPMENT-NO-GO**
+Latest development result: `3152180 Record EI-BASIN-029 proposal budget no-go`
+Latest search-approximation result: `fabafd7 Record EI-BASIN-030 search approximation no-go`
+Latest implementation-equivalence result: `c407a1b Record EI-BASIN-031 calibration fastpath equivalence`
+EI-BASIN-029 status: **DEVELOPMENT-NO-GO**
+EI-BASIN-030 status: **DEVELOPMENT-NO-GO**
+EI-BASIN-031 status: **EQUIVALENCE-PASS**
 
 This is the short execution handoff for the next conversation.
 `CURRENT_STATUS.md` remains the long evidence history.
@@ -16,7 +18,7 @@ This is the short execution handoff for the next conversation.
 
 ## 0. Immediate continuation point
 
-The active frontier is now **post EI-BASIN-028: stop minor k=7 selector tuning and move to the supported-k8 proposal/search-cost frontier**.
+The active frontier is now **post EI-BASIN-031: proposal/search-cost development has been resolved for the current k8 mechanism; preserve the supported estimator and carry the verified calibration fastpath forward**.
 
 Current formal edge:
 
@@ -374,6 +376,91 @@ Next high-information frontier:
 
 Do not relax EI-BASIN-027/028 gates after the results.
 Do not reinterpret either development NO-GO as transfer evidence.
+
+### EI-BASIN-029 / 030 / 031 — compute-cost frontier
+
+EI-BASIN-029 proposal-budget frontier:
+
+- design: `0692506 Design EI-BASIN-029 proposal budget frontier`;
+- implementation: `255321e Implement EI-BASIN-029 proposal budget development`;
+- result: `3152180 Record EI-BASIN-029 proposal budget no-go`;
+- tested runtime proposal budgets M=8..15 with M=16 as exact integrity baseline;
+- candidate at budget M used only prefix proposals `0..M-1`; no suffix proposal could enter support selection or weighting;
+- M=16 reproduced the historical weighted-k8 development metrics with exact zero delta on all four aggregate metrics;
+- **no M<16 passed all four frozen 75%-improvement-retention gates**;
+- M=14 passed both probability gates but failed both coordinate gates;
+- M=15 passed mean-coordinate and mean-probability gates but failed worst-coordinate and worst-probability gates;
+- therefore the simple prefix-M / mean-of-M target family is **DEVELOPMENT-NO-GO**.
+
+Mechanistic read: reducing proposal count changes both the available contexts
+and the target barycenter. Even M=15 exactly matched the full-16 support in only
+66/591 states, so a one-proposal target shift reorganizes support in most states.
+
+EI-BASIN-030 search approximation:
+
+- design: `1484cac Design EI-BASIN-030 backward elimination search`;
+- implementation: `b6556fc Implement EI-BASIN-030 backward elimination search`;
+- result: `fabafd7 Record EI-BASIN-030 search approximation no-go`;
+- kept all 16 proposals, exact full-16 target, eight boundary evaluations and the same convex weighting;
+- replaced exhaustive `C(16,8)=12870` search with deterministic backward elimination using exactly **100** child evaluations/state (**0.777%** of exhaustive candidates);
+- failed all four frozen 90%-retention gates:
+  worst coordinate nRMSE **0.130408**, mean **0.113163**,
+  worst probability-cell RMSE **0.053161**, mean **0.028293**;
+- support overlap with exhaustive selector averaged only **4.024/8** and exact support matched in **22/591** states;
+- therefore this search approximation is **DEVELOPMENT-NO-GO**.
+
+EI-BASIN-024 timing profile over 567 eligible fresh states:
+
+- candidate geometry path mean share:
+  proposal generation **96.39%**,
+  selection+weighting **3.22%**,
+  candidate boundary evaluation **0.39%**;
+- full eligibility mean elapsed **14.17s/state**;
+- across the full eligibility path, mean shares are approximately:
+  upstream discovery/observability **83.0%**,
+  proposal generation **16.4%**,
+  selection **0.54%**,
+  candidate boundary **0.07%**.
+
+Thus exhaustive subset search is not the practical runtime bottleneck even
+though its combinatorial count is large.
+
+EI-BASIN-031 calibration fast-only equivalence:
+
+- design: `aa03e27 Design EI-BASIN-031 calibration fastpath audit`;
+- implementation: `2c41228 Implement EI-BASIN-031 calibration fastpath audit`;
+- result: `c407a1b Record EI-BASIN-031 calibration fastpath equivalence`;
+- helper: `src/folunar/calibration_fastpath.py`;
+- restricted API returns only the final calibration fast vector and does not claim Q/rank state equivalence;
+- audited all **591 states × 16 = 9456 proposal vectors**;
+- proposal-vector mismatches **0/9456**;
+- maximum absolute element difference **0.0**;
+- 16×49 fast-matrix mismatches **0/591**;
+- adaptive k8 subset mismatches **0/591**;
+- convex-weight mismatches **0/591**;
+- uniform and weighted residual mismatches **0/591**;
+- status: **EQUIVALENCE-PASS**.
+
+A 9-state cross-regime performance probe observed approximately **3.0× median
+speedup** for 16-proposal calibration generation while preserving bitwise-fast
+outputs. This is an implementation optimization only; it changes no scientific
+estimator, proposal schedule, support, weights, B8w, model, or outcome.
+
+Scope restriction: use the fastpath only where the calibration branch is
+observed solely through its final `f` and then discarded. It is not a general
+EI-008 wash/state replacement.
+
+A separate rank-49 full-state shortcut probe preserved serialized state on 9
+spent states but produced no speedup (median about 0.98×), so do not pursue it.
+
+Tracked deterministic regression after EI-BASIN-031: **331 / 331 PASS**.
+
+Research decision:
+
+> **Close the current proposal/search-cost branch. Keep the formally supported
+> adaptive weighted k8 scientific mechanism unchanged, use the verified
+> calibration fastpath in future compatible runners, and move the scientific
+> frontier to a genuinely new question rather than another cost micro-tweak.**
 
 FOUNDATION §38 remains **OPEN / exploratory**.
 
