@@ -468,7 +468,7 @@ class RawSessionBroker:
             # write is a clean protocol close, not a transport failure. Probe
             # workers also exit immediately after the broker emits PROBE_END.
             status = self.candidate.poll()
-            if status is None and self.probe and self._probe_end_sent and self._pending_read is None:
+            if status is None and self._pending_read is None:
                 try:
                     status = self.candidate.wait(timeout=1)
                 except subprocess.TimeoutExpired:
