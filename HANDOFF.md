@@ -15,7 +15,7 @@ EI-BASIN-033 status: **SUPPORT**
 WHOLE-005 v1 status: **DEVELOPMENT-NO-GO**
 WHOLE-005 v2 status: **INVALID / instrumentation race**
 WHOLE-005 v3 status: **SUPPORT**
-LONG-001 status: **PREREGISTERED DESIGN / CLOCK NOT STARTED**
+LONG-001 status: **PROTOCOL + IMPLEMENTATION + #26 MANIFEST FROZEN / CLOCK NOT STARTED**
 
 This is the short execution handoff for the next conversation.
 `CURRENT_STATUS.md` remains the long evidence history.
@@ -24,7 +24,7 @@ This is the short execution handoff for the next conversation.
 
 ## 0. Immediate continuation point
 
-The active frontier is now **LONG-001 implementation preparation after WHOLE-005 v3 held-out SUPPORT. LONG-001 protocol is frozen, but its scheduler/verifier/manifest are not yet frozen and the seven-day CLOCK HAS NOT STARTED. Synthetic ticks must not substitute for calendar time.**
+The active frontier is now **LONG-001 v1 formally reserved after WHOLE-005 v3 held-out SUPPORT. Protocol, scheduler/verifier implementation, source hashes and #26 owner manifest are frozen; the seven-day CLOCK HAS NOT STARTED. The next scientific action is an explicit formal `start` that creates T0, after which 604800 real seconds must elapse before final causal probes. Synthetic ticks must not substitute for calendar time.**
 
 Current formal edge:
 
@@ -653,6 +653,38 @@ Protocol SHA-256:
 
 `51cece51bd59d29fadb8e3a969c982434676cc0c20b1c09f38e7bf8e726f5fd2`
 
+Implementation freeze:
+
+`6011821 Implement LONG-001 seven-day scheduler and verifier`
+
+Pre-reservation tracked regression:
+
+**354 / 354 PASS**
+
+Formal #26 manifest:
+
+`runs/long001-seven-day-v1/manifest.json`
+
+Manifest SHA-256:
+
+`2c71f66ac21024bc40b5cadf5cbdee7ffb28814f7e949435177986ad47205c92`
+
+Ordered 16-life seed commitment:
+
+`4095f30c41a232fb89881b2b9325687cdf6fe3a3437dd609fca4b1edbfdb9f44`
+
+Reservation ID:
+
+`688a4b86bef3b428ea56f5841dc9faac`
+
+Reservation state:
+
+- global iteration budget still **25 / 64 spent; 39 available**;
+- #26 is **reserved but unspent**;
+- run directory contains only the owner-read-only manifest;
+- `long001.py status` returns `clock_started: false`;
+- formal `clock.json` is absent.
+
 Status at handoff:
 
 # **CLOCK NOT STARTED**
@@ -684,12 +716,22 @@ Chronology must be independently auditable using UTC + monotonic/boottime +
 boot ID + append-only owner hash chain. A clock discontinuity that prevents
 proving elapsed chronology is **INVALID**, not a behavioral failure.
 
-Immediate next engineering action:
+Implementation / public-fixture status:
 
-> **Implement and independently test LONG-001 owner scheduler/supervisor,
-> chronology journal and verifier; freeze source hashes and a fresh #26 manifest;
-> run public non-study chronology/restart/replay fixtures and the full tracked
-> regression. Only then may an explicit start action set T0.**
+- explicit command runner: `prepare / start / run-due / status / run-final / finalize`;
+- independent verifier re-derives life schedule without importing LONG runner or candidate;
+- public runner/verifier life derivation match: PASS;
+- intervention-map derivation match: PASS;
+- due-window chronology boundary test: PASS;
+- missed-window latest-checkpoint continuation test: PASS;
+- real raw k0 session independent replay: PASS;
+- pre-seven-day `run-final` hard rejection: PASS;
+- dedicated LONG public suite: **6 / 6 PASS**;
+- full tracked regression: **354 / 354 PASS**.
+
+Immediate next formal action:
+
+> **Only an explicit `PYTHONPATH=src:experiments python experiments/long001.py start --manifest runs/long001-seven-day-v1/manifest.json` may create T0. Do not call it implicitly. Once T0 exists, run only due 6-hour windows under the frozen owner journal and do not alter code/protocol/manifest. Final probes remain illegal until T0+604800 real seconds.**
 
 Do not launch a background timer or count any pre-T0 elapsed time as evidence.
 Do not reuse the old `runs/folunar-lifetime` engineering prototype as formal
