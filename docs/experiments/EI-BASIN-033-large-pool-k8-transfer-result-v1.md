@@ -2,7 +2,7 @@
 
 Status: **SUPPORT**
 
-Per-regime status:
+Per-regime:
 
 - N12: **WEIGHTED-B8-TRANSFER-SUPPORT**
 - N16: **WEIGHTED-B8-TRANSFER-SUPPORT**
@@ -13,21 +13,24 @@ Overall:
 
 ## Purpose
 
-EI-BASIN-033 tested whether the unchanged adaptive weighted k=8 boundary
-compressor, formally supported in EI-BASIN-024 on fresh N6/N8/N10 populations,
-continues to transfer when owner-pool size is increased to N12 and N16.
+EI-BASIN-033 prospectively tested whether the frozen adaptive weighted k=8
+boundary compressor established by EI-BASIN-024 transfers beyond the previous
+N6/N8/N10 owner-pool range, without retuning.
 
-No scientific parameter was retuned.
+Fresh regimes:
 
-The frozen candidate remained:
+- N12 owners;
+- N16 owners.
+
+The scientific candidate remained unchanged:
 
 1. 16 calibration-fast proposals;
-2. exact full-16 fast-barycenter target;
+2. exact full-16 fast barycenter target;
 3. exhaustive 8-of-16 support search;
 4. lexicographically first minimum;
 5. nonnegative sum-to-one convex weights;
 6. exactly 8 owner-boundary evaluations;
-7. weighted boundary coordinate B8w;
+7. weighted coordinate B8w;
 8. unchanged EI-BASIN-016 boundary model.
 
 Full B16 remained evaluation-only.
@@ -50,7 +53,7 @@ Frozen preregistration SHA-256:
 
 `a6acc95b7826940e847745533c4faf7051fb7a61b2853ec2cf0dea274246cfc1`
 
-Frozen upstream guards:
+Frozen upstream SHA-256 guards:
 
 - EI-BASIN-016 model:
   `eb475c77f6bc0acd5c7cb93e84c43a4ba4d12014914c4c507fa46ae70ca69d20`
@@ -58,54 +61,307 @@ Frozen upstream guards:
   `72956eabd321225f3d42cb797a9d5c6db323dafab508241cb70376872fbedacc`
 - EI-BASIN-023 weight rule:
   `90635e12994a8a46b6accb7ca79684b9763b9d355ce02df2bca5a29e24af5885`
-
-EI-BASIN-031 calibration fastpath:
-
-- helper SHA-256:
+- EI-BASIN-031 calibration fastpath:
   `06395d67f4f6e783933ac15ac76900af58269d6330c29ca102345ca4d5ae70f4`
-- equivalence-result SHA-256:
+- EI-BASIN-031 equivalence result:
   `ef2d56d2a40664d0481310c20f39984e851528d5a075ee25b93610fc64d21006`
 
-The fastpath was used only as the previously audited bitwise-equivalent
-calibration implementation layer.
+Before formal roots:
 
-## Pre-opening integrity
-
-Before formal roots were opened:
-
-- design committed;
-- preregistration committed;
-- implementation committed;
-- formal EI-BASIN-033 tests: **7 / 7 PASS**;
-- tracked deterministic regression: **338 / 338 PASS**;
-- seed arithmetic audit: **PASS**;
-- internal seed overlap: **0**;
-- cross-regime seed overlap: **0**;
+- EI-008 historical freeze diff: **empty**
+- focused EI-BASIN-033 formal tests: **7 / 7 PASS**
+- arithmetic seed audit: **PASS**
+- tracked deterministic regression: **338 / 338 PASS**
 - fresh generated seed band:
-  **111,201,510,440 .. 112,532,125,909**;
-- conservative prior generated-seed upper band:
-  **100,000,000,000**.
+  **111,201,510,440 .. 112,532,125,909**
+- frozen conservative prior generated-seed upper band:
+  **100,000,000,000**
+- within-regime seed overlap: **0**
+- cross-regime seed overlap: **0**
 
-Therefore the fresh seed band was numerically separated from prior formal
-spaces before execution.
+## EI-BASIN-031 implementation equivalence
 
-## Phase separation
+EI-BASIN-033 used the verified calibration-only fast-vector helper.
 
-Execution respected the preregistered order:
+This changed no scientific estimator.
 
-1. freeze N12 eligibility;
-2. freeze N16 eligibility;
-3. finalize and hash canonical eligibility;
-4. verify both population gates pass;
-5. open N12 outcome bank;
-6. open N16 outcome bank;
-7. finalize outcomes and run frozen bootstrap inference.
+EI-BASIN-031 had previously audited:
+
+- 591 spent states;
+- 9456 proposal vectors;
+- 0 proposal-vector mismatches;
+- maximum absolute element difference 0.0;
+- 0 fast-matrix mismatches;
+- 0 support mismatches;
+- 0 convex-weight mismatches.
+
+EI-BASIN-033 records:
+
+`scientific_algorithm_changed = false`
+
+## Fresh population
+
+Each regime used exactly:
+
+- 64 worlds/block;
+- 4 blocks;
+- 256 worlds total;
+- no staged accrual;
+- no replacement roots;
+- no post-gate extra worlds.
+
+Frozen population gate:
+
+- >=128 primary states total;
+- >=24 primary states in every block.
+
+### N12
+
+- worlds: **256**
+- primary states: **217**
+- blocks: **56 / 52 / 54 / 55**
+- exclusions: **39** no natural dormant state
+- population gate: **PASS**
+
+### N16
+
+- worlds: **256**
+- primary states: **222**
+- blocks: **53 / 56 / 56 / 57**
+- exclusions: **34** no natural dormant state
+- population gate: **PASS**
+
+No q50 or nonfinite-boundary exclusion was required among the natural states.
 
 Canonical eligibility SHA-256:
 
 `22d015badb75b7a71fd7e1eb831db987308cbdf400bd8f07807b5921dcbc45d9`
 
-Outcome batch SHA-256:
+Batch eligibility SHA-256:
+
+- N12:
+  `bc3116343f345f9c759c3c8f6c4510ccc187be3639d4c53dec22d6d225d4656f`
+- N16:
+  `3c2e4b79f9db96710afd9ef17be767906fe5a419d7a2cb5b0e8d3e238c4d9782`
+
+Both regimes' eligibility was frozen before either outcome bank was opened.
+
+## Primary contract
+
+### Primary A — B8w superiority over q50
+
+Per state:
+
+`D_8Q = logloss(q50) - logloss(B8w)`
+
+PASS iff:
+
+- mean > 0;
+- one-sided lower95 > 0.
+
+### Primary B — B8w non-inferiority to B16
+
+Per state:
+
+`D_816 = logloss(B8w) - logloss(B16)`
+
+Frozen margin:
+
+`delta = 0.01`
+
+PASS iff:
+
+- one-sided upper95 < 0.01.
+
+Each contrast uses:
+
+- 100000 paired state-level bootstrap replicates;
+- within-block resampling preserving observed block sizes;
+- preregistered regime-specific bootstrap seed.
+
+## N12 result
+
+Mean log loss:
+
+- q50: **0.517154**
+- B8w: **0.454916**
+- B16: **0.455351**
+
+Primary A:
+
+- mean advantage: **+0.062238**
+- one-sided lower95: **+0.038812**
+- one-sided upper95: **+0.085880**
+- two-sided95: **[+0.034364, +0.090437]**
+- **PASS**
+
+Primary B:
+
+- mean B8w-minus-B16: **-0.000435**
+- one-sided upper95: **+0.003061 < 0.01**
+- two-sided95: **[-0.004589, +0.003738]**
+- **PASS**
+
+Coordinate reconstruction:
+
+- RMSE: **0.005546**
+- normalized RMSE: **0.110284**
+- MAE: **0.003886**
+- bias: **+0.000095**
+- Spearman(B8w,B16): **0.990375**
+
+Frozen-probability reconstruction:
+
+- RMSE: **0.026439**
+- MAE: **0.015793**
+- bias: **-0.000348**
+
+Weight behavior:
+
+- mean ESS: **7.637**
+- minimum ESS: **6.780**
+- mean max weight: **0.1700**
+- maximum single weight: **0.2590**
+- unique selected subsets: **214 / 217**
+
+Therefore:
+
+# **N12 = WEIGHTED-B8-TRANSFER-SUPPORT**
+
+## N16 result
+
+Mean log loss:
+
+- q50: **0.483285**
+- B8w: **0.409106**
+- B16: **0.408475**
+
+Primary A:
+
+- mean advantage: **+0.074179**
+- one-sided lower95: **+0.032634**
+- one-sided upper95: **+0.115293**
+- two-sided95: **[+0.024677, +0.122853]**
+- **PASS**
+
+Primary B:
+
+- mean B8w-minus-B16: **+0.000632**
+- one-sided upper95: **+0.003826 < 0.01**
+- two-sided95: **[-0.003050, +0.004459]**
+- **PASS**
+
+Coordinate reconstruction:
+
+- RMSE: **0.006141**
+- normalized RMSE: **0.096717**
+- MAE: **0.004203**
+- bias: **+0.000228**
+- Spearman(B8w,B16): **0.994811**
+
+Frozen-probability reconstruction:
+
+- RMSE: **0.023038**
+- MAE: **0.013387**
+- bias: **-0.001229**
+
+Weight behavior:
+
+- mean ESS: **7.615**
+- minimum ESS: **6.762**
+- mean max weight: **0.1731**
+- maximum single weight: **0.2575**
+- unique selected subsets: **222 / 222**
+
+Therefore:
+
+# **N16 = WEIGHTED-B8-TRANSFER-SUPPORT**
+
+## Overall verdict
+
+Both population gates passed.
+
+Both regimes passed Primary A.
+
+Both regimes passed Primary B with substantial room inside the frozen
+non-inferiority margin.
+
+Therefore:
+
+# **EI-BASIN-033 = SUPPORT**
+
+## Expanded formal transfer range
+
+The formal adaptive weighted k8 transfer evidence is now:
+
+```text
+N6   -> SUPPORT
+N8   -> SUPPORT
+N10  -> SUPPORT
+N12  -> SUPPORT
+N16  -> SUPPORT
+```
+
+The same frozen scientific mechanism was used throughout.
+
+This materially strengthens the claim that state-adaptive weighted
+eight-context quadrature is not narrowly tuned to the original N6/N8/N10
+owner-pool range.
+
+## Scientific interpretation
+
+The strongest defensible interpretation is:
+
+> The owner-boundary coordinate remains compressible to eight state-adaptively
+> selected and convex-weighted boundary evaluations across fresh owner pools
+> from N6 through N16 under the tested generator and outcome contract.
+
+The N16 result is particularly useful because increasing owner count did not
+produce an obvious fidelity collapse:
+
+- coordinate Spearman remains **0.9948**;
+- normalized coordinate RMSE is **0.0967**;
+- B8w is prospectively non-inferior to B16 with upper95 **0.00383**, far inside
+  the frozen 0.01 margin.
+
+Support remains highly state-dependent rather than converging to one fixed
+subset.
+
+Thus the earlier EI-BASIN-019 failure continues to be best explained by the
+lack of state-adaptive quadrature, not by a requirement to evaluate all 16
+boundary contexts.
+
+## What this does not prove
+
+EI-BASIN-033 does not prove:
+
+- universal transfer to arbitrary owner counts;
+- transfer to a different world generator;
+- that eight boundary evaluations are globally minimal;
+- that 16 calibration proposals are globally minimal;
+- that the boundary coordinate is a universal sufficient statistic;
+- prospective utility;
+- semantic interest, curiosity, desire, or awareness.
+
+§38 remains open/exploratory.
+
+## Execution / recovery note
+
+Formal execution was batched by regime.
+
+Eligibility:
+
+1. N12 eligibility frozen;
+2. N16 eligibility frozen;
+3. canonical eligibility frozen;
+4. only then were future outcome banks opened.
+
+Outcomes:
+
+1. N12 outcome batch frozen;
+2. N16 outcome batch frozen.
+
+Batch outcome SHA-256:
 
 - N12:
   `a913ac8cd81f65727885c26f008643cb2755872c44fbf82cf8d77306179cad26`
@@ -116,258 +372,68 @@ Canonical outcome SHA-256:
 
 `92fba7ec59b0b6f64d0c1b18db976aef7089c563bc53708b2efb676068062234`
 
-Scientific algorithm changed during execution:
+During finalization, two finalize invocations overlapped at the orchestration
+layer. One completed successfully and wrote the canonical outcome plus summary;
+the other subsequently hit the pre-existing canonical-file guard and exited
+before scoring.
 
-`false`
+Read-only recovery verification established:
 
-## Population
+- canonical outcome row count: **439 = 217 + 222**;
+- canonical outcome SHA-256 exactly equals the byte-for-byte concatenation of
+  the frozen N12 and N16 outcome batches;
+- summary's recorded canonical outcome hash matches that file;
+- summary's recorded eligibility hash matches the frozen canonical eligibility;
+- no scientific data, threshold, bootstrap seed, or score was changed;
+- no bootstrap rerun was needed after verification.
 
-Each regime used exactly:
+This was an execution-concurrency artifact only.
 
-- 64 worlds/block;
-- 4 blocks;
-- 256 worlds total;
-- no staged accrual;
-- no replacement roots;
-- no extra rescue worlds.
+## Timing diagnostics
 
-Frozen population gate:
+Calibration fastpath proposal generation mean:
 
-- primary total >=128;
-- every block >=24.
+- N12: **0.358 s/state**
+- N16: **0.282 s/state**
 
-### N12
+Median:
 
-- worlds: **256**
-- primary eligible: **217**
-- blocks: **56 / 52 / 54 / 55**
-- exclusions: **39** no natural dormant state
-- gate: **PASS**
+- N12: **0.253 s/state**
+- N16: **0.257 s/state**
 
-### N16
+Support selection + weighting mean:
 
-- worlds: **256**
-- primary eligible: **222**
-- blocks: **53 / 56 / 56 / 57**
-- exclusions: **34** no natural dormant state
-- gate: **PASS**
+- N12: **0.0268 s/state**
+- N16: **0.0180 s/state**
 
-## Primary A — B8w superiority over q50
+Candidate eight-boundary evaluation mean:
 
-Per state:
-
-`D_8Q = logloss(q50) - logloss(B8w)`
-
-Inference:
-
-- 100000 paired state-level bootstrap replicates;
-- resampling within block;
-- frozen regime-specific seeds.
-
-### N12
-
-- mean D_8Q: **+0.062238**
-- one-sided lower95: **+0.038812**
-- two-sided95: **[+0.034364, +0.090437]**
-- **PASS**
-
-Mean log loss:
-
-- q50: **0.517154**
-- B8w: **0.454916**
-- B16: **0.455351**
-
-### N16
-
-- mean D_8Q: **+0.074179**
-- one-sided lower95: **+0.032634**
-- two-sided95: **[+0.024677, +0.122853]**
-- **PASS**
-
-Mean log loss:
-
-- q50: **0.483285**
-- B8w: **0.409106**
-- B16: **0.408475**
-
-Thus adaptive weighted B8 remains prospectively more informative than frozen
-q50 in both larger owner-pool regimes.
-
-## Primary B — B8w non-inferiority to B16
-
-Per state:
-
-`D_816 = logloss(B8w) - logloss(B16)`
-
-Frozen margin:
-
-`delta = 0.01`
-
-PASS iff one-sided upper95 < 0.01.
-
-### N12
-
-- mean degradation: **-0.000435**
-- one-sided upper95: **+0.003061**
-- two-sided95: **[-0.004589, +0.003738]**
-- **PASS**
-
-B8w is slightly better than B16 in mean log loss on this sample, but the
-formal claim remains non-inferiority rather than superiority.
-
-### N16
-
-- mean degradation: **+0.000632**
-- one-sided upper95: **+0.003826**
-- two-sided95: **[-0.003050, +0.004459]**
-- **PASS**
-
-Both upper bounds are comfortably below the frozen 0.01 margin.
-
-## Coordinate reconstruction
-
-### N12
-
-- RMSE: **0.005546**
-- normalized RMSE: **0.110284**
-- MAE: **0.003886**
-- bias: **+0.000095**
-- Spearman(B8w,B16): **0.990375**
-
-### N16
-
-- RMSE: **0.006141**
-- normalized RMSE: **0.096717**
-- MAE: **0.004203**
-- bias: **+0.000228**
-- Spearman(B8w,B16): **0.994811**
-
-## Probability reconstruction
-
-### N12
-
-- RMSE: **0.026439**
-- MAE: **0.015793**
-- bias: **-0.000348**
-
-### N16
-
-- RMSE: **0.023038**
-- MAE: **0.013387**
-- bias: **-0.001229**
-
-## Weight / support diagnostics
-
-### N12
-
-- mean ESS: **7.637**
-- minimum ESS: **6.780**
-- mean max weight: **0.1700**
-- maximum single weight: **0.2590**
-- unique selected subsets: **214 / 217**
-
-### N16
-
-- mean ESS: **7.615**
-- minimum ESS: **6.762**
-- mean max weight: **0.1731**
-- maximum single weight: **0.2575**
-- unique selected subsets: **222 / 222**
-
-The weighted supports remain non-degenerate and strongly state-dependent.
-
-## Calibration fastpath timing
-
-Observed proposal-generation timing under EI-BASIN-033:
-
-### N12
-
-- mean: **0.358 s/state**
-- median: **0.253 s/state**
-
-### N16
-
-- mean: **0.282 s/state**
-- median: **0.257 s/state**
+- N12: **0.0059 s/state**
+- N16: **0.0061 s/state**
 
 These timings are implementation diagnostics only and are not part of the
-formal scientific verdict.
+formal verdict.
 
-They are consistent with EI-BASIN-031's conclusion that calibration fastpath
-can materially reduce proposal-generation cost while preserving bitwise
-scientific outputs.
+## Next research boundary
 
-## Formal verdict
+Do not retune adaptive k8 from EI-BASIN-033 outcomes.
 
-Both regimes satisfy:
+Owner-count extrapolation has now been extended substantially under the current
+generator.
 
-- population gate PASS;
-- Primary A PASS;
-- Primary B PASS.
+The next high-information question should no longer be another nearby owner
+count. More useful frontiers include:
 
-Therefore:
+1. **generator shift** — test whether the frozen boundary mechanism survives a
+   materially different environment/world distribution;
+2. **causal boundary intervention** — intervene on the compressed boundary
+   coordinate or its local geometry under matched states, rather than only
+   predict future capture;
+3. **long mixed-lifetime composition** — reconnect the local basin mechanism to
+   §38's ecological lifetime question;
+4. revisit sub-k8 budget only with a materially different surrogate, not from
+   EI-BASIN-026/027/028 outcome tuning.
 
-# **EI-BASIN-033 = SUPPORT**
-
-The frozen adaptive weighted k=8 compressor now has prospective transfer
-support across the tested owner-pool regimes:
-
-`N6 / N8 / N10 / N12 / N16`
-
-under their respective fresh confirmatory experiments.
-
-## Scientific interpretation
-
-The strongest defensible conclusion is:
-
-> The adaptive weighted eight-boundary coordinate is not merely tuned to the
-> N6/N8/N10 range. Without refitting or regime-specific tuning, it continues to
-> preserve the full-B16 predictive signal within the preregistered 0.01
-> non-inferiority margin at fresh N12 and N16 owner pools, while remaining
-> superior to the frozen q50 baseline.
-
-This materially strengthens the interpretation of B8w as a transferable
-compressed reaction coordinate for the tested basin-capture dynamics.
-
-It does not make the mechanism semantic or intentional.
-
-## What this does not prove
-
-EI-BASIN-033 does **not** prove:
-
-- universal transfer to arbitrary owner counts;
-- asymptotic owner-count invariance;
-- transfer to a different world generator;
-- that 8 boundary evaluations are globally minimal;
-- that 16 proposals are globally minimal;
-- that the boundary coordinate represents subjective interest, curiosity, or
-  value;
-- prospective utility of self-reactivation;
-- that B8w alone determines future behavior.
-
-The supported interpretation remains mechanistic:
-
-`retained slow geometry + local fast context -> compressed boundary coordinate
--> predictive capture/turnover dynamics`
-
-within the tested experimental family.
-
-## Next scientific frontier
-
-The current evidence no longer makes another nearby owner-count point the most
-informative immediate experiment.
-
-Higher-information next questions include:
-
-1. characterize how reconstruction error scales with owner count across the
-   now-supported N6/N8/N10/N12/N16 range;
-2. test whether a materially different world generator preserves the same
-   reaction coordinate;
-3. connect B8w back to longer mixed-lifetime allocation dynamics rather than
-   only the local basin-capture protocol;
-4. preserve current negative evidence on fixed k6/k7 and avoid using this
-   positive result to retune those failed candidates.
-
-Raw formal execution:
+Raw formal artifacts:
 
 `runs/ei-basin033-large-pool-k8-transfer-v1/`
