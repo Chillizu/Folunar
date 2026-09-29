@@ -4,10 +4,10 @@ Updated: 2026-09-29
 Working directory: `/home/chillizu/Projects/Folunar`
 Branch: `main`
 Latest formal result commit: `955881d Record EI-BASIN-026 k6 transfer no-support`
-Latest development-result commit: `da4a05c Record EI-BASIN-025 k6 development go`
-EI-BASIN-026 preregistration: `21f8250 Preregister EI-BASIN-026 k6 transfer`
-EI-BASIN-026 implementation freeze: `0246fb5 Implement EI-BASIN-026 k6 transfer`
-EI-BASIN-026 status: **NO-SUPPORT**
+Latest development result: `b85c6b7 Record EI-BASIN-028 nested k7 development no-go`
+Latest mechanism diagnostic: `67ac2a8 Diagnose EI-BASIN-027 k7 nonmonotonicity`
+EI-BASIN-027 status: **DEVELOPMENT-NO-GO**
+EI-BASIN-028 status: **DEVELOPMENT-NO-GO**
 
 This is the short execution handoff for the next conversation.
 `CURRENT_STATUS.md` remains the long evidence history.
@@ -16,7 +16,7 @@ This is the short execution handoff for the next conversation.
 
 ## 0. Immediate continuation point
 
-The active frontier is now **post EI-BASIN-026 adaptive weighted k=6 transfer NO-SUPPORT**.
+The active frontier is now **post EI-BASIN-028: stop minor k=7 selector tuning and move to the supported-k8 proposal/search-cost frontier**.
 
 Current formal edge:
 
@@ -35,7 +35,9 @@ Current formal edge:
 - EI-BASIN-026 N6: adaptive weighted B6 **TRANSFER-NO-SUPPORT** (Primary B failed);
 - EI-BASIN-026 N8: adaptive weighted B6 **TRANSFER-SUPPORT**;
 - EI-BASIN-026 N10: adaptive weighted B6 **TRANSFER-NO-SUPPORT** (Primary B failed by a very narrow margin);
-- EI-BASIN-026 overall: **NO-SUPPORT**.
+- EI-BASIN-026 overall: **NO-SUPPORT**;
+- EI-BASIN-027: direct global adaptive weighted k=7 **DEVELOPMENT-NO-GO** (worst probability cell failed);
+- EI-BASIN-028: nested k8-prune weighted k=7 **DEVELOPMENT-NO-GO** (worst probability cell failed in a different cell).
 
 Latest formal result:
 
@@ -304,7 +306,74 @@ Do not claim that 8 is globally minimal.
 Do not claim that k=7 transfers before a fresh preregistered test.
 Do not claim that 16 proposal generation is free.
 
-Tracked deterministic regression is now **310 / 310 PASS**.
+Tracked deterministic regression after EI-BASIN-028 is **319 / 319 PASS**.
+
+### EI-BASIN-027 / 028 — k=7 boundary localization
+
+EI-BASIN-027 design / implementation / result:
+
+- `34b5509 Design EI-BASIN-027 k7 budget frontier`;
+- `1466767 Implement EI-BASIN-027 k7 geometry development`;
+- `aa2966d Record EI-BASIN-027 k7 development no-go`.
+
+Direct global k=7 used the same 16 proposals, globally selected 7-of-16 by
+unweighted fast-barycenter proximity, then solved convex weights. It improved
+aggregate reconstruction but failed exactly one frozen gate:
+
+- worst coordinate nRMSE **0.116226** — PASS;
+- mean coordinate nRMSE **0.113618** — PASS;
+- mean probability-cell RMSE **0.027408** — PASS;
+- worst probability-cell RMSE **0.038814 > 0.038396** — FAIL;
+- failing cell: **N8 block 3**.
+
+Spent diagnostic:
+
+- `67ac2a8 Diagnose EI-BASIN-027 k7 nonmonotonicity`;
+- k7 weighted-fast error improved in **53 / 53** N8:b3 states;
+- downstream absolute probability error improved in **26** and worsened in **27**;
+- mean k6/k7 support overlap only **3.96** contexts;
+- full k6 support retained in only **13 / 53** states.
+
+Interpretation: improved calibration-fast barycenter reconstruction does not
+imply monotonic downstream boundary/probability reconstruction, and independent
+support reselection causes substantial support discontinuity.
+
+EI-BASIN-028 design / implementation / result:
+
+- `5b7d20d Design EI-BASIN-028 nested k7 development`;
+- `0d2199e Implement EI-BASIN-028 nested k7 development`;
+- `b85c6b7 Record EI-BASIN-028 nested k7 development no-go`.
+
+Nested k7 forced every seven-context support to be a child of the already-
+supported adaptive k8 support, choosing among only the eight possible children
+by weighted-fast residual. It repaired N8:b3 but again failed one gate:
+
+- worst coordinate nRMSE **0.112633** — PASS;
+- mean coordinate nRMSE **0.111368** — PASS;
+- mean probability-cell RMSE **0.026762** — PASS;
+- worst probability-cell RMSE **0.038751 > 0.038396** — FAIL;
+- failing cell shifted to **N10 block 1**.
+
+Therefore support non-nestedness was only part of the problem. The remaining
+instability is a surrogate mismatch between calibration-fast barycenter quality
+and worst-cell owner-boundary/probability reconstruction.
+
+Research decision:
+
+> **Do not open any fresh k=7 transfer bank and do not create a third near-identical k=7 selector merely to chase the failing cell.**
+
+Next high-information frontier:
+
+1. keep the formally supported adaptive weighted **k=8** mechanism fixed;
+2. reduce the **16 calibration-fast proposal** budget while keeping eight
+   expensive boundary evaluations;
+3. separately test cheaper deterministic acquisition/search approximations to
+   replace exhaustive subset search;
+4. only revisit boundary-evaluation budget with a materially different
+   surrogate/model, not another minor selector tweak.
+
+Do not relax EI-BASIN-027/028 gates after the results.
+Do not reinterpret either development NO-GO as transfer evidence.
 
 FOUNDATION §38 remains **OPEN / exploratory**.
 
