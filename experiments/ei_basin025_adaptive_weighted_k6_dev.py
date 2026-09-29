@@ -321,7 +321,7 @@ def _finalize():
         dev = json.loads(E23_DEV.read_text())
         k8 = {
             "coordinate": dev["coordinate_metrics"]["adaptive_weighted8"],
-            "probability": dev["probability_metrics"]["adaptive_weighted8"],
+            "probability": dev["probability_reconstruction_metrics"]["adaptive_weighted8"],
         }
 
     output = {
