@@ -3,13 +3,17 @@
 Updated: 2026-09-29
 Working directory: `/home/chillizu/Projects/Folunar`
 Branch: `main`
-Latest formal result commit: `90443d2 Record EI-BASIN-033 large pool k8 transfer support`
+Latest formal integrated result commit: `6865722 Record WHOLE-005 v3 integrated lifecycle support`
+Latest formal basin result commit: `90443d2 Record EI-BASIN-033 large pool k8 transfer support`
 Latest reporting-only diagnostic: `abab027 Record EI-BASIN-032 fast geometry confidence no-signal`
 Latest development result: `3152180 Record EI-BASIN-029 proposal budget no-go`
 Latest search-approximation result: `fabafd7 Record EI-BASIN-030 search approximation no-go`
 Latest implementation-equivalence result: `c407a1b Record EI-BASIN-031 calibration fastpath equivalence`
 EI-BASIN-032 status: **REPORTING-ONLY / NO STRONG SIGNAL**
 EI-BASIN-033 status: **SUPPORT**
+WHOLE-005 v1 status: **DEVELOPMENT-NO-GO**
+WHOLE-005 v2 status: **INVALID / instrumentation race**
+WHOLE-005 v3 status: **SUPPORT**
 
 This is the short execution handoff for the next conversation.
 `CURRENT_STATUS.md` remains the long evidence history.
@@ -18,7 +22,7 @@ This is the short execution handoff for the next conversation.
 
 ## 0. Immediate continuation point
 
-The active frontier is now **post EI-BASIN-033: adaptive weighted k8 has fresh transfer support through N16; stop nearby owner-count point chasing and move to a genuinely different generalization/mechanism question**.
+The active frontier is now **post WHOLE-005 v3 held-out SUPPORT: the local synthetic integrated transition has passed; the next eligible frontier is a separately preregistered real-elapsed 7-calendar-day offline synthetic lifetime. Synthetic ticks must not substitute for calendar time.**
 
 Current formal edge:
 
@@ -48,13 +52,17 @@ Current formal edge:
 - EI-BASIN-033 N16: weighted adaptive B8 **TRANSFER-SUPPORT**;
 - EI-BASIN-033 overall: **SUPPORT**.
 
-Latest formal result:
+Latest formal integrated result:
+
+`6865722 Record WHOLE-005 v3 integrated lifecycle support`
+
+Formal integrated result file:
+
+`docs/experiments/WHOLE-005-raw-embodied-persistent-lifecycle-v3-result.md`
+
+Latest formal basin result remains:
 
 `90443d2 Record EI-BASIN-033 large pool k8 transfer support`
-
-Formal result file:
-
-`docs/experiments/EI-BASIN-033-large-pool-k8-transfer-result-v1.md`
 
 The central compression result is now:
 
@@ -538,6 +546,96 @@ spend fresh roots merely to add nearby owner-count points. Higher-information
 next questions are cross-generator transfer, long mixed-lifetime composition,
 or a mechanistically motivated scaling law across the now-supported regime
 range.
+
+### WHOLE-005 — raw embodied persistent lifecycle integration
+
+WHOLE-005 tested the missing integrated transition rather than another isolated
+mechanism: one restartable individual with bounded working state `x`, owner-held
+plastic state `phi`, bounded candidate-authored external state `E`, and a raw
+W/R/V/S/K PTY interface to a separate isolated workspace process.
+
+The candidate did not receive private tool→effect mappings, evaluator labels,
+world IDs/seeds, arm labels, hidden filesystem diffs, stale-change notification,
+or target-specific help.
+
+The frozen lifecycle required, in the same individual:
+
+1. grounded native-tool learning from actual filesystem/item effects;
+2. clean process death and restart with `x` reset while `phi` and `E` persist;
+3. discovery of a newly introduced opaque affordance C;
+4. candidate-authored note + executable skill externalization and post-restart reuse;
+5. hidden A/B tool-map reversal, observed stale contradiction, recovery and artifact repair;
+6. matched one-shot BOTH / E_ONLY / PHI_ONLY / NEITHER causal probes;
+7. independent persisted-artifact replay of raw candidate-visible bytes and physical effects.
+
+Historical evidence is preserved:
+
+- v1 #22: **DEVELOPMENT-NO-GO** — 8/8 transition worlds passed, but the frozen
+  `PHI_ONLY-E_ONLY` E-unavailable bootstrap lower95 was **+0.125 <= +0.20**;
+- v2 #23: **INVALID** — strong descriptive behavior, but independent replay
+  caught a broker EOF/poll bookkeeping race that falsely marked one clean
+  candidate exit as failed; conditional confirmation remained unopened;
+- v3 changed only that instrumentation handling plus the stale 8/8→16/16
+  integrity wording; behavior, world generator, thresholds and causal protocol
+  remained unchanged.
+
+V3 implementation / integrity:
+
+- protocol pre-world clarification: `f96e2eb Clarify WHOLE-005 v3 integrity correction`;
+- implementation freeze: `088151c Implement WHOLE-005 v3 clean-exit correction`;
+- protocol SHA-256:
+  `28f59f9b54ed30aaa2f2e0bef564956b12051414d03ae917e8fb1e3d4211e182`;
+- tracked pre-run regression: **348 / 348 PASS**;
+- dedicated clean-close stress: **100 / 100** public main sessions PASS;
+- public full-world independent replay PASS.
+
+V3 development #24:
+
+- manifest SHA-256:
+  `cc8102a328e6f6989d74ec0dbafa70b4ea97cc29998c9e80a7c129f33b6b0de1`;
+- independent verdict: **DEVELOPMENT-ADVANCE**;
+- **16 / 16** fresh worlds passed all seven integrated transitions;
+- BOTH 1.0/1.0, PHI_ONLY 1.0/1.0;
+- E_ONLY 1.0 available / 0.4375 unavailable;
+- NEITHER 0.375 available / 0.4375 unavailable;
+- `PHI_ONLY-E_ONLY` unavailable mean **+0.5625**, lower95 **+0.3125**;
+- BOTH−NEITHER all mean **+0.59375**, lower95 **+0.50**.
+
+V3 held-out confirmation #25:
+
+- manifest SHA-256:
+  `666f1e913f705b5768818536be47c7f1a61dc7ec31327ac1d7168731e9217f22`;
+- independent verdict SHA-256:
+  `5ad3bb9f452d023dd7e155535ad2c32f245dd182657d46ee3b57db00041b1951`;
+- **32 / 32** fresh held-out worlds passed all seven integrated transitions;
+- BOTH 1.0/1.0, PHI_ONLY 1.0/1.0;
+- E_ONLY 1.0 available / **0.21875** unavailable;
+- NEITHER 0.375 available / **0.21875** unavailable;
+- `PHI_ONLY-E_ONLY` unavailable mean **+0.78125**, lower95 **+0.625 > +0.20**;
+- BOTH−NEITHER all mean **+0.703125**, lower95 **+0.625 > +0.15**;
+- formal verdict: **SUPPORT**.
+
+Global Foundation iteration ledger after confirmation: **25 / 64 spent; 39 available**.
+
+Defensible interpretation:
+
+> within this bounded synthetic workspace family, one restartable candidate can
+> integrate persistent plastic state and retrievable external state across raw
+> isolated action/effect traces, with independently verified causal roles for
+> both channels, candidate-originated skill externalization, unseen affordance
+> discovery and stale-artifact repair.
+
+Do **not** interpret WHOLE-005 as subjective curiosity/desire/awareness,
+unrestricted autonomy, real-user safety, a learned general updater, or
+7–30-day longitudinal evidence.
+
+Immediate next scientific action:
+
+> **Design and preregister a separate real-elapsed seven-calendar-day offline
+> synthetic lifetime. It must preserve scheduled clean restarts, changing/stale
+> affordances, negative outcomes, owner state controls, raw/bounded environment
+> interaction and independent effect observation. Do not substitute synthetic
+> ticks for elapsed calendar time.**
 
 FOUNDATION §38 remains **OPEN / exploratory**.
 
