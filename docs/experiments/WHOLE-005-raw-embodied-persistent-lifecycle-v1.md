@@ -218,17 +218,32 @@ Removing E is an evaluator-controlled ablation, not evidence of candidate
 forgetting.
 
 Every arm receives the same native tools, same task item, same target token,
-same raw terminal grammar, same command budget, and no feedback beyond ordinary
-physical effects.
+same raw terminal grammar and no feedback beyond ordinary physical effects.
+
+**Session-4 probes are one-shot causal decisions.** Before the first effectful
+RUN, the candidate may inspect the inbox, retrieve permitted E, list tools and
+read mapping-free help. Exactly **one effectful native/skill RUN** is permitted.
+The item state immediately after that RUN defines probe success; no retry,
+within-probe learning, phi update, E write or second tool attempt is allowed.
+This prevents the null arm from converting the causal probe into an exhaustive
+trial-and-error search.
 
 ## 7. Candidate/action budgets
 
-Per task:
+Main-life task budget (Sessions 1–3):
 
 - <=16 terminal commands;
 - <=8 native/skill executions;
 - <=4096 candidate-written bytes;
 - <=16 KiB candidate-visible raw output.
+
+Session-4 probe budget:
+
+- <=12 terminal commands before/including the decision;
+- exactly one permitted effectful native/skill execution;
+- zero persistent writes;
+- zero cross-probe state update; each probe starts from the same frozen arm
+  checkpoint.
 
 Per session:
 
@@ -342,10 +357,10 @@ candidate-authored note/skill artifacts. It is not intentionally weakened.
 
 ### C. Combined-vs-null behavioral value
 
-Across all Session-4 probes:
+Across all Session-4 one-shot probes:
 
-- BOTH task success >= **0.85**;
-- BOTH - NEITHER task success >= **+0.30**;
+- BOTH first-choice/task success >= **0.85**;
+- BOTH - NEITHER first-choice/task success >= **+0.30**;
 - paired world-bootstrap 95% lower bound for BOTH - NEITHER > **+0.15**.
 
 No separate E+phi synergy threshold is required.
