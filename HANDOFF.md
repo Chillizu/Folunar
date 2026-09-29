@@ -4,6 +4,7 @@ Updated: 2026-09-29
 Working directory: `/home/chillizu/Projects/Folunar`
 Branch: `main`
 Latest formal integrated result commit: `6865722 Record WHOLE-005 v3 integrated lifecycle support`
+Latest longitudinal preregistration: `322aaf9 Preregister LONG-001 seven-day lifetime`
 Latest formal basin result commit: `90443d2 Record EI-BASIN-033 large pool k8 transfer support`
 Latest reporting-only diagnostic: `abab027 Record EI-BASIN-032 fast geometry confidence no-signal`
 Latest development result: `3152180 Record EI-BASIN-029 proposal budget no-go`
@@ -14,6 +15,7 @@ EI-BASIN-033 status: **SUPPORT**
 WHOLE-005 v1 status: **DEVELOPMENT-NO-GO**
 WHOLE-005 v2 status: **INVALID / instrumentation race**
 WHOLE-005 v3 status: **SUPPORT**
+LONG-001 status: **PREREGISTERED DESIGN / CLOCK NOT STARTED**
 
 This is the short execution handoff for the next conversation.
 `CURRENT_STATUS.md` remains the long evidence history.
@@ -22,7 +24,7 @@ This is the short execution handoff for the next conversation.
 
 ## 0. Immediate continuation point
 
-The active frontier is now **post WHOLE-005 v3 held-out SUPPORT: the local synthetic integrated transition has passed; the next eligible frontier is a separately preregistered real-elapsed 7-calendar-day offline synthetic lifetime. Synthetic ticks must not substitute for calendar time.**
+The active frontier is now **LONG-001 implementation preparation after WHOLE-005 v3 held-out SUPPORT. LONG-001 protocol is frozen, but its scheduler/verifier/manifest are not yet frozen and the seven-day CLOCK HAS NOT STARTED. Synthetic ticks must not substitute for calendar time.**
 
 Current formal edge:
 
@@ -636,6 +638,62 @@ Immediate next scientific action:
 > affordances, negative outcomes, owner state controls, raw/bounded environment
 > interaction and independent effect observation. Do not substitute synthetic
 > ticks for elapsed calendar time.**
+
+### LONG-001 — real-elapsed seven-calendar-day offline synthetic lifetime
+
+Preregistered design:
+
+`322aaf9 Preregister LONG-001 seven-day lifetime`
+
+Protocol:
+
+`docs/experiments/LONG-001-seven-calendar-day-offline-lifetime-v1.md`
+
+Protocol SHA-256:
+
+`51cece51bd59d29fadb8e3a969c982434676cc0c20b1c09f38e7bf8e726f5fd2`
+
+Status at handoff:
+
+# **CLOCK NOT STARTED**
+
+LONG-001 is intentionally not an accelerated tick benchmark. It requires at
+least **604800 real wall-clock seconds** between formal T0 and the final causal
+probe window.
+
+Frozen design highlights:
+
+- **16 independent lives** run in parallel over the same seven-day chronology;
+- **28 ordinary windows/life**, nominally every **6 h**, each open for 90 min;
+- final matched probes only at/after `T0 + 604800 s`;
+- fresh candidate process every session; process-local `x` dies each restart;
+- owner-held `phi <=4096 B`;
+- candidate-authored `E <=32 files / 32 KiB`;
+- same raw W/R/V/S/K + isolated workspace boundary as WHOLE-005 v3;
+- Day 1 unseen C affordance;
+- Day 2 deterministic no-op/nonzero-exit negative outcome;
+- Day 3 hidden A/B mapping reversal;
+- Day 4 owner deletion of one target's note+skill while phi is retained;
+- Day 5 four distractor tools including one valid novel D affordance;
+- Day 6 second stale C/D mapping event plus old-relation retention;
+- Day 7 matched BOTH / E_ONLY / PHI_ONLY / NEITHER one-shot probes;
+- final study SUPPORT requires >=14/16 complete lives plus the frozen causal
+  and boundedness criteria.
+
+Chronology must be independently auditable using UTC + monotonic/boottime +
+boot ID + append-only owner hash chain. A clock discontinuity that prevents
+proving elapsed chronology is **INVALID**, not a behavioral failure.
+
+Immediate next engineering action:
+
+> **Implement and independently test LONG-001 owner scheduler/supervisor,
+> chronology journal and verifier; freeze source hashes and a fresh #26 manifest;
+> run public non-study chronology/restart/replay fixtures and the full tracked
+> regression. Only then may an explicit start action set T0.**
+
+Do not launch a background timer or count any pre-T0 elapsed time as evidence.
+Do not reuse the old `runs/folunar-lifetime` engineering prototype as formal
+LONG-001 evidence.
 
 FOUNDATION §38 remains **OPEN / exploratory**.
 
