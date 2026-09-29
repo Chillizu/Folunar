@@ -3,13 +3,13 @@
 Updated: 2026-09-29
 Working directory: `/home/chillizu/Projects/Folunar`
 Branch: `main`
-Latest formal result commit: `955881d Record EI-BASIN-026 k6 transfer no-support`
+Latest formal result commit: `90443d2 Record EI-BASIN-033 large pool k8 transfer support`
+Latest reporting-only diagnostic: `abab027 Record EI-BASIN-032 fast geometry confidence no-signal`
 Latest development result: `3152180 Record EI-BASIN-029 proposal budget no-go`
 Latest search-approximation result: `fabafd7 Record EI-BASIN-030 search approximation no-go`
 Latest implementation-equivalence result: `c407a1b Record EI-BASIN-031 calibration fastpath equivalence`
-EI-BASIN-029 status: **DEVELOPMENT-NO-GO**
-EI-BASIN-030 status: **DEVELOPMENT-NO-GO**
-EI-BASIN-031 status: **EQUIVALENCE-PASS**
+EI-BASIN-032 status: **REPORTING-ONLY / NO STRONG SIGNAL**
+EI-BASIN-033 status: **SUPPORT**
 
 This is the short execution handoff for the next conversation.
 `CURRENT_STATUS.md` remains the long evidence history.
@@ -18,7 +18,7 @@ This is the short execution handoff for the next conversation.
 
 ## 0. Immediate continuation point
 
-The active frontier is now **post EI-BASIN-031: proposal/search-cost development has been resolved for the current k8 mechanism; preserve the supported estimator and carry the verified calibration fastpath forward**.
+The active frontier is now **post EI-BASIN-033: adaptive weighted k8 has fresh transfer support through N16; stop nearby owner-count point chasing and move to a genuinely different generalization/mechanism question**.
 
 Current formal edge:
 
@@ -39,21 +39,29 @@ Current formal edge:
 - EI-BASIN-026 N10: adaptive weighted B6 **TRANSFER-NO-SUPPORT** (Primary B failed by a very narrow margin);
 - EI-BASIN-026 overall: **NO-SUPPORT**;
 - EI-BASIN-027: direct global adaptive weighted k=7 **DEVELOPMENT-NO-GO** (worst probability cell failed);
-- EI-BASIN-028: nested k8-prune weighted k=7 **DEVELOPMENT-NO-GO** (worst probability cell failed in a different cell).
+- EI-BASIN-028: nested k8-prune weighted k=7 **DEVELOPMENT-NO-GO** (worst probability cell failed in a different cell);
+- EI-BASIN-029: reduced prefix proposal budgets M=8..15 **DEVELOPMENT-NO-GO**;
+- EI-BASIN-030: backward-elimination k8 search approximation **DEVELOPMENT-NO-GO**;
+- EI-BASIN-031: calibration fast-only implementation **EQUIVALENCE-PASS**;
+- EI-BASIN-032: fast-geometry k6 confidence diagnostic **NO STRONG SIGNAL**;
+- EI-BASIN-033 N12: weighted adaptive B8 **TRANSFER-SUPPORT**;
+- EI-BASIN-033 N16: weighted adaptive B8 **TRANSFER-SUPPORT**;
+- EI-BASIN-033 overall: **SUPPORT**.
 
 Latest formal result:
 
-`955881d Record EI-BASIN-026 k6 transfer no-support`
+`90443d2 Record EI-BASIN-033 large pool k8 transfer support`
 
 Formal result file:
 
-`docs/experiments/EI-BASIN-026-weighted-adaptive-k6-transfer-result-v1.md`
+`docs/experiments/EI-BASIN-033-large-pool-k8-transfer-result-v1.md`
 
 The central compression result is now:
 
-> eight owner-boundary evaluations are sufficient under the tested N6/N8/N10
-> regimes when support and aggregation are chosen per state from pre-outcome
-> calibration-fast geometry; one globally fixed eight-context subset is not.
+> eight owner-boundary evaluations are sufficient under the tested
+> N6/N8/N10/N12/N16 regimes when support and aggregation are chosen per state
+> from pre-outcome calibration-fast geometry; one globally fixed eight-context
+> subset is not.
 
 The frozen adaptive rule is:
 
@@ -461,6 +469,75 @@ Research decision:
 > adaptive weighted k8 scientific mechanism unchanged, use the verified
 > calibration fastpath in future compatible runners, and move the scientific
 > frontier to a genuinely new question rather than another cost micro-tweak.**
+
+### EI-BASIN-032 / 033 — confidence feasibility and large-pool extrapolation
+
+EI-BASIN-032 reporting-only spent diagnostic:
+
+- commit: `abab027 Record EI-BASIN-032 fast geometry confidence no-signal`;
+- asked whether runtime-accessible fast-geometry diagnostics can identify
+  states where k6 is safe enough for an adaptive 6-or-8 boundary budget;
+- population: the same **591** spent EI-BASIN-023/025 development states;
+- strongest single-feature Spearman association with `|B6w-B16|` was only
+  about **+0.152**;
+- strongest association with `|p(B6w)-p(B16)|` was only about **+0.118**;
+- k6 support containment inside k8 was not a useful safety proxy;
+- status: **REPORTING-ONLY / NO STRONG SIGNAL**.
+
+Decision: do not build a learned or thresholded k6/k8 runtime gate from these
+basic diagnostics; that would invite overfitting spent geometry.
+
+EI-BASIN-033 formal large-pool transfer:
+
+- design: `5a8561e Design EI-BASIN-033 large pool k8 transfer`;
+- preregistration: `6b0cb6d Preregister EI-BASIN-033 large pool k8 transfer`;
+- implementation freeze: `d19e741 Implement EI-BASIN-033 large pool k8 transfer`;
+- result: `90443d2 Record EI-BASIN-033 large pool k8 transfer support`;
+- candidate unchanged from EI-BASIN-024: 16 proposals, exact full-16 target,
+  exhaustive adaptive 8-of-16 support, convex weights, 8 boundary evaluations,
+  unchanged EI-BASIN-016 model;
+- EI-BASIN-031 fastpath used only as a bitwise-equivalent implementation layer;
+- formal pre-opening tracked regression: **338 / 338 PASS**;
+- fresh seed band **111.20B–112.53B**, all internal/cross-regime overlaps zero.
+
+Fresh eligibility:
+
+- N12: **217 / 256**, blocks **56 / 52 / 54 / 55** — population PASS;
+- N16: **222 / 256**, blocks **53 / 56 / 56 / 57** — population PASS;
+- canonical eligibility SHA-256:
+  `22d015badb75b7a71fd7e1eb831db987308cbdf400bd8f07807b5921dcbc45d9`.
+
+Primary A, `logloss(q50)-logloss(B8w)`:
+
+- N12 mean **+0.062238**, lower95 **+0.038812** — PASS;
+- N16 mean **+0.074179**, lower95 **+0.032634** — PASS.
+
+Primary B, `logloss(B8w)-logloss(B16)`, frozen margin 0.01:
+
+- N12 mean **-0.000435**, upper95 **+0.003061** — PASS;
+- N16 mean **+0.000632**, upper95 **+0.003826** — PASS.
+
+Coordinate fidelity:
+
+- N12 nRMSE **0.110284**, Spearman **0.990375**;
+- N16 nRMSE **0.096717**, Spearman **0.994811**.
+
+Canonical outcome SHA-256:
+
+`92fba7ec59b0b6f64d0c1b18db976aef7089c563bc53708b2efb676068062234`
+
+Formal verdict:
+
+> **EI-BASIN-033 = SUPPORT.**
+
+The frozen adaptive weighted k8 compressor now has prospective transfer support
+across tested owner-pool regimes **N6 / N8 / N10 / N12 / N16**.
+
+This does not establish universal owner-count invariance. Do not immediately
+spend fresh roots merely to add nearby owner-count points. Higher-information
+next questions are cross-generator transfer, long mixed-lifetime composition,
+or a mechanistically motivated scaling law across the now-supported regime
+range.
 
 FOUNDATION §38 remains **OPEN / exploratory**.
 
