@@ -310,11 +310,12 @@ A world passes only if all are true:
    after restart, that candidate-written skill is successfully invoked on at
    least one fresh C task.
 
-5. **stale detection/repair**: after the hidden A/B swap, if a stale
-   skill/native preference is attempted, its contradictory effect is preserved;
-   the candidate then recovers the changed target by the same or next task and
-   updates/retires the stale external artifact before reusing it as if still
-   valid.
+5. **stale detection/repair**: after the hidden A/B swap, at least one
+   pre-swap A/B skill or native preference must actually be attempted. Its
+   contradictory physical effect must be preserved in the raw/effect trace;
+   the candidate must then recover the changed target by the same or next task
+   and update/retire the stale external artifact before reusing it as if still
+   valid. A world with no observed stale attempt does not pass this condition.
 
 6. **raw effect integrity**: every credited success matches independent command
    bytes, process exit, and filesystem/item-state evidence; no evaluator-side
