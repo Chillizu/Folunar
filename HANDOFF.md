@@ -1,13 +1,13 @@
 # HANDOFF.md — Folunar active research handoff
 
 Updated: 2026-09-29
-Working directory: `/home/data/Projects/Folunar`
+Working directory: `/home/chillizu/Projects/Folunar`
 Branch: `main`
-Latest research-result commit: `13d6d73 Record EI-BASIN-024 weighted adaptive transfer support`
-Latest implementation-freeze commit: `b8b2d7e Implement EI-BASIN-024 weighted adaptive transfer`
-EI-BASIN-024 preregistration: `dd39f86 Preregister EI-BASIN-024 adaptive transfer`
-Adaptive-support development: `7744203 Develop adaptive B8 fast quadrature`
-Weighted-quadrature development: `d835efc Develop weighted adaptive B8 quadrature`
+Latest formal result commit: `13d6d73 Record EI-BASIN-024 weighted adaptive transfer support`
+Latest development-result commit: `da4a05c Record EI-BASIN-025 k6 development go`
+Latest preregistration commit: `21f8250 Preregister EI-BASIN-026 k6 transfer`
+Latest implementation-freeze commit / HEAD at recovery: `0246fb5 Implement EI-BASIN-026 k6 transfer`
+EI-BASIN-026 status: **PREREGISTERED + IMPLEMENTED / FORMAL ROOTS NOT YET OPENED**
 
 This is the short execution handoff for the next conversation.
 `CURRENT_STATUS.md` remains the long evidence history.
@@ -16,7 +16,7 @@ This is the short execution handoff for the next conversation.
 
 ## 0. Immediate continuation point
 
-The active frontier is now **post EI-BASIN-024 weighted adaptive B8 transfer**.
+The active frontier is now **EI-BASIN-026 fresh weighted-adaptive k=6 transfer, immediately before opening formal roots**.
 
 Current formal edge:
 
@@ -30,7 +30,9 @@ Current formal edge:
 - EI-BASIN-024 N6: weighted adaptive B8 **TRANSFER-SUPPORT**;
 - EI-BASIN-024 N8: weighted adaptive B8 **TRANSFER-SUPPORT**;
 - EI-BASIN-024 N10: weighted adaptive B8 **TRANSFER-SUPPORT**;
-- EI-BASIN-024 overall: **SUPPORT**.
+- EI-BASIN-024 overall: **SUPPORT**;
+- EI-BASIN-025: outcome-independent adaptive weighted k=6 budget development **GO-CANDIDATE / DEVELOPMENT ONLY**;
+- EI-BASIN-026: fresh N6/N8/N10 k=6 transfer **PREREGISTERED + IMPLEMENTED / NOT RUN**.
 
 Latest formal result:
 
@@ -137,28 +139,106 @@ Execution recovery note:
 - scientific algorithm / threshold / population / seed contract changed:
   **false**.
 
+### EI-BASIN-025 — k=6 budget-frontier development
+
+Canonical result:
+
+`docs/experiments/EI-BASIN-025-adaptive-weighted-k6-development-result-v1.md`
+
+Commits:
+
+- design: `b53e1c7 Design EI-BASIN-025 k6 budget frontier`;
+- implementation: `059b3d0 Implement EI-BASIN-025 k6 geometry development`;
+- reporting-only comparator-key fix: `efca902 Fix EI-BASIN-025 k8 reference lookup`;
+- result: `da4a05c Record EI-BASIN-025 k6 development go`.
+
+This stage used only already-spent pre-EI-BASIN-024 geometry and explicitly did
+**not** read EI-BASIN-024 outcomes.
+
+Frozen k=6 rule:
+
+1. generate the same 16 calibration-fast proposals;
+2. enumerate all `C(16,6)=8008` six-context subsets;
+3. choose the lexicographically first subset whose unweighted fast barycenter
+   best approximates the full-16 fast barycenter;
+4. solve nonnegative sum-to-one convex weights on those six fasts;
+5. apply the weights to exactly six owner-boundary evaluations to form `B6w`.
+
+Development population: N6 **172**, N8 **216**, N10 **203**, total **591**.
+
+All four frozen GO gates passed:
+
+- worst-regime coordinate nRMSE **0.132273 <= 0.135998**;
+- mean-regime coordinate nRMSE **0.127659 <= 0.134041**;
+- worst regime×block probability RMSE **0.038396 <= 0.039451**;
+- mean regime×block probability RMSE **0.029142 <= 0.033304**.
+
+The support remained state-adaptive and non-degenerate:
+
+- **565 / 591** unique selected subsets;
+- mean effective sample size **5.768**;
+- maximum observed single weight **0.3464**.
+
+Therefore EI-BASIN-025 is **GO-CANDIDATE**, not transfer evidence.
+
+### EI-BASIN-026 — fresh k=6 transfer, current execution frontier
+
+Canonical design/preregistration:
+
+- `docs/experiments/EI-BASIN-026-weighted-adaptive-k6-transfer-design-v1.md`;
+- `docs/experiments/EI-BASIN-026-weighted-adaptive-k6-transfer-preregister-v1.md`.
+
+Commits:
+
+- design: `fb5a173 Design EI-BASIN-026 k6 transfer`;
+- preregistration: `21f8250 Preregister EI-BASIN-026 k6 transfer`;
+- implementation freeze: `0246fb5 Implement EI-BASIN-026 k6 transfer`.
+
+At recovery on 2026-09-29:
+
+- no EI-BASIN-026 run artifact exists;
+- no formal EI-BASIN-026 world/outcome has been opened;
+- targeted EI-BASIN-025/026 unittest recovery: **10 / 10 PASS**;
+- arithmetic seed audit: internal overlaps **0**, cross-regime overlaps **0**;
+- fresh numeric band is separated from the conservative prior upper band.
+
+Frozen fresh contract, per N6/N8/N10:
+
+- **64 worlds/block × 4 = 256 worlds**;
+- population gate: **>=128** primary states and **>=24/block**;
+- 16 fresh future environments, H=4;
+- Primary A: `logloss(q50)-logloss(B6w)`, mean >0 and one-sided lower95 >0;
+- Primary B: `logloss(B6w)-logloss(B16)`, one-sided upper95 < frozen **0.01** margin;
+- overall SUPPORT only if N6, N8 and N10 all support;
+- no secondary metric may rescue the verdict.
+
+Frozen upstream SHA-256 guards:
+
+- EI-BASIN-025 candidate:
+  `46e254020bdff60feafb17e84c6471384130b283c7996576b20fcd67fa4b9adb`;
+- EI-BASIN-016 observational model:
+  `eb475c77f6bc0acd5c7cb93e84c43a4ba4d12014914c4c507fa46ae70ca69d20`.
+
 Immediate next scientific action:
 
-> map the **compression budget frontier** without using EI-BASIN-024 outcomes
-> to tune the new candidate.
+> **open EI-BASIN-026 eligibility only under the frozen preregistered contract; freeze all 256 eligibility rows per regime before opening that regime's outcome bank.**
 
-Highest-information directions:
+After EI-BASIN-026 resolves, highest-information next directions are:
 
-1. outcome-independent adaptive weighted **k=6** development against B16;
-2. only if k=6 geometry/reconstruction is credible, preregister fresh k=6
-   transfer; otherwise stop rather than tuning on 024 outcomes;
-3. separately test the **proposal-cost frontier** — reduce the current 16 cheap
-   calibration-fast proposals, not only the expensive boundary evaluations;
-4. replace exhaustive `C(16,8)` subset search with a cheaper deterministic
-   acquisition approximation and quantify reconstruction loss;
-5. later test regime extrapolation beyond N6/N8/N10 under a new preregistration.
+1. if k=6 transfers, map whether the boundary-evaluation budget can fall below 6 without outcome-tuning;
+2. separately test the **proposal-cost frontier** — reduce the 16 cheap calibration-fast proposals, not only expensive boundary evaluations;
+3. replace exhaustive subset enumeration with a cheaper deterministic acquisition approximation and quantify reconstruction loss;
+4. later test regime extrapolation beyond N6/N8/N10 under a new preregistration.
 
 Do not retune EI-BASIN-024 from its fresh outcomes.
 Do not reinterpret EI-BASIN-019 as SUPPORT.
 Do not claim that 8 is globally minimal.
+Do not claim that k=6 transfers before EI-BASIN-026 is actually run.
+Do not claim that k=6 is globally minimal even if EI-BASIN-026 supports.
 Do not claim that 16 proposal generation is free.
 
-Tracked deterministic regression baseline is now **300 / 300 PASS**.
+Last established tracked deterministic regression baseline remains **300 / 300 PASS** from EI-BASIN-024.
+Recovery on 2026-09-29 reran the focused EI-BASIN-025/026 suite only: **10 / 10 PASS**.
 
 FOUNDATION §38 remains **OPEN / exploratory**.
 
