@@ -12,185 +12,115 @@ Implementation freeze:
 
 ## Purpose
 
-EI-BASIN-031 tested whether calibration-fast proposal generation can skip
-anisotropy/Q-rank bookkeeping while preserving the exact fast vector observed
-by the adaptive weighted k=8 pipeline.
+EI-BASIN-031 tested an implementation-only optimization for calibration-fast
+proposal generation.
 
-This is an implementation-equivalence audit, not a new scientific estimator.
+The historical cached wash performs the EI-008 fast-vector update and then
+maintains anisotropy/Q-rank bookkeeping after every update. On the calibration
+proposal path, only the final fast vector is observed; the branch is then
+discarded without calling `quiet_tick()`.
 
-## Fastpath scope
+The fast path therefore preserves the exact +1/-1 floating-point update order
+for `f` while omitting Q/rank bookkeeping that cannot feed back into later
+`f` updates on this restricted path.
 
-The fastpath preserves exactly:
+The helper intentionally returns only a fast vector and does not claim full
+EI-008 state equivalence.
 
-- PRNG initialization;
-- all 2048 sampled vector indices;
-- +1 then -1 update ordering;
-- dot-product expression;
-- factor expression;
-- in-place `f += factor * coords` update ordering.
-
-It skips only calibration-branch work that cannot feed back into `f`:
-
-- fast anisotropy calculation;
-- Q basis projection/reorthogonalization;
-- Q/rank mutation.
-
-The helper returns only a final fast vector and does not claim full state
-equivalence.
-
-## Full spent-population equivalence audit
+## Full spent-population audit
 
 Population:
 
-- N6: **172 states**
-- N8: **216 states**
-- N10: **203 states**
-- total: **591 states**
+- N6: **172** states
+- N8: **216** states
+- N10: **203** states
+- total: **591** states
 
-Proposal vectors compared:
+Each state compares all 16 historical calibration proposals.
 
-`591 * 16 = 9456`
+Total vector comparisons:
 
-Result:
+`591 × 16 = 9456`
 
-- mismatched proposal vectors: **0**
-- fast-matrix mismatches: **0**
+Observed:
+
+- proposal-vector mismatches: **0 / 9456**
 - maximum absolute element difference: **0.0**
-- exhaustive selected-subset mismatches: **0**
-- uniform fast-residual mismatches: **0**
-- convex-weight mismatches: **0**
-- weighted fast-residual mismatches: **0**
+- 16×49 calibration-matrix mismatches: **0 / 591**
+- adaptive k8 subset mismatches: **0 / 591**
+- unweighted selector residual mismatches: **0 / 591**
+- convex-weight mismatches: **0 / 591**
+- weighted residual mismatches: **0 / 591**
 
 Therefore:
 
 # **EI-BASIN-031 = EQUIVALENCE-PASS**
 
-The calibration fastpath reproduces the historical calibration-fast outputs
-bitwise over the complete 591-state spent development population.
+The calibration fast-only helper is bitwise equivalent to the historical
+calibration path at the only observable boundary used by the adaptive
+quadrature mechanism.
 
-## Why the optimization is exact at this API boundary
+## Scope restriction
 
-The EI-008 fast update is:
+This result permits the fast-only helper only where:
 
-`f <- f + (delta - (1-DECAY)*(f·coords)) * coords`
+- a calibration branch is created;
+- the wash is applied;
+- only the final `f` vector is consumed;
+- Q/rank are discarded;
+- no `quiet_tick()` or other state consumer observes that branch afterward.
 
-The value of the next fast update depends on:
+It does **not** establish equivalence for:
 
-- current `f`;
-- current `coords`;
-- causal delta;
-- DECAY.
+- general EI-008 updates;
+- chapter processing;
+- any wash state later passed to `quiet_tick()`;
+- any code that reads Q or rank;
+- slow-state semantics.
 
-It does not read Q, rank, or s.
+The frozen scientific candidate `src/folunar/ei008.py` was not modified.
 
-The skipped bookkeeping mutates Q/rank only.
+## Performance motivation
 
-Calibration proposal generation then observes only the final `f.copy()` and
-discards the branch without a subsequent `quiet_tick()`.
+A pre-audit cross-regime timing probe on 9 real spent states observed:
 
-Thus Q/rank differences are unobservable at the restricted calibration-fast
-API boundary.
+- baseline median 16-proposal calibration time: **0.351 s**
+- fast-only median: **0.117 s**
+- median speedup: approximately **3.00×**
+- all 9×16 proposal vectors bitwise equal
 
-## Reporting-only performance benchmark
+The exact speedup is hardware/runtime dependent and is not part of the
+equivalence gate.
 
-A fixed 9-state cross-regime benchmark compared complete 16-proposal
-calibration generation on the same restored states.
+Historical EI-BASIN-024 timing metadata over 567 eligible fresh states showed
+that within the candidate geometry path:
 
-States:
+- proposal generation used approximately **96.4%** of mean time;
+- support selection + convex weighting used approximately **3.2%**;
+- eight candidate boundary evaluations used approximately **0.4%**.
 
-- 3 N6
-- 3 N8
-- 3 N10
-- total proposal vectors: **144**
-
-All outputs were again bitwise equal.
-
-Baseline calibration generation:
-
-- mean: **0.563846 s**
-- median: **0.568234 s**
-
-Fastpath calibration generation:
-
-- mean: **0.184006 s**
-- median: **0.181640 s**
-
-Speedup:
-
-- mean: **3.0747×**
-- median: **3.0928×**
-- minimum: **2.6985×**
-- maximum: **3.3245×**
-
-The benchmark is descriptive and hardware/load dependent; correctness does not
-depend on the measured speedup.
-
-## Relation to EI-BASIN-024 timing
-
-EI-BASIN-024 fresh eligible-state timing showed proposal generation accounted
-for approximately **96.4%** of the candidate geometry path on average.
-
-Therefore a ~3× proposal-generation speedup targets the dominant measured
-hotspot without changing:
-
-- proposal count;
-- proposal seeds;
-- proposal fast vectors;
-- support selector;
-- convex weights;
-- boundary budget;
-- observational model;
-- outcomes.
-
-## Usage rule
-
-Future formal runners may use:
-
-`folunar.calibration_fastpath.calibration_wash_fast_vector`
-
-only for calibration branches where:
-
-1. the caller needs only the final fast vector;
-2. the branch is discarded afterward;
-3. Q/rank are never observed;
-4. no `quiet_tick()` or later stateful operation consumes that branch.
-
-Do not substitute this helper for general EI-008 updates or any wash path whose
-full state remains live.
-
-The historical baseline functions remain unchanged for reproducibility.
+Thus this optimization attacks the dominant geometry-path implementation cost
+without changing proposal count, selector, boundary budget, seed schedule, or
+model.
 
 ## Scientific interpretation
 
-EI-BASIN-031 changes no scientific result.
+EI-BASIN-031 introduces no new scientific estimator.
 
-It is a pure implementation optimization with full spent-population bitwise
-equivalence evidence.
+It changes neither:
 
-The supported adaptive weighted k=8 scientific contract remains:
+- the 16 proposal contexts;
+- the full-16 fast target;
+- the selected adaptive k8 support;
+- the convex weights;
+- the 8 boundary evaluations;
+- B8w;
+- the observational model;
+- any future outcome.
 
-- 16 calibration-fast proposals;
-- 8 boundary evaluations;
-- exhaustive 8-of-16 support search;
-- convex weighting;
-- frozen EI-BASIN-016 model.
+For future formal runners, the helper may be used as a verified implementation
+optimization if the restricted API boundary is preserved.
 
-What changes is only how the calibration fast vectors are computed internally.
-
-## Artifacts
-
-Equivalence audit:
+Raw audit artifacts:
 
 `runs/ei-basin031-calibration-fastpath-equivalence-v1/`
-
-Implementation:
-
-`src/folunar/calibration_fastpath.py`
-
-Audit runner:
-
-`experiments/ei_basin031_calibration_fastpath_equivalence.py`
-
-Timing benchmark:
-
-`experiments/ei_basin031_fastpath_benchmark.py`
