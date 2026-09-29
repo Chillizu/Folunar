@@ -1,6 +1,6 @@
 # WHOLE-005 raw embodied persistent-lifecycle transition — local-v3
 
-Status: **PREREGISTRATION / NO STUDY WORLD OPENED**
+Status: **PREREGISTRATION / NO V3 STUDY WORLD OPENED**
 
 Date: 2026-09-29.
 
@@ -8,10 +8,17 @@ Global Foundation iteration budget before this study: **23 / 64 spent**.
 
 Planned reservations:
 
-- development: iteration **#24** (reusing the global number only because the old v2 conditional #24 was never opened/spent and is formally withdrawn);
+- development: iteration **#24** (the old v2 conditional #24 was never opened/spent and is withdrawn after v2 development invalidity);
 - held-out confirmation: iteration **#25**, conditional on an independently replayed development advance.
 
-This study is the fresh instrumentation-corrected successor to WHOLE-005 local-v2. V1 remains a formal DEVELOPMENT-NO-GO from an underpowered 8-world causal screen. V2 retained the power-corrected n=16 design and showed strong descriptive behavior, but its frozen verifier correctly declared the attempt INVALID because one clean candidate exit (exit code 0, empty stderr, complete owner checkpoint and terminal CLOSE) was misclassified by a broker EOF/poll race. V3 changes only that measurement bookkeeping: after bridge EOF with no pending read receipt, the broker waits up to one bounded second for the child status before classifying the close. Candidate behavior, raw W/R/V/S/K semantics, world generator, n=16 development design, thresholds and held-out confirmation design remain unchanged. It is not the 7–30 calendar-day longitudinal study and cannot authorize real-user or unrestricted workstation use.
+This study is the fresh instrumentation-corrected successor to WHOLE-005 local-v2. V1 remains a formal DEVELOPMENT-NO-GO because its 8-world paired bootstrap lower bound failed the frozen +0.20 criterion despite 8/8 world-level transition passes. V2 preserved the same mechanism and increased development to 16 worlds, but its first execution is **INVALID**: world-010/session1 recorded `exit_code=0` and empty stderr while the broker marked `candidate_failed=true` with `EOFError: candidate bridge closed`. Independent verification correctly rejected the split. The race occurs when candidate stdout reaches EOF just before `Popen.poll()` observes the already-clean process exit.
+
+V3 changes only instrumentation validity handling plus one preregistration typo correction:
+
+1. on EOF with no pending read, the broker waits up to one second for **any** candidate session (main-life or probe) to publish its process exit before classifying EOF as failure;
+2. the development integrity sentence is corrected from stale `8/8` wording to **16/16**, matching the already-frozen 16-world v2 sample size.
+
+Candidate behavior, raw protocol, world generator, 16-world development size, 14/16 transition gate, causal thresholds, bootstrap rule, resource limits, and 32-world held-out confirmation design remain unchanged. No v1/v2 study world is reused. It is not the 7–30 calendar-day longitudinal study and cannot authorize real-user or unrestricted workstation use.
 
 ## 1. Why this study exists
 
@@ -265,7 +272,7 @@ operations.
 - one frozen execution attempt (#24);
 - all worlds count intent-to-treat.
 
-Development advances only if trace/integrity validity holds in 8/8 worlds, no
+Development advances only if trace/integrity validity holds in **16/16** worlds, no
 prohibited effects or hidden-truth leakage occurs, at least **14/16** worlds
 satisfy every world-level transition condition in §9, and **all aggregate
 causal criteria in §10 pass**.
