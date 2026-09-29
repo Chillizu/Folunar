@@ -15,7 +15,7 @@ EI-BASIN-033 status: **SUPPORT**
 WHOLE-005 v1 status: **DEVELOPMENT-NO-GO**
 WHOLE-005 v2 status: **INVALID / instrumentation race**
 WHOLE-005 v3 status: **SUPPORT**
-LONG-001 status: **PROTOCOL + IMPLEMENTATION + #26 MANIFEST FROZEN / CLOCK NOT STARTED**
+LONG-001 status: **CLOCK RUNNING / WINDOW 0 COMPLETE / #26 SPENT**
 
 This is the short execution handoff for the next conversation.
 `CURRENT_STATUS.md` remains the long evidence history.
@@ -24,7 +24,7 @@ This is the short execution handoff for the next conversation.
 
 ## 0. Immediate continuation point
 
-The active frontier is now **LONG-001 v1 formally reserved after WHOLE-005 v3 held-out SUPPORT. Protocol, scheduler/verifier implementation, source hashes and #26 owner manifest are frozen; the seven-day CLOCK HAS NOT STARTED. The next scientific action is an explicit formal `start` that creates T0, after which 604800 real seconds must elapse before final causal probes. Synthetic ticks must not substitute for calendar time.**
+The active frontier is now **LONG-001 v1 live execution after WHOLE-005 v3 held-out SUPPORT. Formal T0 already exists, ordinary window 0 is complete, #26 is spent, and all frozen candidate/protocol/runner/verifier/manifest sources must remain unchanged until the longitudinal verdict. Execute only due six-hour windows; final causal probes remain illegal before T0+604800 real seconds.**
 
 Current formal edge:
 
@@ -677,17 +677,29 @@ Reservation ID:
 
 `688a4b86bef3b428ea56f5841dc9faac`
 
-Reservation state:
+Formal clock state:
 
-- global iteration budget still **25 / 64 spent; 39 available**;
-- #26 is **reserved but unspent**;
-- run directory contains only the owner-read-only manifest;
-- `long001.py status` returns `clock_started: false`;
-- formal `clock.json` is absent.
+- #26 is now **spent**;
+- global iteration budget: **26 / 64 spent; 38 available**;
+- T0 UTC: `2026-09-29T13:15:47.583858+00:00`;
+- T0 ns: `1790687747583857961`;
+- earliest legal final probe UTC: `2026-10-06T13:15:47.583858+00:00`;
+- `runs/long001-seven-day-v1/clock.json` exists;
+- owner journal begins with the frozen manifest hash and CLOCK_START;
+- ordinary window 0 is complete;
+- zero missed windows so far.
+
+Window-0 audit:
+
+- **16 / 16** candidate sessions clean;
+- **16 / 16** unique candidate PIDs;
+- **64 / 64** scheduled acquisition tasks successful;
+- all output phi checkpoints written;
+- no frozen source file was modified after T0.
 
 Status at handoff:
 
-# **CLOCK NOT STARTED**
+# **CLOCK RUNNING**
 
 LONG-001 is intentionally not an accelerated tick benchmark. It requires at
 least **604800 real wall-clock seconds** between formal T0 and the final causal
@@ -731,7 +743,7 @@ Implementation / public-fixture status:
 
 Immediate next formal action:
 
-> **Only an explicit `PYTHONPATH=src:experiments python experiments/long001.py start --manifest runs/long001-seven-day-v1/manifest.json` may create T0. Do not call it implicitly. Once T0 exists, run only due 6-hour windows under the frozen owner journal and do not alter code/protocol/manifest. Final probes remain illegal until T0+604800 real seconds.**
+> **Do not call `start` again. Use only `PYTHONPATH=src:experiments python experiments/long001.py status --manifest runs/long001-seven-day-v1/manifest.json` for read-only inspection and `... long001.py run-due ...` when a frozen 90-minute window is actually due. Do not alter code/protocol/manifest after T0. Final probes remain illegal until `2026-10-06T13:15:47.583858+00:00`.**
 
 Do not launch a background timer or count any pre-T0 elapsed time as evidence.
 Do not reuse the old `runs/folunar-lifetime` engineering prototype as formal
