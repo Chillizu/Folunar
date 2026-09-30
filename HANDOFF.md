@@ -759,7 +759,23 @@ Immediate next formal action:
 
 > **Do not call `start` again. Use only `PYTHONPATH=src:experiments python experiments/long001.py status --manifest runs/long001-seven-day-v1/manifest.json` for read-only inspection and `... long001.py run-due ...` when a frozen 90-minute window is actually due. Do not alter code/protocol/manifest after T0. Final probes remain illegal until `2026-10-06T13:15:47.583858+00:00`.**
 
-Do not launch a background timer or count any pre-T0 elapsed time as evidence.
+Operational scheduler (authorized after windows 1–3 were already missed):
+
+- external user-level timer: `folunar-long001.timer`;
+- cadence: every 30 minutes at `:00` and `:30`;
+- action: only the frozen `long001.py run-due --manifest ...` command;
+- overlap guard: `flock` on `runs/long001-seven-day-v1/scheduler.lock`;
+- logs: `runs/long001-seven-day-v1/scheduler-logs/run-due.log` and `.err.log`;
+- `Linger=yes`, so the user timer survives logout while the machine remains available;
+- empty-window service acceptance test returned success with `completed: []` and changed no experiment state;
+- Day-7 final timer: `folunar-long001-final.timer`, scheduled for `2026-10-06 13:30 UTC` with a second `14:00 UTC` retry/check inside the frozen final window;
+- final service uses an `ExecCondition` on `final_executed` so a successful first final probe is not repeated;
+- read-only observer command: `~/.local/bin/folunar-long001-report`.
+
+The scheduler is external operational infrastructure only; it does not modify the
+candidate, protocol, runner, verifier or manifest and does not repair windows
+1–3. Do not make the LONG runner self-backgrounding, do not replay missed
+windows, and do not count any pre-T0 elapsed time as evidence.
 Do not reuse the old `runs/folunar-lifetime` engineering prototype as formal
 LONG-001 evidence.
 
