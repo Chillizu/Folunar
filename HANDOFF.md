@@ -15,7 +15,7 @@ EI-BASIN-033 status: **SUPPORT**
 WHOLE-005 v1 status: **DEVELOPMENT-NO-GO**
 WHOLE-005 v2 status: **INVALID / instrumentation race**
 WHOLE-005 v3 status: **SUPPORT**
-LONG-001 status: **CLOCK RUNNING / WINDOW 0 COMPLETE / #26 SPENT**
+LONG-001 status: **CLOCK RUNNING / WINDOWS 1–3 MISSED / WINDOW 4 COMPLETE / SUPPORT UNREACHABLE**
 
 This is the short execution handoff for the next conversation.
 `CURRENT_STATUS.md` remains the long evidence history.
@@ -697,9 +697,23 @@ Window-0 audit:
 - all output phi checkpoints written;
 - no frozen source file was modified after T0.
 
+Day-1 scheduling/status update (2026-09-30):
+
+- read-only status found windows **1, 2, 3** already outside their frozen 90-minute windows;
+- the next legal `run-due` permanently recorded windows 1–3 as **MISSED**; they were not replayed or replaced;
+- window **4** was due and executed legally;
+- window-4 audit: **16 / 16** sessions clean, **64 / 64** C tasks successful;
+- **16 / 16** lives created candidate-authored C note + skill;
+- 32 same-session C skill invocations were observed;
+- executed windows now `[0,4]`; missed windows `[1,2,3]`.
+
+Formal consequence:
+
+> the frozen life-level restart condition requires >=27/28 ordinary sessions and no >12h gap. Three global missed windows cap every life at 25/28 ordinary sessions. Therefore LONG-001 #26 can no longer achieve formal SUPPORT. Continue it unchanged as longitudinal failure evidence; final authoritative status may be NO-SUPPORT or INVALID, but not SUPPORT.
+
 Status at handoff:
 
-# **CLOCK RUNNING**
+# **CLOCK RUNNING — SUPPORT UNREACHABLE UNDER FROZEN GATE**
 
 LONG-001 is intentionally not an accelerated tick benchmark. It requires at
 least **604800 real wall-clock seconds** between formal T0 and the final causal
