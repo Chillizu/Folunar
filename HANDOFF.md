@@ -15,7 +15,7 @@ EI-BASIN-033 status: **SUPPORT**
 WHOLE-005 v1 status: **DEVELOPMENT-NO-GO**
 WHOLE-005 v2 status: **INVALID / instrumentation race**
 WHOLE-005 v3 status: **SUPPORT**
-LONG-001 status: **CLOCK RUNNING / WINDOWS 1–3 MISSED / WINDOW 4 COMPLETE / SUPPORT UNREACHABLE**
+LONG-001 status: **PAUSED BY USER / #26 SPENT / SUPPORT UNREACHABLE**
 
 This is the short execution handoff for the next conversation.
 `CURRENT_STATUS.md` remains the long evidence history.
@@ -713,7 +713,7 @@ Formal consequence:
 
 Status at handoff:
 
-# **CLOCK RUNNING — SUPPORT UNREACHABLE UNDER FROZEN GATE**
+# **PAUSED BY USER — SUPPORT UNREACHABLE UNDER FROZEN GATE**
 
 LONG-001 is intentionally not an accelerated tick benchmark. It requires at
 least **604800 real wall-clock seconds** between formal T0 and the final causal
@@ -3188,3 +3188,7 @@ Current evidence does **not** support:
 - transfer of the EI-BASIN-013 slow-state causal effect to unrelated architectures or real-world agents.
 
 §38 remains **OPEN / exploratory**.
+
+## 2026-10-04 pause note
+
+User explicitly paused LONG-001 after confirming that host reboot was not the primary failure mode. At pause time, executed windows were `[0,4,5,6,7,8,9,10,11,12]`; missed windows were `[1,2,3,13,14,15,16,17,18]`; final probes were not executed. Window 12 exposed a frozen-candidate failure under Day-3 stale mapping: 10/16 lives hit `RuntimeError: main task command budget exceeded`, exited `-9`, and left inbox state that blocked later windows under the frozen runner's nonempty-inbox guard. The external schedulers `folunar-long001.timer` and `folunar-long001-final.timer` were stopped and disabled. No frozen experiment source, protocol, verifier, runner, candidate or manifest was changed. Do not re-enable timers or execute further LONG-001 windows unless the user explicitly asks to resume or start a new study.
