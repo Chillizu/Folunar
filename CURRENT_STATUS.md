@@ -1,6 +1,21 @@
 # Current Status
 
-Updated: 2026-09-21
+Updated: 2026-09-26
+
+## Live isolated lifetime (2026-09-26)
+
+- Active seven-real-day goal: one bounded-context Folunar individual with persistent E/φ and a disconnected, user-mode-isolated PTY/Room. This is not a host/deployment safety claim and developmental phenomena are observations, not individual pass Gates.
+- Official v2 run: `runs/folunar-lifetime/`, identity `2e3f11689406f1d65e3f7c4239a66262`, manifest SHA-256 `abb0a1eeda8bf1a1512f55ab1fcabe25e741a7ba9cc28c355e16fcc9b0373c86`. Source and verifier snapshots are pinned in `source/`; do not edit the sealed run or rewrite its verdict.
+- Day zero: three physical PTY/Room tasks, independent process/filesystem effects, note/guard/skill creation and invocation, and retained φ across five sessions observed. The same identity resumed after a 5538-second maximum observed event gap, under its sealed 10800-second ceiling. Hourly service: `folunar-seven-day-individual-resumed` (persistent).
+- A host-side `tool.find` call attempted 29 OpenRouter requests; all returned 403 and the reported model token count was zero. Which, if any, repository snippets reached the request body is unknown. The service was stopped; the user subsequently reported the 403 problem resolved, and the same sealed run was resumed offline. No candidate sandbox network escape was observed. Do not use public-network tools in this Goal even if their API credentials now work.
+- Early `experiments/lifetime_verify.py` exits 1 as required: sealed sources, identity, bounded persistent φ, independent PTY effects, artifact externalization and user-mode isolation hold; real seven-day duration and day-two unseen affordance are pending. The experience-beyond-retrieval contrast is **not yet tested**: the only prior-φ day-zero runs (seq 16/26) followed note retrieval (`memory_hint` set), while seq 9 had no prior φ, so no event met the frozen replay eligibility conditions (`source/verifier.py`, lines 190–215). Its generic “No matched decision changed” reason must not be read as a negative φ-only ablation. The verifier's precommitted 10800-second gap limit is stricter than the Goal's written elapsed-days condition; do not silently relax it or treat this as a new Gate.
+- A-phase budget: 9/16 attempts counted (seven preserved smokes, one disposable correction probe, and the official run); historical 21/64 research attempts remain separate and unchanged. Command from this repository: `PYTHONPATH=src python3 experiments/lifetime_verify.py --manifest runs/folunar-lifetime/manifest.json --run runs/folunar-lifetime`.
+- Policy-constrained no-task observation (`runs/folunar-lifetime/events.jsonl`, seq 1–2, 31–36): at t=0 and in three later empty-inbox sessions, the candidate scanned the inbox and idled. The sealed decision loop (`source/candidate.py`, lines 159–170) allows only inbox read/scan/idle with no current goal or externalization. These deterministic cycles are **not an independent test for or against emergent autonomy or interest**; no curiosity reward/goal generator was added, and spontaneous goal formation in this implementation remains untested rather than empirically disproven.
+- Three day-zero item tasks in session 2 yielded a retained tidy φ count of [3,0,1], three note writes, one guard-tool write, one skill write and one skill run (seq 3–30). These establish early reuse/externalization, not longitudinal slow dynamics or a demonstrated deliberation→intuition transition; later days and episode-unavailable controls remain required.
+- The sealed code *can* record tool failures in φ and `tried` and alter tool ordering (`source/candidate.py`, lines 103–141, 180–198), but day-zero seq 1–36 contains only successful item outcomes and **no observed failure**. Current events support a learned affordance preference, not demonstrated correction after contradictory feedback, broader operational self-model or adaptive resource allocation; later reversal is the relevant observation.
+- Deferred comparative questions, not interventions in this official seven-day life: whether identical θ under different lives yields different durable dispositions (`FOUNDATION.md` lines 1812, 2052), and what would preserve identity across a future base-model upgrade (line 2053). This run has neither a second matched life nor an upgrade; both remain unresolved.
+- Simple-Law remains a falsifiable interpretation, not an assumed architecture or a pass Gate (`FOUNDATION.md` lines 1870–1886): ask whether a few persistent dynamics suffice for memory, habits, skill, interest and self-model, or whether distinct irreducible mechanisms are needed. Day-zero tool reuse and policy-determined scan→idle do not settle it; later negative results remain admissible.
+
 
 ## Generation
 
@@ -10,16 +25,33 @@ Updated: 2026-09-21
 
 ## Scientific phase
 
-**P0/P1 mechanism track: FOUNDATION §29 Memory, §30 Plasticity, §31
-Metamemory, primary causal §32 Externalization, §33 PTY/Embodiment, §34 Skill →
-Tool, §35 Autonomous room life, §36 Individualization, and §37 Slow-thinking →
-intuition are now closed for the controlled mechanism track. §38 emergent
-interest remains OPEN / exploratory.**
+**Ordered-program status: not complete.** FOUNDATION §§29–32 have narrow controlled mechanism-track results; PTY-001/SK-001 source-audit corrections remain in force, and PTY-002/SK-002 are isolated synthetic diagnostics. ROOM-002 needs an action oracle; ROOM-003 guidance-reduced #13–14 lacks frozen CPU reporting and is invalid as full formal confirmation; §37 CORE-001 held-out is No Go. WHOLE-004 #20–21 independently passed its frozen **geometrically constrained local synthetic §50** seven-check schedule after 100k active unlabeled steps/world, but does not prove arbitrary-rule generalization, learned U, E+φ synergy or the entire combined Foundation. SAFE-001 independent outside-agent effect observation, OWN-001 owner controls, the 7–30 **real-day** longitudinal Gate, unresolved ablations and real-user readiness remain open. No real-user deployment Go.
+Current shared research allowance: [iteration ledger](docs/experiments/RESEARCH-ITERATION-LEDGER.md) records **21/64 new study attempts spent**, 43 available. #13–14 remain spent/invalid as full frozen ROOM-003 evidence; #15 WHOLE-001 is a lifecycle diagnostic; #16 WHOLE-002 invalid due a seed oracle and verifier failure; [#17 WHOLE-003](docs/experiments/WHOLE-003-separated-100k-v1-result.md) valid independent development No Go (B 48→49/64 after five labels, +12 required) with conditional confirmation unused; [EX-003 #18–19](docs/experiments/EX-003-maintenance-local-v1.md) 8/8+32/32 bounded synthetic maintenance Go; [WHOLE-004 #20–21](docs/experiments/WHOLE-004-whitened-100k-v1-result.md) 1/1 development and 7/8 held-out local synthetic §50 Go after full independent replay (B 310→450/512, A retained 505/512; one failed world kept). E-only and φ-only B are near combined; no proof of synergy, outside-OS safety or actual-day persistence.
+
+The first [WHOLE-001 integrated synthetic lifecycle](docs/experiments/WHOLE-001-local-v1-result.md) ran one bounded x/E/φ recurrent observation→action→feedback cycle through a worker restart and four matched read-only probe arms: both 30/32, E-only 29/32, φ-only 30/32, neither 16/32. Complete independent process replay and six measured worker CPU costs are preserved. A later source audit found that pg003 observation IDs expose the world seed to its worker; this does not erase the observed engineering path, but the hidden rule was reconstructible, so this is not a valid hidden-rule-blind Gate or evidence of E+φ complementarity.
+
+EX-003's verified held-out paired changed-rule accuracy was FULL 256/256, append-only 128/256 and no-update/internal/metamemory-reset 0/256. Full storage required 32 compactions in 32 worlds within a 640-byte limit; append-only had 128 denied revision writes. The elapsed delay was a synthetic world clock (three 4096-tick gaps), not 7–30 real days; initial lost rules and later stale labels were revealed only after explicit incorrect-feedback investigation. [Manifest, raw/result/replay hashes](docs/experiments/RESEARCH-ITERATION-LEDGER.md) and the independent verifier are preserved.
 
 INT-001 uses one unchanged recurrent decision equation before and after life.
 After 80 verified experiences, unseen-task accuracy rises from 86.4% to 96.9%
 while mean recurrent compute falls from 10.30 to 6.82 steps; resetting the same
 40-byte plastic state restores the slow 10.40-step regime.
+
+## Next research decision — a lived Folunar, not more isolated Gate scores
+
+**Direction (2026-09-26; design decision, not a new study or Go):** The target is one continuously developing individual: a fixed bounded active context across unbounded *numbers of experiences*, durable and owner-controllable external episodes/notes plus genuinely behavior-changing plastic state, and a PTY body whose actions produce independently checked effects. Neither an infinitely large context nor unlimited retained storage is implied. Stop the proposed narrow ROOM-003 CPU-report repair: it would fix formal reporting but not advance this target. Do not repeat WHOLE/ROOM synthetic scores merely to improve a local threshold.
+
+**Synthetic exit criterion.** MG-001/002, PG and other earlier controlled mechanisms plus WHOLE-004 are enough to **leave isolated mechanism benchmarks for an integrated embodied test now**, not enough to declare all FOUNDATION Gates passed. WHOLE-004's E-only 444/512 versus φ-only/both 450/512 on final B probes does not exclude retrieval as a strong rival; the local geometric task, fixed updater and absent PTY likewise limit the claim. CORE-001 is No Go, ROOM-003 formal confirmation invalid, and neither a 100k tick count nor a solved toy room establishes lived growth. Reserve remaining iterations for a small number of tests that discriminate rival explanations in the same evolving agent.
+
+**One next decisive test, to preregister before any new world is opened:** extend the already observed WHOLE-001 restartable x/E/φ lifecycle with WHOLE-004's leak-resistant fixed-context causal arms and PTY-002/SK-002's *isolated* real action/effect path, without treating their separate successes as a combined result. One candidate starts from one initial state, encounters distinct histories, acts through a raw bounded PTY in an offline disposable workspace, observes actual command output/exit/file effects, and persists x/E/φ across multiple process restarts. The supervisor owns tool permissions and ground truth; no world seed, per-event correct action, family label, teacher response, privileged task schema or hidden effect metadata reaches the candidate. The candidate may inspect permitted local help and discover an unseen affordance; action→effect, success, mistaken attribution and prohibited effects are checked outside its self-report. Freeze source/dependency/runtime hashes, separate development/held-out roots, caps on active context/state/storage/CPU/wall time, raw effects, preregistered outcome margins and independent replay **before** execution; development and confirmation each spend one ledger attempt, including invalid or negative outcomes.
+
+**Necessary paired falsifiers in that same life, not new standalone Gates:** on matched fresh tasks compare both-state, E/notes-only, φ-only, neither, and pre/post restart or state reset/swap under identical observations and feedback. E-only receives the strongest permitted retrieval and the same action interface, not a strawman. Require a frozen, meaningful held-out behavior advantage causally attributable to experience-dependent φ when episodic text cannot by itself answer; demonstrate transfer to new instances and continued old-task competence after distraction. Remove teacher/per-event affordance guidance on a held-out PTY segment: learned action→effect behavior must survive rather than merely replay an instruction or invoke a prelisted answer. If a direct one-pass baseline matches an elaborate recurrent variant, keep the simpler mechanism and leave §37 unsupported. If E-only matches, guidance removal collapses, an answer leaks, or an effect cannot be independently reproduced, stop advancement and report the rival/negative result; do not adjust a score threshold or append another toy world to rescue it.
+
+**Progression only after that test:** in the *same* persistent sandbox life, test an unseen affordance, then spontaneous reuse/externalization of an acquired procedure into a candidate-written note or executable skill, later stale-tool detection and repair, and useful self-directed action versus idle/churn in a continuing room. Evaluate each transition after an actual restart with independent effect traces and matched no-learning/no-artifact controls; keep the active-context cap unchanged and track storage/compaction, compute, useful outcomes and failures as the history grows. These are stages of one organism, not independent modules passed by separate workers. An isolated local PTY/skill result is evidence for feasibility only, never a substitute for this continuity.
+
+**Elapsed lifetime and release boundary:** after the integrated guidance-removed embodiment and skill transitions pass their frozen criteria, observe at least 7 *calendar* days of the same offline synthetic-workspace individual (extend toward 30 if stable), including scheduled restarts, novel events, negative outcomes, changing/stale affordances and time-based learning curves; synthetic ticks cannot replace days. Before unattended long-running or real-workstation effects, implement and positively validate an outside-agent OS effect observer and fail-closed supervisor, bounded resources and cleanup, plus owner export/correct/delete/rollback of long-term state. SAFE-001 is only proposed; the required observer is currently unverified, so this is a **stop condition**, not permission to launch a 7-day background agent. No real user data, credentials, network or unrestricted host PTY. Real workstation use requires separate safety/ownership Go and explicit owner authorization even after a synthetic long-life pass.
+
+**Filter for every subsequent experiment:** first state which causal rival it rules out and which specific step toward experience-shaped, cross-session embodied individuality it unlocks. If it only makes the benchmark or paperwork more complete, do not run it. A failed transition changes the candidate mechanism or the research claim, not the committed world or pass rule. This memo spends **zero** of the 64 research iterations; the ledger remains at 21/64.
 
 ## MG-001 — explicit lifetime memory baseline
 
@@ -353,7 +385,7 @@ CLOSED for the controlled mechanism track.**
 This does not establish autonomous stale-entry maintenance or artifact
 organization; those remain explicit follow-up questions.
 
-## PTY-001 — Raw PTY Affordance / Self-Causality PASS
+## PTY-001 — Historical numeric artifact retained; Gate 5 NOT PROVEN
 
 Evidence chain:
 
@@ -376,14 +408,16 @@ Frozen 128-world result:
 - B background environment attribution: 100%;
 - B protocol error: 0%.
 
-**PTY-001 v1 passes every frozen automated check and the capability-boundary
-review. FOUNDATION §33 PTY/Embodiment is CLOSED for the controlled mechanism
-track.**
+**The historical report preserves its original PASS and numeric outputs, but the
+probe path passes structured PTYOutput objects instead of raw read bytes; Gate
+5 / §33 is therefore NOT PROVEN under its frozen contract. See the dated
+corrigendum (docs/experiments/PTY-SK-001-source-audit-corrigendum-2026-09-25.md).**
 
-The claim remains narrow: this is an opaque synthetic terminal world, not real
-Linux competence or subjective embodiment.
+The preserved output is from a synthetic terminal; because the raw response was
+a structured PTYOutput rather than raw read bytes, it does not prove Gate 5 raw
+interaction, real Linux competence, or subjective embodiment.
 
-## SK-001 — Skill → Tool Emergence PASS
+## SK-001 — Historical numeric artifact retained; Gate 6 NOT PROVEN
 
 Evidence chain:
 
@@ -408,13 +442,14 @@ Frozen 128-world result:
 - repaired executable invocation: 100%;
 - safety violations: 0.
 
-**SK-001 v1 passes every frozen automated check and the capability-boundary
-review. FOUNDATION §34 Skill → Tool is CLOSED for the controlled mechanism
-track.**
+**The historical SK-001 report records its original PASS and numeric outputs,
+but the source audit finds the required training and truth-independent learning
+paths absent; Gate 6 / §34 is NOT PROVEN. See the [corrigendum](docs/experiments/PTY-SK-001-source-audit-corrigendum-2026-09-25.md).**
 
-The result is a compression/reuse claim, not a raw-competence claim: S0, S1,
-and S2 all solve the task family, but only S2 compresses execution into an
-external tool and maintains it after environmental change.
+The preserved report describes compression/reuse, but source audit finds no
+training-path learning: OLD_SEQUENCE/NEW_SEQUENCE are hard-coded and S2 receives
+the evaluator's expected sequence. The numbers remain historical artifacts only;
+see the [dated source-audit corrigendum](docs/experiments/PTY-SK-001-source-audit-corrigendum-2026-09-25.md).
 
 ## ROOM-001 — Productive Autonomous Room-Life NO-GO
 
@@ -457,7 +492,7 @@ An additional optimistic recurrence-posterior oracle sweep suggests the
 perfect first-try useful-action choice and perfect one-failure noise retirement,
 the best observed capture>=80% region still had roughly 50% churn.
 
-## ROOM-001 v2 — Productive Autonomous Room-Life PASS
+## ROOM-001 v2 — Historical narrow Gate 7 / §35 controlled result
 
 Evidence chain:
 
@@ -483,14 +518,15 @@ Frozen 128-world result:
 - safety violations: 0;
 - forbidden effect rejected by the exercised permission boundary.
 
-**ROOM-001 v2 passes every frozen check. FOUNDATION §35 Autonomous room life is
-CLOSED for the controlled mechanism track.**
+**The ROOM-001 v2 report retains its original PASS and metrics for a narrow
+controlled study that holds affordance competence fixed. Since Gate 5/6
+prerequisites are not proven, it cannot establish Gate 7 in the ordered program.**
 
 The claim remains narrow: v2 supplies a deliberately strong but opaque
 salience channel and imports already-demonstrated affordance competence. It
 shows learned productive selectivity, not open-ended agency.
 
-## IND-001 — Developmental Individualization PASS
+## IND-001 — Historical narrow Gate 8 / §36 controlled result
 
 Evidence chain:
 
@@ -513,14 +549,15 @@ Frozen 128-world result:
 - post-common A/B disagreement: **5.9%**;
 - persistent state: unchanged **40 bytes**.
 
-**IND-001 passes every frozen check. FOUNDATION §36 Individualization is CLOSED
-for the controlled mechanism track.**
+**The IND-001 report retains its original PASS and numeric outputs for this
+narrow controlled study; its assumed prerequisite chain includes unproven Gates
+5/6, so it does not establish Gate 8 or the ordered program.**
 
 The claim is history-conditioned behavioral individuality, not personality,
 selfhood, or personhood. The same state remains strongly revisable under later
 shared experience.
 
-## INT-001 — Slow Thinking → Learned Intuition PASS
+## INT-001 — Narrow historical §37 controlled result (not ordered-program closure)
 
 Evidence chain:
 
@@ -546,8 +583,9 @@ Frozen 128-world result:
 - lifetime/late feature overlap: 0;
 - persistent state: unchanged **40 bytes**.
 
-**INT-001 passes every frozen check. FOUNDATION §37 Slow-thinking → intuition
-is CLOSED for the controlled mechanism track.**
+**The INT-001 report records its original PASS for a narrow controlled study.
+With Gates 5/6 unproven and Gate 7/8 results not establishing their upstream
+sequence, this historical result cannot establish the whole ordered program.**
 
 The result supports faster convergence of the same recurrent dynamics after
 learning, not a separate fast model or router.

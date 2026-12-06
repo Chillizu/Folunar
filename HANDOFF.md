@@ -3130,11 +3130,11 @@ schema propagated through the ChatGPT connector.
 Use:
 
 ```bash
-cd /home/data/Projects/Folunar
+cd /home/data/Projects/Folunar-Projects/Folunar
 git status --short --branch
 git log -12 --oneline
 git diff --quiet 9e8ce7c -- src/folunar/ei008.py
-PYTHONPATH=src python -m unittest discover -s tests
+PYTHONPATH=src:experiments python3 -m unittest discover -s tests
 ```
 
 Expected candidate-diff exit code: 0.

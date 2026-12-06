@@ -49,7 +49,7 @@ outcome, and compute/time cost.
 Use the lowest-cost deterministic checks first:
 
 ```bash
-PYTHONPATH=src python3 -m unittest discover -s tests -v
+PYTHONPATH=src:experiments python3 -m unittest discover -s tests -v
 ```
 
 When optional dev dependencies are installed:

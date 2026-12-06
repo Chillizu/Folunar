@@ -1,0 +1,255 @@
+name: PTY-002 Sigstore evidence
+
+# GitHub requires workflow_dispatch files to exist on the repository's default branch.
+on:
+  workflow_dispatch:
+    inputs:
+      stage:
+        description: PTY-002 evidence stage to create under the repository-writer trust policy
+        type: choice
+        required: true
+        options:
+          - precommit
+          - train
+          - preseed
+          - postrun
+      commit_sha:
+        description: Full SHA of the workflow-dispatch commit on dev
+        type: string
+        required: true
+      evidence_run_id:
+        description: Prior PTY-002 run ID containing the signed evidence artifact (train/preseed/postrun)
+        type: string
+        required: false
+      stage_manifest_json:
+        description: JSON for preseed/postrun metadata only; never include seeds, traces, or raw files
+        type: string
+        required: false
+
+permissions:
+  actions: read
+  contents: read
+
+jobs:
+  evidence:
+    name: PTY-002 ${{ inputs.stage }}
+    # Repository writers are trusted; the OIDC certificate proves workflow identity, not the human dispatch actor.
+    if: github.ref == 'refs/heads/dev' && github.actor == 'Chillizu'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    permissions:
+      actions: read
+      contents: read
+      id-token: write
+    defaults:
+      run:
+        shell: bash
+    env:
+      PTY002_STAGE: ${{ inputs.stage }}
+      PTY002_COMMIT_SHA: ${{ inputs.commit_sha }}
+      PTY002_EVIDENCE_RUN_ID: ${{ inputs.evidence_run_id }}
+      PTY002_STAGE_MANIFEST_JSON: ${{ inputs.stage_manifest_json }}
+      PYTHONUNBUFFERED: "1"
+    steps:
+      - name: Enforce branch, commit, and input requirements
+        env:
+          DISPATCH_REF: ${{ github.ref }}
+          DISPATCH_SHA: ${{ github.sha }}
+          DISPATCH_ACTOR: ${{ github.actor }}
+        run: |
+          set -euo pipefail
+          [[ "$DISPATCH_REF" == "refs/heads/dev" ]] || { echo "dispatch must target refs/heads/dev" >&2; exit 2; }
+          [[ "$DISPATCH_ACTOR" == "Chillizu" ]] || { echo "only the repository owner may dispatch PTY-002 evidence" >&2; exit 2; }
+          [[ "$PTY002_COMMIT_SHA" =~ ^[0-9a-f]{40}$ ]] || { echo "commit_sha must be a full lowercase Git SHA" >&2; exit 2; }
+          [[ "$PTY002_COMMIT_SHA" == "$DISPATCH_SHA" ]] || { echo "commit_sha must equal the immutable workflow-dispatch SHA" >&2; exit 2; }
+          if [[ "$PTY002_STAGE" != "precommit" && ! "$PTY002_EVIDENCE_RUN_ID" =~ ^[1-9][0-9]*$ ]]; then
+            echo "evidence_run_id must identify an earlier evidence run" >&2
+            exit 2
+          fi
+          if [[ "$PTY002_STAGE" == "preseed" || "$PTY002_STAGE" == "postrun" ]]; then
+            [[ -n "$PTY002_STAGE_MANIFEST_JSON" ]] || { echo "preseed/postrun require stage_manifest_json" >&2; exit 2; }
+          elif [[ -n "$PTY002_STAGE_MANIFEST_JSON" ]]; then
+            echo "stage_manifest_json is only accepted for preseed/postrun" >&2
+            exit 2
+          fi
+
+      - name: Checkout the immutable dispatched commit
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          submodules: false
+
+      - name: Set up pinned Python runtime
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: 3.12.8
+
+      - name: Install pinned CPU training dependencies
+        if: inputs.stage == 'train'
+        run: |
+          python -m pip install --disable-pip-version-check --no-input --index-url https://pypi.org/simple numpy==2.2.2
+          python -m pip install --disable-pip-version-check --no-input --index-url https://download.pytorch.org/whl/cpu torch==2.6.0+cpu
+          python - <<'PY'
+          import importlib.metadata
+          import torch
+          assert importlib.metadata.version("numpy") == "2.2.2"
+          assert torch.__version__.startswith("2.6.0")
+          print(f"Pinned NumPy {importlib.metadata.version('numpy')} and CPU Torch {torch.__version__}")
+          PY
+
+      - name: Install pinned Cosign
+        uses: sigstore/cosign-installer@fb28c2b6339dcd94da6e4cbcbc5e888961f6f8c3
+        with:
+          cosign-release: v2.5.0
+
+      - name: Download earlier evidence bundle
+        if: inputs.stage != 'precommit'
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: pty002-evidence
+          path: prior-evidence
+          run-id: ${{ inputs.evidence_run_id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Create and sign frozen precommit
+        if: inputs.stage == 'precommit'
+        run: |
+          set -euo pipefail
+          mkdir -p attestation-output
+          python3 src/folunar/pty002_attestation.py precommit \
+            --root "$GITHUB_WORKSPACE" --commit-sha "$PTY002_COMMIT_SHA" \
+            --output attestation-output/precommit-manifest.json
+          cosign sign-blob --yes --oidc-provider github-actions --new-bundle-format \
+            --output /dev/null --bundle attestation-output/precommit.bundle \
+            attestation-output/precommit-manifest.json
+          python3 src/folunar/pty002_attestation.py verify \
+            --stage precommit --commit-sha "$PTY002_COMMIT_SHA" \
+            --manifest attestation-output/precommit-manifest.json \
+            --bundle attestation-output/precommit.bundle
+
+      - name: Run canonical trainer and sign its measured receipt
+        if: inputs.stage == 'train'
+        run: |
+          set -euo pipefail
+          python3 src/folunar/pty002_attestation.py train \
+            --root "$GITHUB_WORKSPACE" --commit-sha "$PTY002_COMMIT_SHA" \
+            --precommit-manifest prior-evidence/precommit-manifest.json \
+            --precommit-bundle prior-evidence/precommit.bundle \
+            --output-dir attestation-output
+          python3 src/folunar/pty002_attestation.py verify-training \
+            --root "$GITHUB_WORKSPACE" --commit-sha "$PTY002_COMMIT_SHA" \
+            --precommit-manifest prior-evidence/precommit-manifest.json \
+            --precommit-bundle prior-evidence/precommit.bundle \
+            --receipt attestation-output/training-receipt.json \
+            --checkpoint attestation-output/pty002-theta.json
+          cp -- prior-evidence/precommit-manifest.json attestation-output/precommit-manifest.json
+          cp -- prior-evidence/precommit.bundle attestation-output/precommit.bundle
+          cosign sign-blob --yes --oidc-provider github-actions --new-bundle-format \
+            --output /dev/null --bundle attestation-output/training.bundle \
+            attestation-output/training-receipt.json
+          python3 src/folunar/pty002_attestation.py verify \
+            --stage training_receipt --commit-sha "$PTY002_COMMIT_SHA" \
+            --manifest attestation-output/training-receipt.json \
+            --bundle attestation-output/training.bundle
+
+      - name: Validate, sign, and verify preseed manifest
+        if: inputs.stage == 'preseed'
+        run: |
+          set -euo pipefail
+          mkdir -p attestation-output
+          for name in precommit-manifest.json precommit.bundle training-receipt.json training.bundle pty002-theta.json; do
+            cp -- "prior-evidence/$name" "attestation-output/$name"
+          done
+          python3 - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+
+          def reject_duplicates(pairs):
+              values = {}
+              for key, value in pairs:
+                  if key in values:
+                      raise ValueError(f"duplicate JSON key: {key}")
+                  values[key] = value
+              return values
+          manifest = json.loads(os.environ["PTY002_STAGE_MANIFEST_JSON"], object_pairs_hook=reject_duplicates)
+          if not isinstance(manifest, dict) or manifest.get("stage") != "preseed":
+              raise SystemExit("stage_manifest_json must be a preseed manifest object")
+          path = Path("attestation-output/preseed-manifest.json")
+          path.write_text(json.dumps(manifest, sort_keys=True, separators=(",", ":"), ensure_ascii=True) + "\n", encoding="ascii")
+          PY
+          python3 src/folunar/pty002_attestation.py verify-preseed \
+            --root "$GITHUB_WORKSPACE" --commit-sha "$PTY002_COMMIT_SHA" \
+            --precommit-manifest attestation-output/precommit-manifest.json \
+            --precommit-bundle attestation-output/precommit.bundle \
+            --training-receipt attestation-output/training-receipt.json \
+            --training-bundle attestation-output/training.bundle \
+            --checkpoint attestation-output/pty002-theta.json \
+            --preseed-manifest attestation-output/preseed-manifest.json
+          cosign sign-blob --yes --oidc-provider github-actions --new-bundle-format \
+            --output /dev/null --bundle attestation-output/preseed.bundle \
+            attestation-output/preseed-manifest.json
+          python3 src/folunar/pty002_attestation.py verify \
+            --stage preseed --commit-sha "$PTY002_COMMIT_SHA" \
+            --manifest attestation-output/preseed-manifest.json \
+            --bundle attestation-output/preseed.bundle
+
+      - name: Validate, sign, and verify postrun manifest
+        if: inputs.stage == 'postrun'
+        run: |
+          set -euo pipefail
+          mkdir -p attestation-output
+          for name in precommit-manifest.json precommit.bundle training-receipt.json training.bundle pty002-theta.json preseed-manifest.json preseed.bundle; do
+            cp -- "prior-evidence/$name" "attestation-output/$name"
+          done
+          python3 - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+
+          def reject_duplicates(pairs):
+              values = {}
+              for key, value in pairs:
+                  if key in values:
+                      raise ValueError(f"duplicate JSON key: {key}")
+                  values[key] = value
+              return values
+          manifest = json.loads(os.environ["PTY002_STAGE_MANIFEST_JSON"], object_pairs_hook=reject_duplicates)
+          if not isinstance(manifest, dict) or manifest.get("stage") != "postrun":
+              raise SystemExit("stage_manifest_json must be a postrun manifest object")
+          path = Path("attestation-output/postrun-manifest.json")
+          path.write_text(json.dumps(manifest, sort_keys=True, separators=(",", ":"), ensure_ascii=True) + "\n", encoding="ascii")
+          PY
+          python3 src/folunar/pty002_attestation.py verify-postrun \
+            --root "$GITHUB_WORKSPACE" --commit-sha "$PTY002_COMMIT_SHA" \
+            --precommit-manifest attestation-output/precommit-manifest.json \
+            --precommit-bundle attestation-output/precommit.bundle \
+            --training-receipt attestation-output/training-receipt.json \
+            --training-bundle attestation-output/training.bundle \
+            --checkpoint attestation-output/pty002-theta.json \
+            --preseed-manifest attestation-output/preseed-manifest.json \
+            --preseed-bundle attestation-output/preseed.bundle \
+            --postrun-manifest attestation-output/postrun-manifest.json
+          cosign sign-blob --yes --oidc-provider github-actions --new-bundle-format \
+            --output /dev/null --bundle attestation-output/postrun.bundle \
+            attestation-output/postrun-manifest.json
+          python3 src/folunar/pty002_attestation.py verify-chain \
+            --root "$GITHUB_WORKSPACE" --commit-sha "$PTY002_COMMIT_SHA" \
+            --precommit-manifest attestation-output/precommit-manifest.json \
+            --precommit-bundle attestation-output/precommit.bundle \
+            --training-receipt attestation-output/training-receipt.json \
+            --training-bundle attestation-output/training.bundle \
+            --checkpoint attestation-output/pty002-theta.json \
+            --preseed-manifest attestation-output/preseed-manifest.json \
+            --preseed-bundle attestation-output/preseed.bundle \
+            --postrun-manifest attestation-output/postrun-manifest.json \
+            --postrun-bundle attestation-output/postrun.bundle
+
+      - name: Upload public metadata and proof bundles (never raw study data)
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: pty002-evidence
+          path: attestation-output/*
+          if-no-files-found: error
+          retention-days: 90

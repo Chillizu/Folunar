@@ -18,6 +18,17 @@
 
 新 Folunar 不以兼容旧实现为第一优先级，也不默认继承旧架构。它继承的是研究问题、实验纪律、negative results 与概念演化。
 
+### 修订来源与证据边界（2026-09-25）
+
+本次开始前，live Folunar 仓库与启动包中的 FOUNDATION.md 均与原始文件逐字节相同（原始 SHA-256：6c73d545869b970919a0867c15db56695d546b35f9fc85fef8cbd5058a936941）。该文件在 Folunar Git 历史中的最后一次变更记录于 commit a8c70f0fbd31ecc1ceffe66598bba779d979567f（Initialize new Folunar research generation）。这些信息用于追溯原始来源；本次文档修订未提交。
+
+本次审阅的公开 ChatGPT 分享页中可见对话仅作为建议来源：
+
+- “Folunar 讨论”：https://chatgpt.com/share/6ab547b3-b814-83ee-8f4b-92da651e2dbb，讨论窄意图策略与教师调用的可比较性。
+- “Folunar-0”：https://chatgpt.com/share/6ab547cb-a834-83ee-995e-38d92593c302，提出实验仪器与认知本体的区分，并列举若干候选实验。
+
+两页中有附件标记，但附件内容未显示；“Folunar-0”还有一条旧回复显示 Error loading app / Failed to fetch template。因此本文件只依据当前可见的对话文字。对话回答不是实验、原始日志、仓库快照或独立科学来源。其关于 CaSolis、Trahexa、PEDA 的实现、模型规模、实验结论，以及仓库迁移/归档状态的陈述，除非另有可审计的仓库记录或原始实验材料佐证，均不视为已核实。本次只采纳可检验的方法建议，不把对话中的建议或历史陈述当作结果。学习到的意图策略能否胜过简单基线、教师反馈能否造成持久行为改变、少量动力学能否生成记忆/兴趣/人格/自主性，仍未由这些对话建立。以下补充不改变既有 Gate、研究顺序或第一阶段 Go / No-Go。
+
 ---
 
 # 1. 一句话定义
@@ -92,20 +103,19 @@ Trahexa 尝试过：
 
 ## 3.3 PEDA：prediction error 并不等于“值得探索”
 
-PEDA 最重要的价值不是得到一个成功算法，而是给 Folunar 留下了可靠 negative results。
+PEDA 留下的是有边界的实验记录；单一环境的表现不应外推为 prediction-error exploration 的普遍结论。
 
-其中两个结果尤其关键：
+**已核实结果（5×5）**：早期归档报告记载，Qwen2.5-0.5B 的 `synthetic_adapter` 用 20 个无障碍随机配置、每配置覆盖全部 free-cell position × action 的合成转移训练，随后真实模型在 5×5 评估中 20/20 成功（`PEDA_FINAL/archive/phase1/phase1_validation_report.md`，报告日期 2026-07-03；commit `6d9a0c7`，2026-07-26）。后续 `partial_adapter_real_25_e3` 在同一 5×5 训练分布的 10 个 episodes 中 10/10 成功、G1=1.0（`results/phase1_eval.json`，commit `ff6dcc9`，2026-07-30）。后一个 JSON 将结果称为 “in-distribution memorization”，同时记录 epistemic error≈0、PEDA 与 pragmatic-only 行为相同；可核实结论只是 in-distribution saturation，字面记忆与简单同网格泛化无法区分，PE 探索机制亦未被验证。
 
-1. 在过小的 5×5 Grid World 中，Qwen2.5-0.5B + LoRA 足以几乎吃完整个状态空间，所谓“预测误差驱动探索”退化成了 perfect-memory navigation。
-2. 早期 per-step online SGD 出现 catastrophic forgetting，后来工程上不得不退回 buffer / intermittent batch update。
+**Foundation 历史断言（未证实）**：旧稿把 per-step online SGD 导致 catastrophic forgetting、并因此改用 buffer / intermittent batch update 写作既成因果。已审阅的可访问 PEDA 记录未提供测量该失效的 per-step-SGD 试验；可核实的是缓冲更新实现：Phase 1 buffer 容量 1000、500 条经验后触发更新、抽样 64 条并以 minibatch 4 做 LoRA fine-tuning（`src/phase1/world_model.py:1022–1097`，commit `ff6dcc9`，2026-07-30）；Phase 2 runner 也逐步存储经验并在 buffer ready 时 batch-update（`src/phase2/run.py`，commit `9570016`，2026-08-02）。PEDA manuscript 将 intermittent batch 描述为避免 forgetting 的设计理由，而非测量过的 before/after 结果（`PEDA_FINAL/PEDA_RESEARCH_MANUSCRIPT.md:265`，commit `f2230579`，2026-07-31）。这些实现与设计说明不能证明所述历史因果。
 
-这说明：
+**待检验的解释（假设，非上述实验直接证明的普遍定律）**：
 
-- prediction uncertainty ≠ epistemic value；
-- prediction error ≠ curiosity；
-- 环境太小会让实验被记忆能力污染；
-- 每一步都更新权重并不天然等于“更像持续学习”；
-- 复杂 heuristic 并不能弥补错误问题定义。
+- prediction uncertainty 不能自动等同于 epistemic value；
+- prediction error 不能自动等同于 curiosity；
+- 小环境与高覆盖训练分布可能使导航结果无法区分记忆与泛化；
+- 每一步更新权重并不天然等于有效的持续学习；
+- 复杂 heuristic 不能弥补错误的问题定义。
 
 因此新 Folunar 的第一原则之一是：
 
@@ -147,6 +157,10 @@ Habit Manager
 > 不追求代码行数最少，而追求**人工规定的认知概念、模式、flags、special cases 尽可能少**。
 
 复杂性可以存在于学出来的参数和表示中；不应该主要存在于开发者写的几十种心理状态和 if/else 中。
+
+### 实验仪器与认知本体并非同一层
+
+为隔离和测量现象，研究者可以把 benchmark、probe、evaluator、logger 与 ablation 拆成多个实验仪器；这不推出被测系统必须包含同名、同边界的认知模块。反过来，一个统一的内部动力学也可以接受多种外部测量。报告应分别标记“测量/实验组件”与“假设的内部机制”；一次 benchmark 通过只支持其预注册条件下的行为结果，不能单独证明相应认知器官、统一架构或涌现解释。
 
 ---
 
@@ -1970,6 +1984,27 @@ Update rule Uθ
 
 ---
 
+### 可选的窄问题：学到的意图策略是否能改进教师调用？（非 Gate）
+
+这只是一个可独立预注册的辅助比较，不是 Folunar 的替代架构或新 Gate。它只问：在给定环境中，随经历更新的窄意图策略，能否在固定教师资源预算下，比简单选择器更有效地判断何时及针对什么问题调用教师？教师是本比较中的固定外援；调用教师或产生较好的 prompt 本身不代表 Folunar 成功、内在动机或统一认知架构成立。
+
+至少比较以下四种决策臂：
+
+| 决策臂 | 决定方式 |
+|---|---|
+| Random | 在相同预注册资源上限内按预定概率随机选择事件 |
+| Threshold | 使用预注册并冻结的简单阈值规则 |
+| Count novelty | 使用预注册并冻结的计数新颖度规则 |
+| Learned intent | 由持久状态上的学习策略选择 WAIT / OBSERVE / ASK（或预先定义的等价动作） |
+
+四臂使用相同的环境版本、种子/初始条件和事件生成协议，以及相同的教师模型版本、提示/工具/解码设置和每次运行的教师调用、token、计算与时间上限；只改变调用决策规则。若策略导致后续环境轨迹分叉，应使用预注册的配对分支或如实报告轨迹差异，不把不相同的事件轨迹称作匹配。Random 的调用概率须在实验前按相同预算冻结，并报告实际调用量。须在查看 held-out 结果前冻结重要事件与“有价值调用”的独立判定方式、训练/留出划分、阈值、种子、预算、主指标和成功门槛；不得按测试结果调阈值或重定义事件。
+
+至少分别报告：调用精确率（有价值调用 / 全部调用）、重要事件漏报率（未被转介的重要事件 / 全部重要事件）及教师依赖度（调用数 / 符合资格的环境事件数）。零调用时精确率记为未定义而不是 100%；依赖度下降不能单独算作改进。重要事件/有价值调用应由预先确定的环境标签或不知道策略臂的独立评定给出。未达到预注册标准，或未能在匹配预算下胜过简单基线，应保留为该具体假设的负结果，不在看结果后追加模块挽救。
+
+还应单独执行第 46 节已有的 Guidance Removal Test：在预注册的留出评估中撤掉显式“何时/为何询问教师”的指令与教师答复，并仅按预先定义的可独立解决任务报告自主解决结果；该结果与教师开启时的调用指标分开呈现。它不自动构成任何 Gate 的通过条件。
+
+此比较的正结果只支持该策略在所测环境与预算下改善了教师调用选择；不能证明意图是系统“自身”产生的，也不能证明记忆、兴趣、人格、长期自主性或 Folunar 总体假设成立。它不得取代、提前或重排本文件既有研究 Gate 与第 45 节 Go / No-Go。
+
 # 53. 当前最重要的研究问题清单
 
 ## 核心动力学
@@ -2188,9 +2223,9 @@ environment / room
 
 - CaSolis 的 recurrent/world-model/online-learning 尝试；
 - Trahexa 的 SFT/GRPO/skill-store/autonomy 尝试；
-- PEDA 的 prediction-error exploration negative results；
+- PEDA 的证据需按设置限定：5×5 结果是 in-distribution saturation，不能判定字面记忆（`results/phase1_eval.json`，`ff6dcc9`，2026-07-30）；后续 PE 结果有弱任务级正信号、但无 robust Go：FF-CI-6 为 PE 12/30 vs count 11/30（+3.3pp；报告称 weak positive、非 vindication，M4 FAIL；`PEDA_FINAL/phase9/CI_M3M4_REPORT.md`，`cf91296`，2026-08-03）；FF-PEC-1 主判定 s10 为 NULL（deep 3/30 < PASS 4/30），次级 s20 deep 4/30 但 pooled 10/40 < SBH 12/40（`results/phase9_pec_report.md`，`008bece`，2026-08-03）；
 - count novelty 在小状态空间有效、规模扩大后失效的经验；
-- per-step online SGD catastrophic forgetting；
+- Foundation 旧稿关于 per-step online SGD catastrophic forgetting 的因果说法仍未核实；源码确认的是 buffered/intermittent updates（`src/phase1/world_model.py`，`ff6dcc9`，2026-07-30；`src/phase2/run.py`，`9570016`，2026-08-02）；
 - cold-start/bootstrap 与 data quality 问题。
 
 这些旧结果不是“前代失败”，而是当前研究边界的一部分。
